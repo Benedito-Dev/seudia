@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seu Dia · Registro rápido</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+a{text-decoration:none}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.6}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: Inter, system-ui, sans-serif">
+
+  <div aria-hidden="true" style="padding: 24px 20px; display: flex; flex-direction: column; gap: 16px">
+    <span style="font-size: 13px; color: {{t.muted}}">Segunda, 14 de dezembro</span>
+    <span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 32px">Bom dia.</span>
+    <div style="height: 120px; border-radius: 20px; background: {{t.surface}}; border: 1px solid {{t.border}}"></div>
+    <div style="height: 48px; border-radius: 14px; background: {{t.surface}}; border: 1px solid {{t.border}}"></div>
+    <div style="height: 48px; border-radius: 14px; background: {{t.surface}}; border: 1px solid {{t.border}}"></div>
+  </div>
+  <a href="ProtoOpcao2.dc.html" aria-label="Fechar e voltar pro Hoje" style="position: absolute; inset: 0; background: {{t.scrim}}"></a>
+
+  <div role="dialog" aria-label="Registrar" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; border-radius: 24px 24px 0 0; background: {{t.surface}}; padding: 10px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+    <div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: {{t.border}}"></div>
+
+    <sc-if value="{{isMenu}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600">Registrar</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+            <button onClick="{{o.open}}" style="height: 104px; border-radius: 16px; border: 1px solid {{t.border}}; background: {{t.bg}}; padding: 14px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; text-align: left; cursor: pointer">
+              <span style="width: 36px; height: 36px; border-radius: 10px; background: {{t.surface}}; border: 1px solid {{t.border}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{o.icon}}" fill="none" stroke="{{t.ink}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{o.name}}</span><span style="font-size: 12px; color: {{t.muted}}">{{o.sub}}</span></span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isForm}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 4px">
+          <button onClick="{{back}}" aria-label="Voltar" style="width: 44px; height: 44px; margin-left: -12px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="{{t.ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h2 style="margin: 0; font-size: 20px; font-weight: 600">{{formTitle}}</h2>
+        </div>
+
+        <sc-if value="{{isGasto}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">VALOR</span>
+              <span style="display: flex; align-items: baseline; gap: 6px; border-bottom: 2px solid {{t.ink}}; padding-bottom: 4px"><span style="font-size: 24px; font-weight: 600; color: {{t.muted}}">R$</span><input value="{{amount}}" onChange="{{onAmount}}" inputMode="decimal" placeholder="0,00" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 40px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 0"></span>
+            </label>
+            <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">CATEGORIA</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <sc-for list="{{gastoCats}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.color}}; font-size: 14px; font-weight: 500; cursor: pointer">{{c.name}}</button></sc-for>
+              </div>
+            </div>
+            <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">DESCRIÇÃO (OPCIONAL)</span><input placeholder="Ex.: cinema com a namorada" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid {{t.border}}; background: {{t.bg}}; padding: 0 14px; font-size: 15px"></label>
+            <sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; font-weight: 600; color: {{t.sunText}}">Digite o valor do gasto primeiro.</span></sc-if>
+            <span style="font-size: 13px; color: {{t.muted}}">{{gastoHint}}</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isComida}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">REFEIÇÃO</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <sc-for list="{{meals}}" as="m" hint-placeholder-count="4"><button onClick="{{m.pick}}" aria-pressed="{{m.pressed}}" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid {{m.border}}; background: {{m.bg}}; color: {{m.color}}; font-size: 14px; font-weight: 500; cursor: pointer">{{m.name}}</button></sc-for>
+              </div>
+            </div>
+            <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">O QUE VOCÊ COMEU</span><textarea rows="3" placeholder="Ex.: arroz, feijão, frango e salada" style="box-sizing: border-box; height: 96px; resize: none; border-radius: 12px; border: 1px solid {{t.border}}; background: {{t.bg}}; padding: 12px 14px; font-size: 15px; line-height: 22px"></textarea></label>
+            <span style="font-size: 13px; color: {{t.muted}}">Sem contar calorias por enquanto: só o registro do que você comeu.</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isTreino}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">O QUE VOCÊ FEZ</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <sc-for list="{{workouts}}" as="w" hint-placeholder-count="5"><button onClick="{{w.pick}}" aria-pressed="{{w.pressed}}" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid {{w.border}}; background: {{w.bg}}; color: {{w.color}}; font-size: 14px; font-weight: 500; cursor: pointer">{{w.name}}</button></sc-for>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">DURAÇÃO</span>
+              <div style="display: flex; align-items: center; justify-content: space-between; border-radius: 14px; border: 1px solid {{t.border}}; background: {{t.bg}}; padding: 4px">
+                <button onClick="{{minus}}" aria-label="Menos 5 minutos" style="width: 48px; height: 48px; border-radius: 10px; border: 0; background: {{t.surface}}; font-size: 22px; cursor: pointer">−</button>
+                <span style="font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums">{{minutes}} min</span>
+                <button onClick="{{plus}}" aria-label="Mais 5 minutos" style="width: 48px; height: 48px; border-radius: 10px; border: 0; background: {{t.surface}}; font-size: 22px; cursor: pointer">+</button>
+              </div>
+            </div>
+            <span style="font-size: 13px; color: {{t.muted}}">É um extra: não muda sua série diária. Pra mudar a série, use <strong style="font-weight: 600; color: {{t.ink}}">Corpo › Editar série</strong>.</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isNota}}" hint-placeholder-val="{{ false }}">
+          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">ANOTE A IDEIA</span><textarea rows="5" placeholder="Ex.: vídeo sobre os 3 hábitos que mais mudaram minha rotina" style="box-sizing: border-box; height: 140px; resize: none; border-radius: 12px; border: 1px solid {{t.border}}; background: {{t.bg}}; padding: 12px 14px; font-size: 15px; line-height: 22px"></textarea></label>
+        </sc-if>
+
+        <button onClick="{{save}}" style="height: 52px; border-radius: 14px; border: 0; background: {{t.sun}}; color: {{t.onSun}}; font-size: 16px; font-weight: 600; cursor: pointer">{{saveLabel}}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 0 4px; text-align: center">
+        <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="{{t.progress}}" stroke-width="7"/><path d="M22 33l7 7 13-15" fill="none" stroke="{{t.progress}}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span style="font-size: 18px; font-weight: 600">{{doneTitle}}</span>
+        <span style="font-size: 14px; color: {{t.muted}}; max-width: 300px">{{doneSub}}</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; padding-top: 8px">
+          <button onClick="{{again}}" style="height: 48px; border-radius: 14px; border: 1px solid {{t.border}}; background: {{t.bg}}; font-size: 15px; font-weight: 500; cursor: pointer">Registrar outro</button>
+          <a href="ProtoOpcao2.dc.html" style="height: 48px; border-radius: 14px; background: {{t.ink}}; color: {{t.bg}}; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">Voltar pro Hoje</a>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 'menu', amount: '', cat: 'Lazer', meal: 'Almoço', workout: 'Caminhada', minutes: 15 };
+  }
+  renderVals() {
+    const themes = {
+      light: { bg: '#FAF7F2', surface: '#FFFFFF', border: '#E8E1D6', ink: '#1B1A17', muted: '#5F594F', sun: '#E0772F', onSun: '#1B1A17', sunText: '#B4531A', progress: '#1E9E85', scrim: 'rgba(27,26,23,.45)' },
+      dark: { bg: '#0F1113', surface: '#191C1F', border: '#262A2E', ink: '#EEF1EF', muted: '#8E9592', sun: '#F29A52', onSun: '#0F1113', sunText: '#F29A52', progress: '#4FD1B5', scrim: 'rgba(0,0,0,.6)' }
+    };
+    const t = this.props.dark ? themes.dark : themes.light;
+    const s = this.state;
+    const chip = (name, on, pick) => ({ name, pick, pressed: on ? 'true' : 'false', bg: on ? t.ink : t.bg, color: on ? t.bg : t.ink, border: on ? t.ink : t.border });
+    const go = (step) => () => this.setState({ step });
+    const options = [
+      { name: 'Comida', sub: 'o que você comeu', icon: 'M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-3 4-3 7h3v11', open: go('comida') },
+      { name: 'Treino extra', sub: 'fora da série diária', icon: 'M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12', open: go('treino') },
+      { name: 'Gasto', sub: 'vai pro Bolso', icon: 'M3.5 7.5h17v11h-17zM3.5 7.5l3-3h11l3 3M15 13h2.5', open: go('gasto') },
+      { name: 'Nota', sub: 'ideia rápida', icon: 'M5 4h10l4 4v12H5zM15 4v4h4M8 13h8M8 17h5', open: go('nota') }
+    ];
+    const num = parseFloat(String(s.amount).replace(/\./g, '').replace(',', '.')) || 0;
+    const fmt = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
+    const titles = { gasto: 'Gasto', comida: 'Comida', treino: 'Treino extra', nota: 'Nota' };
+    const saves = { gasto: 'Salvar no Bolso', comida: 'Salvar refeição', treino: 'Salvar treino', nota: 'Salvar nota' };
+    const done = {
+      gasto: ['Gasto lançado', fmt(num) + ' em ' + s.cat + '. Agora você pode gastar ' + fmt(Math.max(0, 21.56 - num)) + ' hoje.'],
+      comida: ['Refeição registrada', s.meal + ' anotado no seu dia.'],
+      treino: ['Extra registrado', s.workout + ' · ' + s.minutes + ' min. Anotado como extra no Corpo.'],
+      nota: ['Nota salva', 'Ela aparece na sua done-list de hoje à noite.']
+    };
+    const kind = s.done || 'gasto';
+    return {
+      t,
+      isMenu: s.step === 'menu',
+      isForm: ['gasto', 'comida', 'treino', 'nota'].indexOf(s.step) >= 0,
+      isGasto: s.step === 'gasto', isComida: s.step === 'comida', isTreino: s.step === 'treino', isNota: s.step === 'nota',
+      isDone: s.step === 'done',
+      options,
+      formTitle: titles[s.step] || '',
+      saveLabel: saves[s.step] || 'Salvar',
+      amount: s.amount,
+      onAmount: (e) => this.setState({ amount: e.target.value, err: false }),
+      gastoCats: ['Almoço', 'Gasolina', 'Lazer', 'RPG', 'Outros'].map((n) => chip(n, s.cat === n, () => this.setState({ cat: n }))),
+      gastoHint: num > 0 ? 'Depois disso, pode gastar ' + fmt(Math.max(0, 21.56 - num)) + ' hoje.' : 'Pode gastar hoje: R$ 21,56',
+      meals: ['Café', 'Almoço', 'Lanche', 'Jantar'].map((n) => chip(n, s.meal === n, () => this.setState({ meal: n }))),
+      workouts: ['Barra fixa', 'Caminhada', 'Corrida', 'Futebol', 'Academia'].map((n) => chip(n, s.workout === n, () => this.setState({ workout: n }))),
+      minutes: s.minutes,
+      minus: () => this.setState({ minutes: Math.max(5, s.minutes - 5) }),
+      plus: () => this.setState({ minutes: Math.min(180, s.minutes + 5) }),
+      back: go('menu'),
+      save: () => { if (s.step === 'gasto' && num <= 0) { this.setState({ err: true }); return; } this.setState({ done: s.step, step: 'done', err: false }); },
+      err: !!s.err && s.step === 'gasto',
+      again: () => this.setState({ step: 'menu', amount: '' }),
+      doneTitle: done[kind][0],
+      doneSub: done[kind][1]
+    };
+  }
+}
+</script>
+</body>
+</html>

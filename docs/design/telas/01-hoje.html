@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Protótipo Opção 2 · tela Hoje</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 24px 20px 16px; background: {{t.bg}}; color: {{t.ink}}; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; transition: background .25s, color .25s">
+
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 31a14 14 0 0 1 28 0Z" fill="{{t.brand}}"/><line x1="4" y1="33" x2="44" y2="33" stroke="{{t.ink}}" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <span style="font-size: 13px; color: {{t.muted}}">Segunda, 14 de dezembro</span>
+    </div>
+    <div style="display: flex; gap: 8px">
+    <a href="Ajustes.dc.html" aria-label="Ajustes" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 22px; border: 1px solid {{t.border}}; background: {{t.card}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="{{t.ink}}" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="{{t.ink}}" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+    <button aria-label="Alternar modo claro e escuro" onClick="{{toggleTheme}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{t.border}}; background: {{t.card}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <sc-if value="{{dark}}" hint-placeholder-val="{{ false }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="{{t.ink}}" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="{{t.ink}}" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </sc-if>
+      <sc-if value="{{light}}" hint-placeholder-val="{{ true }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="{{t.ink}}" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </sc-if>
+    </button>
+    </div>
+  </div>
+
+  <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.15">{{greeting}}</h1>
+
+  <div style="border-radius: 20px; background: {{ringBg}}; border: 1px solid {{ringBorder}}; padding: 16px; display: flex; align-items: center; gap: 16px; transition: background .3s">
+    <div style="position: relative; width: 88px; height: 88px">
+      <svg width="88" height="88" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="{{t.track}}" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="{{t.prog}}" stroke-width="7" stroke-dasharray="{{dash}}" stroke-opacity="{{ringOpacity}}" stroke-linecap="round" transform="rotate(-90 32 32)" style="transition: stroke-dasharray .4s ease"/></svg>
+      <sc-if value="{{complete}}" hint-placeholder-val="{{ false }}">
+        <svg width="88" height="88" viewBox="0 0 64 64" aria-hidden="true" style="position: absolute; inset: 0"><path d="M22 33l7 7 13-15" fill="none" stroke="{{t.prog}}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </sc-if>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums">{{count}}/5</span>
+      <span style="font-size: 13px; color: {{t.muted}}">{{ringLabel}}</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">HÁBITOS DE HOJE · toque pra marcar</span>
+    <sc-for list="{{habits}}" as="h" hint-placeholder-count="5">
+      <button onClick="{{h.pick}}" style="height: 48px; border-radius: 14px; border: 1px solid {{h.rowBorder}}; background: {{h.rowBg}}; padding: 0 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; text-align: left; font-size: 15px; color: {{h.color}}">
+        <sc-if value="{{h.done}}" hint-placeholder-val="{{ false }}">
+          <svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="{{t.checkFill}}"/><path d="M5.5 9.2l2.3 2.3 4.7-4.9" fill="none" stroke="{{t.checkMark}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </sc-if>
+        <sc-if value="{{h.open}}" hint-placeholder-val="{{ true }}">
+          <svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="{{t.openRing}}" stroke-width="1.5"/></svg>
+        </sc-if>
+        {{h.label}}
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="border-radius: 16px; background: {{t.nowBg}}; color: {{t.nowInk}}; border: 1px solid {{t.nowBorder}}; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 11px; font-weight: 600; color: {{t.nowLabel}}">AGORA · 17:30 – 18:30</span>
+      <span style="font-size: 16px; font-weight: 500">Programar</span>
+    </div>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="{{t.nowLabel}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <a href="Corpo.dc.html" style="align-self: flex-start; max-width: 280px; height: 44px; box-sizing: border-box; border-radius: 22px; border: 1px solid {{t.border}}; background: {{t.card}}; padding: 0 14px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: {{t.ink}}; text-decoration: none"><span style="font-weight: 600">Corpo hoje</span><span style="color: {{t.muted}}">treino 3/5 · 2 refeições</span><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+  <a href="Registro.dc.html" aria-label="Registrar comida, treino, gasto ou nota" style="position: absolute; right: 20px; bottom: 88px; width: 56px; height: 56px; border-radius: 28px; background: {{t.brand}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.18)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="{{t.fabInk}}" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+
+  <nav aria-label="Principal" style="margin-top: auto; border-top: 1px solid {{t.border}}; padding-top: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 12px">
+    <a href="ProtoOpcao2.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 600; color: {{t.ink}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="{{t.ink}}" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="{{t.ink}}"/></svg>Hoje</a>
+    <a href="Trilha.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.muted}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c3 0 3-6 7-6s4-6 7-6" fill="none" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round"/><circle cx="5" cy="19" r="2" fill="{{t.muted}}"/><circle cx="19" cy="7" r="2" fill="{{t.muted}}"/></svg>Trilha</a>
+    <a href="Agenda.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.muted}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="{{t.muted}}" stroke-width="1.8"/><path d="M4 10h16M9 3v4M15 3v4" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round"/></svg>Rotina</a>
+    <a href="Bolso.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.muted}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3" fill="none" stroke="{{t.muted}}" stroke-width="1.8"/><path d="M15 12.5h2.5" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round"/></svg>Bolso</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      dark: false,
+      done: [true, true, true, false, false]
+    };
+  }
+  renderVals() {
+    const themes = {
+      light: { bg: '#FAF7F2', card: '#FFFFFF', border: '#E8E1D6', ink: '#1B1A17', muted: '#5F594F', track: '#E6EEEA', prog: '#1E9E85', brand: '#E0772F', fabInk: '#1B1A17', checkFill: '#1E9E85', checkMark: '#FFFFFF', openRing: '#B8AF9F', nowBg: '#1B1A17', nowInk: '#FAF7F2', nowLabel: '#F29A52', nowBorder: '#1B1A17', doneText: '#1B1A17', openText: '#5F594F', rowDoneBg: '#FFFFFF', rowDoneBorder: '#E8E1D6', ringDoneBg: '#EAF6F2', ringDoneBorder: '#BFE5D9' },
+      dark: { bg: '#0F1113', card: '#191C1F', border: '#262A2E', ink: '#EEF1EF', muted: '#8E9592', track: '#1E2B28', prog: '#4FD1B5', brand: '#F29A52', fabInk: '#0F1113', checkFill: '#4FD1B5', checkMark: '#0F1113', openRing: '#4C5452', nowBg: '#261C13', nowInk: '#F6EADC', nowLabel: '#F29A52', nowBorder: '#4A3422', doneText: '#8E9592', openText: '#EEF1EF', rowDoneBg: '#14171A', rowDoneBorder: '#1C2023', ringDoneBg: '#10221F', ringDoneBorder: '#1D3D36' }
+    };
+    const dark = this.state.dark;
+    const t = dark ? themes.dark : themes.light;
+    const labels = ['Arrumar a cama', "6 copos d'água", 'Treino', 'Ler 10 páginas', 'Done-list'];
+    const done = this.state.done;
+    const count = done.filter(Boolean).length;
+    const habits = labels.map((label, i) => ({
+      label,
+      done: done[i],
+      open: !done[i],
+      color: done[i] ? t.doneText : t.openText,
+      rowBg: done[i] ? t.rowDoneBg : t.card,
+      rowBorder: done[i] ? t.rowDoneBorder : t.border,
+      pick: () => {
+        const next = this.state.done.slice();
+        next[i] = !next[i];
+        this.setState({ done: next });
+      }
+    }));
+    const c = 163.4;
+    return {
+      t,
+      dark,
+      light: !dark,
+      greeting: dark ? 'Boa noite.' : 'Bom dia.',
+      count,
+      complete: count === 5,
+      ringBg: count === 5 ? t.ringDoneBg : t.card,
+      ringBorder: count === 5 ? t.ringDoneBorder : t.border,
+      ringLabel: count === 5 ? 'dia fechado' : 'hábitos hoje',
+      dash: (c * count / 5) + ' ' + (c + 1),
+      ringOpacity: count > 0 ? 1 : 0,
+      habits,
+      toggleTheme: () => this.setState({ dark: !this.state.dark })
+    };
+  }
+}
+</script>
+</body>
+</html>

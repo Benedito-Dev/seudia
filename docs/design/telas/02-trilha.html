@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seu Dia · Trilha</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit}
+a{text-decoration:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 1040px; box-sizing: border-box; padding: 24px 20px 16px; background: {{t.bg}}; color: {{t.ink}}; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; transition: background .25s, color .25s">
+
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 31a14 14 0 0 1 28 0Z" fill="{{t.sun}}"/><line x1="4" y1="33" x2="44" y2="33" stroke="{{t.ink}}" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <span style="font-size: 13px; color: {{t.muted}}">Nível 1 · 3 hábitos ativos</span>
+    </div>
+    <button aria-label="Alternar modo claro e escuro" onClick="{{toggleTheme}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{t.border}}; background: {{t.surface}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <sc-if value="{{dark}}" hint-placeholder-val="{{ false }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="{{t.ink}}" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="{{t.ink}}" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </sc-if>
+      <sc-if value="{{light}}" hint-placeholder-val="{{ true }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="{{t.ink}}" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </sc-if>
+    </button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.2">Sua trilha</h1>
+    <p style="margin: 0; font-size: 14px; line-height: 20px; color: {{t.muted}}">Um hábito de cada vez. O próximo destrava quando os atuais ficarem firmes.</p>
+  </div>
+
+  <div style="border-radius: 20px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">PRÓXIMO DESTRAVE · EM 4 DIAS</span>
+      <a href="#biblioteca" style="height: 32px; padding: 0 10px; margin-right: -8px; display: flex; align-items: center; font-size: 13px; font-weight: 600; color: {{t.sunText}}">Trocar</a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 40px; height: 40px; border-radius: 12px; background: {{t.bg}}; border: 1px solid {{t.border}}; display: flex; align-items: center; justify-content: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="{{t.ink}}" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="{{t.ink}}" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 16px; font-weight: 500">Ler 10 páginas</span>
+        <span style="font-size: 12px; color: {{t.muted}}">Conhecimento · diária · 10 min</span>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+        <div style="height: 8px; border-radius: 4px; background: {{d.fill}}"></div>
+      </sc-for>
+    </div>
+    <span style="font-size: 13px; color: {{t.muted}}">3 de 7 dias seguidos com todos os hábitos ativos. Falhou um, a contagem recomeça.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">ATIVOS</span>
+    <sc-for list="{{active}}" as="h" hint-placeholder-count="3">
+      <div style="min-height: 56px; box-sizing: border-box; border-radius: 14px; border: 1px solid {{t.border}}; background: {{t.surface}}; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px">{{h.name}}</span>
+          <span style="font-size: 12px; color: {{t.muted}}">{{h.meta}}</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px">
+          <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke="{{t.progress}}" stroke-width="12"/></svg>
+          <span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">{{h.streak}}</span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div id="biblioteca" style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">BIBLIOTECA · ESCOLHA O PRÓXIMO</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{chapters}}" as="c" hint-placeholder-count="6">
+        <button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.color}}; font-size: 14px; font-weight: 500; cursor: pointer">{{c.name}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 4px">
+      <sc-for list="{{libItems}}" as="l" hint-placeholder-count="3">
+        <a href="Habito.dc.html" style="min-height: 56px; box-sizing: border-box; border-radius: 14px; border: 1px solid {{t.border}}; background: {{t.surface}}; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: {{t.ink}}">
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">{{l.name}}</span><span style="font-size: 12px; color: {{t.muted}}">{{l.meta}}</span></span>
+          <span style="display: flex; align-items: center; gap: 6px">
+            <sc-if value="{{l.hasTag}}" hint-placeholder-val="{{ false }}"><span style="height: 24px; padding: 0 8px; border-radius: 12px; background: {{l.tagBg}}; color: {{l.tagInk}}; font-size: 11px; font-weight: 600; display: flex; align-items: center">{{l.tag}}</span></sc-if>
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <nav aria-label="Principal" style="margin-top: auto; border-top: 1px solid {{t.border}}; padding-top: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 12px">
+    <a href="ProtoOpcao2.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.muted}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="{{t.muted}}" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="{{t.muted}}"/></svg>Hoje</a>
+    <a href="Trilha.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.ink}}; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c3 0 3-6 7-6s4-6 7-6" fill="none" stroke="{{t.ink}}" stroke-width="2" stroke-linecap="round"/><circle cx="5" cy="19" r="2" fill="{{t.ink}}"/><circle cx="19" cy="7" r="2" fill="{{t.ink}}"/></svg>Trilha</a>
+    <a href="Agenda.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.muted}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="{{t.muted}}" stroke-width="1.8"/><path d="M4 10h16M9 3v4M15 3v4" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round"/></svg>Rotina</a>
+    <a href="Bolso.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.muted}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3" fill="none" stroke="{{t.muted}}" stroke-width="1.8"/><path d="M15 12.5h2.5" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round"/></svg>Bolso</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { dark: false, chapter: 'Conhecimento' };
+  }
+  renderVals() {
+    const themes = {
+      light: { bg: '#FAF7F2', surface: '#FFFFFF', border: '#E8E1D6', ink: '#1B1A17', muted: '#5F594F', sun: '#E0772F', sunText: '#B4531A', progress: '#1E9E85', track: '#E6EEEA', soft: '#EAF6F2', softInk: '#16775F', nextBg: '#FBEBDD', nextInk: '#8A3E12', queueBg: '#F3EEE6' },
+      dark: { bg: '#0F1113', surface: '#191C1F', border: '#262A2E', ink: '#EEF1EF', muted: '#8E9592', sun: '#F29A52', sunText: '#F29A52', progress: '#4FD1B5', track: '#1E2B28', soft: '#10221F', softInk: '#4FD1B5', nextBg: '#261C13', nextInk: '#F29A52', queueBg: '#22262A' }
+    };
+    const dark = this.state.dark;
+    const t = dark ? themes.dark : themes.light;
+    const week = [1, 1, 1, 0, 0, 0, 0].map((on) => ({ fill: on ? t.progress : t.track }));
+    const active = [
+      { name: 'Arrumar a cama', meta: 'Produtividade · diária · 3 min', streak: '12d' },
+      { name: "6 copos d'água", meta: 'Corpo · diária · ao longo do dia', streak: '9d' },
+      { name: 'Treino', meta: 'Corpo · 6x semana · 30 min', streak: '5d' }
+    ];
+    const lib = {
+      'Produtividade': [['Arrumar a cama', 'diária · 3 min', 'ativo'], ['Bloco de foco sem celular', 'diária · 20 min', ''], ['Começar pela tarefa mais difícil', 'dias úteis', '']],
+      'Corpo': [['Treino (série diária)', '6x semana · 30 min', 'ativo'], ["6 copos d'água", 'diária', 'ativo'], ['Acordar no mesmo horário', 'diária', '']],
+      'Mente': [['Meditar 5 minutos', 'diária · 5 min', 'na fila'], ['Diário de gratidão', 'diária · 5 min', ''], ['Anotar 3 ideias', 'diária · 2 min', '']],
+      'Pessoas': [['Mandar mensagem pra quem você ama', 'diária · 1 min', ''], ['Agradecer alguém', 'diária · 2 min', ''], ['Almoçar com alguém', '1x semana', '']],
+      'Dinheiro': [['Anotar os gastos do dia', 'diária · 2 min', ''], ['Guardar 10% do que entra', '1x mês', ''], ['Um dia sem cartão', 'diária', '']],
+      'Conhecimento': [['Ler 10 páginas', 'diária · 10 min', 'próximo'], ['Audiobook no trajeto', 'dias úteis · 10 min', ''], ['Curso online', 'diária · 10 min', '']]
+    };
+    const names = ['Produtividade', 'Corpo', 'Mente', 'Pessoas', 'Dinheiro', 'Conhecimento'];
+    const chapters = names.map((name) => {
+      const on = this.state.chapter === name;
+      return {
+        name,
+        pressed: on ? 'true' : 'false',
+        bg: on ? t.ink : t.surface,
+        color: on ? t.bg : t.ink,
+        border: on ? t.ink : t.border,
+        pick: () => this.setState({ chapter: name })
+      };
+    });
+    return {
+      t, dark, light: !dark, week, active, chapters,
+      libItems: (lib[this.state.chapter] || []).map(([name, meta, tag]) => ({
+        name, meta, tag, hasTag: !!tag,
+        tagBg: tag === 'ativo' ? t.soft : (tag === 'próximo' ? t.nextBg : t.queueBg),
+        tagInk: tag === 'ativo' ? t.softInk : (tag === 'próximo' ? t.nextInk : t.muted)
+      })),
+      toggleTheme: () => this.setState({ dark: !this.state.dark })
+    };
+  }
+}
+</script>
+</body>
+</html>

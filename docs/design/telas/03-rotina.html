@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seu Dia · Rotina</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit}
+a{text-decoration:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 20px 16px; background: {{t.bg}}; color: {{t.ink}}; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; transition: background .25s, color .25s">
+
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 31a14 14 0 0 1 28 0Z" fill="{{t.sun}}"/><line x1="4" y1="33" x2="44" y2="33" stroke="{{t.ink}}" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <span style="font-size: 13px; color: {{t.muted}}">Dezembro · semana 51</span>
+    </div>
+    <button aria-label="Alternar modo claro e escuro" onClick="{{toggleTheme}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{t.border}}; background: {{t.surface}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <sc-if value="{{dark}}" hint-placeholder-val="{{ false }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="{{t.ink}}" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="{{t.ink}}" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </sc-if>
+      <sc-if value="{{light}}" hint-placeholder-val="{{ true }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="{{t.ink}}" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </sc-if>
+    </button>
+  </div>
+
+  <h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.2">Rotina</h1>
+
+  <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+    <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+      <button onClick="{{d.pick}}" aria-pressed="{{d.pressed}}" style="height: 56px; border-radius: 14px; border: 1px solid {{d.border}}; background: {{d.bg}}; color: {{d.color}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; padding: 0">
+        <span style="font-size: 11px; font-weight: 600">{{d.wd}}</span>
+        <span style="font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">{{d.n}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">{{dayTitle}}</span>
+    <sc-for list="{{blocks}}" as="b" hint-placeholder-count="5">
+      <div style="display: flex; gap: 10px; align-items: stretch">
+        <span style="width: 42px; flex-shrink: 0; padding-top: 14px; font-size: 12px; font-weight: 600; color: {{b.timeColor}}; font-variant-numeric: tabular-nums">{{b.start}}</span>
+        <div style="flex: 1; min-height: 52px; box-sizing: border-box; border-radius: 14px; border: 1px solid {{b.border}}; background: {{b.bg}}; color: {{b.ink}}; padding: 8px 6px 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <sc-if value="{{b.isNow}}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 11px; font-weight: 600; color: {{t.nowLabel}}">AGORA · faltam 50 min</span>
+            </sc-if>
+            <span style="font-size: 15px; font-weight: {{b.weight}}">{{b.name}}</span>
+            <span style="font-size: 12px; color: {{b.sub}}">{{b.range}}</span>
+          </div>
+          <button onClick="{{b.toggle}}" aria-label="{{b.bellLabel}}" aria-pressed="{{b.bellPressed}}" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <sc-if value="{{b.bellOn}}" hint-placeholder-val="{{ true }}">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" fill="{{b.bellColor}}" stroke="{{b.bellColor}}" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="{{b.bellColor}}" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </sc-if>
+            <sc-if value="{{b.bellOff}}" hint-placeholder-val="{{ false }}">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" fill="none" stroke="{{b.bellColor}}" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="{{b.bellColor}}" stroke-width="1.6" stroke-linecap="round"/><path d="M4 4l16 16" stroke="{{b.bellColor}}" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </sc-if>
+          </button>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <a href="NovoBloco.dc.html" style="height: 48px; box-sizing: border-box; border-radius: 14px; border: 1.5px dashed {{t.border}}; background: transparent; color: {{t.muted}}; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round"/></svg>Novo bloco
+  </a>
+
+  <nav aria-label="Principal" style="margin-top: auto; border-top: 1px solid {{t.border}}; padding-top: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 12px">
+    <a href="ProtoOpcao2.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.muted}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="{{t.muted}}" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="{{t.muted}}"/></svg>Hoje</a>
+    <a href="Trilha.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.muted}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c3 0 3-6 7-6s4-6 7-6" fill="none" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round"/><circle cx="5" cy="19" r="2" fill="{{t.muted}}"/><circle cx="19" cy="7" r="2" fill="{{t.muted}}"/></svg>Trilha</a>
+    <a href="Agenda.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.ink}}; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="{{t.ink}}" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="{{t.ink}}" stroke-width="2" stroke-linecap="round"/></svg>Rotina</a>
+    <a href="Bolso.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.muted}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3" fill="none" stroke="{{t.muted}}" stroke-width="1.8"/><path d="M15 12.5h2.5" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round"/></svg>Bolso</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { dark: false, day: 0, bells: { 0: [false, true, true, true, true, true], 1: [false, true, true, true, true, true] } };
+  }
+  renderVals() {
+    const themes = {
+      light: { bg: '#FAF7F2', surface: '#FFFFFF', surfaceDone: '#FFFFFF', border: '#E8E1D6', borderDone: '#E8E1D6', ink: '#1B1A17', muted: '#5F594F', sun: '#E0772F', nowBg: '#1B1A17', nowInk: '#FAF7F2', nowBorder: '#1B1A17', nowLabel: '#F29A52' },
+      dark: { bg: '#0F1113', surface: '#191C1F', surfaceDone: '#14171A', border: '#262A2E', borderDone: '#1C2023', ink: '#EEF1EF', muted: '#8E9592', sun: '#F29A52', nowBg: '#261C13', nowInk: '#F6EADC', nowBorder: '#4A3422', nowLabel: '#F29A52' }
+    };
+    const dark = this.state.dark;
+    const t = dark ? themes.dark : themes.light;
+    const wds = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'];
+    const days = wds.map((wd, i) => {
+      const on = this.state.day === i;
+      return { wd, n: String(14 + i), pressed: on ? 'true' : 'false', bg: on ? t.ink : t.surface, color: on ? t.bg : t.ink, border: on ? t.ink : t.border, pick: () => this.setState({ day: i }) };
+    });
+    const plans = {
+      odd: [
+        ['09:00', 'Trabalho', '09:00 – 16:00', 'past'],
+        ['16:00', 'Descompressão', '16:00 – 16:30 · com timer', 'past'],
+        ['16:30', 'Treino', '16:30 – 17:00 · série diária', 'past'],
+        ['17:30', 'Programar', '17:30 – 18:30 · projeto paralelo', 'now'],
+        ['19:00', 'Faculdade', '19:00 – 20:00', 'next'],
+        ['22:00', 'Fechar o dia', 'done-list + relatório pro parceiro', 'next']
+      ],
+      even: [
+        ['09:00', 'Trabalho', '09:00 – 16:00', 'next'],
+        ['16:00', 'Descompressão', '16:00 – 16:30 · com timer', 'next'],
+        ['16:30', 'Treino', '16:30 – 17:00 · série diária', 'next'],
+        ['17:30', 'Canal com o parceiro', '17:30 – 18:30', 'next'],
+        ['19:00', 'Programar', '19:00 – 20:00 · projeto paralelo', 'next'],
+        ['22:00', 'Fechar o dia', 'done-list + relatório pro parceiro', 'next']
+      ]
+    };
+    const day = this.state.day;
+    const plan = ((day === 1 || day === 3) ? plans.even : plans.odd).filter((b) => !(day === 6 && b[1] === 'Treino'));
+    const today = day === 0;
+    const key = day % 2;
+    const bells = this.state.bells[key] || [true, true, true, true, true, true];
+    const blocks = plan.map(([start, name, range, kind], i) => {
+      const k = today ? kind : 'next';
+      const isNow = k === 'now';
+      const past = k === 'past';
+      const bellOn = !!bells[i];
+      return {
+        start, name, range, isNow,
+        bg: isNow ? t.nowBg : (past ? t.surfaceDone : t.surface),
+        border: isNow ? t.nowBorder : (past ? t.borderDone : t.border),
+        ink: isNow ? t.nowInk : (past ? t.muted : t.ink),
+        sub: isNow ? t.nowInk : t.muted,
+        weight: isNow ? 600 : 400,
+        timeColor: isNow ? t.ink : t.muted,
+        bellOn, bellOff: !bellOn,
+        bellColor: isNow ? t.nowLabel : (bellOn ? t.ink : t.muted),
+        bellPressed: bellOn ? 'true' : 'false',
+        bellLabel: bellOn ? 'Lembrete ligado' : 'Lembrete desligado',
+        toggle: () => {
+          const all = Object.assign({}, this.state.bells);
+          const arr = (all[key] || [true, true, true, true, true, true]).slice();
+          arr[i] = !arr[i];
+          all[key] = arr;
+          this.setState({ bells: all });
+        }
+      };
+    });
+    return {
+      t, dark, light: !dark, days, blocks,
+      dayTitle: today ? 'HOJE · 17:40' : (wds[day] + ' · ' + (14 + day) + ' DEZ'),
+      toggleTheme: () => this.setState({ dark: !this.state.dark })
+    };
+  }
+}
+</script>
+</body>
+</html>

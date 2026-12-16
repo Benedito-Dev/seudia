@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seu Dia · Ajustes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input{font:inherit;color:inherit}
+a{text-decoration:none}
+input::placeholder{color:inherit;opacity:.55}
+</style>
+</helmet>
+<div style="width: 390px; height: 1100px; box-sizing: border-box; padding: 24px 20px 24px; background: {{t.bg}}; color: {{t.ink}}; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 18px; transition: background .25s, color .25s">
+
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="ProtoOpcao2.dc.html" style="height: 44px; display: flex; align-items: center; gap: 6px; color: {{t.muted}}; font-size: 14px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Hoje</a>
+  </div>
+  <h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.2">Ajustes</h1>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">RELATÓRIO DO DIA</span>
+    <div style="border-radius: 16px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 4px 16px; display: flex; flex-direction: column">
+      <label style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid {{t.border}}"><span style="font-size: 13px; color: {{t.muted}}">Parceiro de produtividade</span><input value="{{partner}}" onChange="{{onPartner}}" placeholder="Nome" style="height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid {{t.border}}; background: {{t.bg}}; padding: 0 12px; font-size: 15px"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid {{t.border}}"><span style="font-size: 13px; color: {{t.muted}}">WhatsApp dele</span><input value="{{phone}}" onChange="{{onPhone}}" inputMode="tel" placeholder="(00) 00000-0000" style="height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid {{t.border}}; background: {{t.bg}}; padding: 0 12px; font-size: 15px; font-variant-numeric: tabular-nums"></label>
+      <sc-for list="{{reportToggles}}" as="x" hint-placeholder-count="1">
+        <div style="min-height: 56px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">{{x.label}}</span><span style="font-size: 12px; color: {{t.muted}}">{{x.sub}}</span></span>
+          <button role="switch" aria-checked="{{x.checked}}" aria-label="{{x.label}}" onClick="{{x.toggle}}" style="width: 52px; height: 32px; flex-shrink: 0; border-radius: 16px; border: 0; background: {{x.track}}; padding: 3px; display: flex; justify-content: {{x.justify}}; cursor: pointer; transition: background .2s"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.2)"></span></button></div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">LEMBRETES</span>
+    <div style="border-radius: 16px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 4px 16px; display: flex; flex-direction: column">
+      <sc-for list="{{remindToggles}}" as="x" hint-placeholder-count="2">
+        <div style="min-height: 60px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid {{x.divider}}"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">{{x.label}}</span><span style="font-size: 12px; color: {{t.muted}}">{{x.sub}}</span></span>
+          <button role="switch" aria-checked="{{x.checked}}" aria-label="{{x.label}}" onClick="{{x.toggle}}" style="width: 52px; height: 32px; flex-shrink: 0; border-radius: 16px; border: 0; background: {{x.track}}; padding: 3px; display: flex; justify-content: {{x.justify}}; cursor: pointer; transition: background .2s"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.2)"></span></button></div>
+      </sc-for>
+      <div style="padding: 12px 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 15px">Fechar o dia às</span>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><sc-for list="{{closeOpts}}" as="o" hint-placeholder-count="4"><button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 40px; border-radius: 10px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.color}}; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; padding: 0">{{o.v}}</button></sc-for></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">TREINO</span>
+    <div style="border-radius: 16px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 15px">Dia de descanso</span>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px"><sc-for list="{{restDays}}" as="o" hint-placeholder-count="7"><button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" aria-label="{{o.full}}" style="height: 40px; border-radius: 10px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.color}}; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0">{{o.v}}</button></sc-for></div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">APARÊNCIA</span>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 14px; background: {{t.segBg}}"><sc-for list="{{themesOpts}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 40px; border-radius: 10px; border: 0; background: {{o.bg}}; color: {{o.color}}; font-size: 14px; font-weight: 600; cursor: pointer">{{o.v}}</button></sc-for></div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">CONEXÕES</span>
+    <div style="border-radius: 16px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 4px 16px; display: flex; flex-direction: column">
+      <div style="min-height: 56px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid {{t.border}}"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">Meu Bolso</span><span style="font-size: 12px; color: {{t.muted}}">mesmo banco · leitura e lançamentos</span></span><span style="font-size: 13px; font-weight: 600; color: {{t.progressText}}">Conectado</span></div>
+      <div style="min-height: 56px; display: flex; justify-content: space-between; align-items: center"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">Claude Duet</span><span style="font-size: 12px; color: {{t.muted}}">lembretes e cobrança via MCP</span></span><span style="font-size: 13px; font-weight: 600; color: {{t.sunText}}">Configurar</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: 'Sistema', partner: '', phone: '', sendReport: true, blocks: true, water: true, close: '22:00', rest: 6 };
+  }
+  renderVals() {
+    const themes = {
+      light: { bg: '#FAF7F2', surface: '#FFFFFF', border: '#E8E1D6', ink: '#1B1A17', muted: '#5F594F', sunText: '#B4531A', progress: '#1E9E85', progressText: '#16775F', off: '#D9D1C4', segBg: '#EFE8DC', segOn: '#FFFFFF' },
+      dark: { bg: '#0F1113', surface: '#191C1F', border: '#262A2E', ink: '#EEF1EF', muted: '#8E9592', sunText: '#F29A52', progress: '#4FD1B5', progressText: '#4FD1B5', off: '#3A3F44', segBg: '#191C1F', segOn: '#2A2F33' }
+    };
+    const s = this.state;
+    const dark = s.theme === 'Escuro';
+    const t = dark ? themes.dark : themes.light;
+    const chip = (on) => ({ bg: on ? t.ink : t.surface, color: on ? t.bg : t.ink, border: on ? t.ink : t.border });
+    const sw = (key, label, sub, last) => ({
+      label, sub, checked: s[key] ? 'true' : 'false',
+      track: s[key] ? t.progress : t.off,
+      justify: s[key] ? 'flex-end' : 'flex-start',
+      divider: last ? 'transparent' : t.border,
+      toggle: () => this.setState({ [key]: !s[key] })
+    });
+    const full = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
+    return {
+      t,
+      partner: s.partner, phone: s.phone,
+      onPartner: (e) => this.setState({ partner: e.target.value }),
+      onPhone: (e) => this.setState({ phone: e.target.value }),
+      reportToggles: [sw('sendReport', 'Enviar ao fechar o dia', 'abre o WhatsApp com a mensagem pronta', true)],
+      remindToggles: [
+        sw('blocks', 'Lembretes dos blocos', 'avisa no início de cada bloco da Rotina', false),
+        sw('water', 'Lembrete de água', 'a cada 2 horas, das 9h às 21h', false)
+      ],
+      closeOpts: ['21:00', '22:00', '23:00', '00:00'].map((v) => Object.assign({ v, pressed: s.close === v ? 'true' : 'false', pick: () => this.setState({ close: v }) }, chip(s.close === v))),
+      restDays: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map((v, i) => Object.assign({ v, full: full[i], pressed: s.rest === i ? 'true' : 'false', pick: () => this.setState({ rest: i }) }, chip(s.rest === i))),
+      themesOpts: ['Sistema', 'Claro', 'Escuro'].map((v) => ({ v, pressed: s.theme === v ? 'true' : 'false', bg: s.theme === v ? t.segOn : 'transparent', color: s.theme === v ? t.ink : t.muted, pick: () => this.setState({ theme: v }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

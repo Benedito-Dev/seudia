@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seu Dia · Bolso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit}
+a{text-decoration:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 20px 16px; background: {{t.bg}}; color: {{t.ink}}; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; transition: background .25s, color .25s">
+
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 31a14 14 0 0 1 28 0Z" fill="{{t.sun}}"/><line x1="4" y1="33" x2="44" y2="33" stroke="{{t.ink}}" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.2">Bolso</h1>
+      <span style="font-size: 12px; color: {{t.muted}}; padding-top: 4px">dezembro</span>
+    </div>
+    <button aria-label="Alternar modo claro e escuro" onClick="{{toggleTheme}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{t.border}}; background: {{t.surface}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <sc-if value="{{dark}}" hint-placeholder-val="{{ false }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="{{t.ink}}" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="{{t.ink}}" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </sc-if>
+      <sc-if value="{{light}}" hint-placeholder-val="{{ true }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="{{t.ink}}" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </sc-if>
+    </button>
+  </div>
+
+  <div role="tablist" aria-label="Seções do Bolso" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: {{t.segBg}}">
+    <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
+      <button role="tab" aria-selected="{{tb.selected}}" onClick="{{tb.pick}}" style="height: 36px; border-radius: 10px; border: 0; background: {{tb.bg}}; color: {{tb.color}}; font-size: 14px; font-weight: {{tb.weight}}; cursor: pointer; box-shadow: {{tb.shadow}}">{{tb.name}}</button>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{isHoje}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="border-radius: 20px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">PODE GASTAR HOJE</span>
+        <span style="font-size: 40px; font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: {{heroColor}}">{{heroValue}}</span>
+        <span style="font-size: 13px; color: {{heroSubColor}}">{{heroSub}}</span>
+        <div style="height: 6px; border-radius: 3px; background: {{t.track}}"><div style="width: {{todayPct}}; height: 6px; border-radius: 3px; background: {{barColor}}; transition: width .3s"></div></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 4px">
+          <sc-for list="{{quick}}" as="q" hint-placeholder-count="2">
+            <button onClick="{{q.add}}" style="height: 44px; border-radius: 12px; border: 1px solid {{t.border}}; background: {{t.bg}}; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 500; cursor: pointer">
+              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="{{t.ink}}" stroke-width="2.4" stroke-linecap="round"/></svg>{{q.label}}
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">{{spentTitle}}</span>
+        <sc-for list="{{spent}}" as="s" hint-placeholder-count="1">
+          <div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid {{t.border}}; background: {{t.surface}}; padding: 0 14px; display: flex; justify-content: space-between; align-items: center; font-size: 15px">
+            <span>{{s.name}} <span style="font-size: 12px; color: {{t.muted}}">· {{s.time}}</span></span>
+            <span style="font-weight: 600; font-variant-numeric: tabular-nums">{{s.value}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="border-radius: 16px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">LIMITES DO DIA</span>
+        <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Almoço <span style="font-size: 12px; color: {{t.muted}}">· R$ 13,50/dia</span></span><span style="font-weight: 600; font-variant-numeric: tabular-nums">resta R$ 240,52</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Gasolina <span style="font-size: 12px; color: {{t.muted}}">· R$ 17,83/dia</span></span><span style="font-weight: 600; font-variant-numeric: tabular-nums">resta R$ 317,26</span></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isMes}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <div style="border-radius: 14px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: {{t.muted}}">Entrou</span><span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">R$ 2.297,34</span><span style="font-size: 11px; color: {{t.muted}}">salário + extras</span></div>
+        <div style="border-radius: 14px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: {{t.muted}}">Contas do mês</span><span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">R$ 1.720,68</span><span style="font-size: 11px; color: {{t.muted}}">inclui parcelas</span></div>
+        <div style="border-radius: 14px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: {{t.muted}}">Gastos</span><span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">R$ 210,18</span><span style="font-size: 11px; font-weight: 600; color: {{t.progressText}}">R$ 160,35 a menos que nov</span></div>
+        <div style="border-radius: 14px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: {{t.muted}}">Disponível</span><span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">R$ 366,48</span><span style="font-size: 11px; color: {{t.muted}}">média de R$ 14,01/dia</span></div>
+      </div>
+      <div style="border-radius: 16px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">POR CATEGORIA · GASTO / LIMITE</span>
+        <sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{c.name}}</span><span style="font-variant-numeric: tabular-nums; color: {{c.valueColor}}; font-weight: 600">{{c.label}}</span></div>
+            <div style="height: 6px; border-radius: 3px; background: {{t.track}}"><div style="width: {{c.pct}}; height: 6px; border-radius: 3px; background: {{c.bar}}"></div></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">{{billsTitle}}</span>
+        <sc-for list="{{bills}}" as="b" hint-placeholder-count="3">
+          <button onClick="{{b.pay}}" aria-pressed="{{b.pressed}}" style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid {{b.border}}; background: {{b.bg}}; color: {{b.color}}; padding: 0 14px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; cursor: pointer; text-align: left">
+            <span style="display: flex; align-items: center; gap: 8px">
+              <sc-if value="{{b.paid}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="{{t.progress}}"/><path d="M5.5 9.2l2.3 2.3 4.7-4.9" fill="none" stroke="{{t.onProgress}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if>
+              <sc-if value="{{b.open}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 600; color: {{b.dueColor}}">{{b.due}}</span></sc-if>
+              {{b.name}}
+            </span>
+            <span style="font-weight: {{b.weight}}; font-variant-numeric: tabular-nums">{{b.value}}</span>
+          </button>
+        </sc-for>
+        <span style="font-size: 12px; color: {{t.muted}}">Toque numa conta pra marcar como paga.</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isMetas}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="border-radius: 20px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: center; gap: 16px">
+          <svg width="80" height="80" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="{{t.track}}" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="{{t.progress}}" stroke-width="7" stroke-dasharray="94.8 164" stroke-linecap="round" transform="rotate(-90 32 32)"/></svg>
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">DÍVIDA · 58% QUITADA</span>
+            <span style="font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums">Faltam R$ 1.256,34</span>
+            <span style="font-size: 13px; color: {{t.muted}}">R$ 1.700,64 já pagos · 13 parcelas</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+          <div style="display: flex; justify-content: space-between"><span>Mercado Pago</span><span style="font-weight: 600; font-variant-numeric: tabular-nums">R$ 847,92</span></div>
+          <div style="display: flex; justify-content: space-between"><span>Nubank</span><span style="font-weight: 600; font-variant-numeric: tabular-nums">R$ 250,00</span></div>
+          <div style="display: flex; justify-content: space-between"><span>PicPay</span><span style="font-weight: 600; font-variant-numeric: tabular-nums">R$ 158,42</span></div>
+        </div>
+        <div style="border-radius: 12px; background: {{t.bg}}; padding: 10px 12px; font-size: 13px; line-height: 19px">Sem antecipar, termina em <strong style="font-weight: 600">agosto de 2027</strong>. Pra bater a meta de <strong style="font-weight: 600">fevereiro</strong>, antecipe 6 parcelas (R$ 523,44) em 75 dias.</div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <div style="border-radius: 14px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: {{t.muted}}">Sem cartão</span><span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">12 dias</span><span style="font-size: 11px; color: {{t.muted}}">recorde: 29</span></div>
+        <div style="border-radius: 14px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: {{t.muted}}">Cofre de economia</span><span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">R$ 155,52</span><span style="font-size: 11px; color: {{t.muted}}">o que sobrou dos limites</span></div>
+      </div>
+      <div style="border-radius: 14px; background: {{t.surface}}; border: 1px solid {{t.border}}; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; min-height: 56px; box-sizing: border-box">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">Baú de metas</span><span style="font-size: 12px; color: {{t.muted}}">1 meta aberta · trancada até quitar a dívida</span></div>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </sc-if>
+
+  <nav aria-label="Principal" style="margin-top: auto; border-top: 1px solid {{t.border}}; padding-top: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 12px">
+    <a href="ProtoOpcao2.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.muted}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="{{t.muted}}" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="{{t.muted}}"/></svg>Hoje</a>
+    <a href="Trilha.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.muted}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c3 0 3-6 7-6s4-6 7-6" fill="none" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round"/><circle cx="5" cy="19" r="2" fill="{{t.muted}}"/><circle cx="19" cy="7" r="2" fill="{{t.muted}}"/></svg>Trilha</a>
+    <a href="Agenda.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.muted}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="{{t.muted}}" stroke-width="1.8"/><path d="M4 10h16M9 3v4M15 3v4" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round"/></svg>Rotina</a>
+    <a href="Bolso.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{t.ink}}; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3" fill="none" stroke="{{t.ink}}" stroke-width="2"/><path d="M15 12.5h2.5" stroke="{{t.ink}}" stroke-width="2" stroke-linecap="round"/></svg>Bolso</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { dark: false, tab: 'Hoje', spent: [{ name: 'Almoço', value: 6.5, time: '12:40' }], paid: { Telefone: false, Assinaturas: false, Faculdade: true } };
+  }
+  renderVals() {
+    const themes = {
+      light: { bg: '#FAF7F2', surface: '#FFFFFF', surfaceDone: '#FFFFFF', border: '#E8E1D6', borderDone: '#E8E1D6', ink: '#1B1A17', muted: '#5F594F', sun: '#E0772F', sunText: '#B4531A', progress: '#1E9E85', onProgress: '#FFFFFF', progressText: '#16775F', track: '#EFE8DC', segBg: '#EFE8DC', segOn: '#FFFFFF', segShadow: '0 1px 2px rgba(27,26,23,.12)' },
+      dark: { bg: '#0F1113', surface: '#191C1F', surfaceDone: '#14171A', border: '#262A2E', borderDone: '#1C2023', ink: '#EEF1EF', muted: '#8E9592', sun: '#F29A52', sunText: '#F29A52', progress: '#4FD1B5', onProgress: '#0F1113', progressText: '#4FD1B5', track: '#262A2E', segBg: '#191C1F', segOn: '#2A2F33', segShadow: 'none' }
+    };
+    const dark = this.state.dark;
+    const t = dark ? themes.dark : themes.light;
+    const fmt = (v) => 'R$ ' + Math.abs(v).toFixed(2).replace('.', ',');
+    const tabs = ['Hoje', 'Mês', 'Metas'].map((name) => {
+      const on = this.state.tab === name;
+      return { name, selected: on ? 'true' : 'false', bg: on ? t.segOn : 'transparent', color: on ? t.ink : t.muted, weight: on ? 600 : 500, shadow: on ? t.segShadow : 'none', pick: () => this.setState({ tab: name }) };
+    });
+    const spentList = this.state.spent;
+    const total = spentList.reduce((a, s) => a + s.value, 0);
+    const extra = total - 6.5;
+    const today = 21.56 - extra;
+    const month = 366.48 - extra;
+    const over = today < 0;
+    const add = (name, value) => () => {
+      const now = new Date();
+      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      this.setState({ spent: [{ name, value, time }].concat(this.state.spent) });
+    };
+    const catsRaw = [
+      ['Lazer', 99.37, 100], ['Gasolina', 75, 392.26], ['Almoço', 56.48, 297], ['RPG', 21.1, 0]
+    ];
+    const cats = catsRaw.map(([name, v, lim]) => {
+      const ratio = lim ? v / lim : 0;
+      const near = ratio >= 0.9;
+      return {
+        name,
+        label: lim ? fmt(v) + ' / ' + fmt(lim).replace('R$ ', '') : fmt(v) + ' · sem limite',
+        pct: lim ? Math.min(100, ratio * 100).toFixed(0) + '%' : '0%',
+        bar: near ? t.sun : t.ink,
+        valueColor: near ? t.sunText : t.ink
+      };
+    });
+    return {
+      t, dark, light: !dark, tabs,
+      isHoje: this.state.tab === 'Hoje',
+      isMes: this.state.tab === 'Mês',
+      isMetas: this.state.tab === 'Metas',
+      heroValue: over ? '– ' + fmt(today) : fmt(today),
+      heroColor: over ? t.sunText : t.ink,
+      heroSub: over ? 'Passou do limite de hoje. Amanhã o limite se ajusta.' : 'Disponível no mês: ' + fmt(month),
+      heroSubColor: over ? t.sunText : t.muted,
+      todayPct: Math.min(100, (total / 28.06) * 100).toFixed(0) + '%',
+      barColor: over ? t.sun : t.ink,
+      quick: [
+        { label: 'Almoço · R$ 6,50', add: add('Almoço', 6.5) },
+        { label: 'Gasolina · R$ 100', add: add('Gasolina', 100) }
+      ],
+      spent: spentList.slice(0, 2).map((s) => ({ name: s.name, time: s.time, value: fmt(s.value) })),
+      spentTitle: 'GASTOS DE HOJE · ' + fmt(total) + (spentList.length > 2 ? ' · +' + (spentList.length - 2) : ''),
+      cats,
+      bills: [['Telefone', 35.88, '17/12', true], ['Assinaturas', 74, 'pendente', false], ['Faculdade', 310, '', false]].map(([name, v, due, soon]) => {
+        const paid = !!this.state.paid[name];
+        return {
+          name, due, paid, open: !paid, pressed: paid ? 'true' : 'false',
+          value: fmt(v), weight: paid ? 400 : 600,
+          dueColor: soon ? t.sunText : t.muted,
+          bg: paid ? t.surfaceDone : t.surface, border: paid ? t.borderDone : t.border, color: paid ? t.muted : t.ink,
+          pay: () => this.setState({ paid: Object.assign({}, this.state.paid, { [name]: !paid }) })
+        };
+      }),
+      billsTitle: 'CONTAS FIXAS · ' + (2 + ['Telefone', 'Assinaturas'].filter((n) => this.state.paid[n]).length) + ' DE 5 PAGAS',
+      toggleTheme: () => this.setState({ dark: !this.state.dark })
+    };
+  }
+}
+</script>
+</body>
+</html>

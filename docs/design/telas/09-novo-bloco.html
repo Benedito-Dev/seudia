@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seu Dia · Novo bloco</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input{font:inherit;color:inherit}
+a{text-decoration:none}
+input::placeholder{color:inherit;opacity:.55}
+</style>
+</helmet>
+<div style="width: 390px; height: 860px; box-sizing: border-box; padding: 24px 20px 24px; background: #FAF7F2; color: #1B1A17; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 18px">
+
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="Agenda.dc.html" style="height: 44px; display: flex; align-items: center; gap: 6px; color: #5F594F; font-size: 14px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="#5F594F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rotina</a>
+    <span style="font-size: 13px; color: #5F594F">Novo bloco</span>
+  </div>
+
+  <sc-if value="{{editing}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #5F594F">NOME DO BLOCO</span>
+        <input value="{{name}}" onChange="{{onName}}" placeholder="Ex.: Leitura" style="height: 52px; box-sizing: border-box; border-radius: 14px; border: 1px solid {{nameBorder}}; background: #FFFFFF; padding: 0 16px; font-size: 17px; font-weight: 500"></label>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{times}}" as="tm" hint-placeholder-count="2">
+          <div style="border-radius: 14px; border: 1px solid {{tm.border}}; background: #FFFFFF; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 600; color: #5F594F">{{tm.label}}</span>
+            <div style="display: flex; align-items: center; justify-content: space-between">
+              <button onClick="{{tm.dec}}" aria-label="{{tm.decLabel}}" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: #FAF7F2; font-size: 18px; cursor: pointer">−</button>
+              <span style="font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{tm.value}}</span>
+              <button onClick="{{tm.inc}}" aria-label="{{tm.incLabel}}" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: #FAF7F2; font-size: 18px; cursor: pointer">+</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{hasIssue}}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="border-radius: 14px; background: #FBEBDD; border: 1px solid #F0C9A6; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 14px; font-weight: 600; color: #8A3E12">{{issue}}</span>
+          <button onClick="{{fix}}" style="align-self: flex-start; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #F0C9A6; background: #FFFFFF; font-size: 13px; font-weight: 600; color: #8A3E12; cursor: pointer">{{fixLabel}}</button>
+        </div>
+      </sc-if>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #5F594F">DIAS DA SEMANA</span>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button onClick="{{d.toggle}}" aria-pressed="{{d.pressed}}" aria-label="{{d.full}}" style="height: 44px; border-radius: 12px; border: 1px solid {{d.border}}; background: {{d.bg}}; color: {{d.color}}; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0">{{d.short}}</button></sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #5F594F">LEMBRETE</span>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{reminders}}" as="r" hint-placeholder-count="4"><button onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="height: 44px; border-radius: 12px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.color}}; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0">{{r.label}}</button></sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #5F594F">LIGAR A UM HÁBITO (OPCIONAL)</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{links}}" as="k" hint-placeholder-count="4"><button onClick="{{k.pick}}" aria-pressed="{{k.pressed}}" style="height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid {{k.border}}; background: {{k.bg}}; color: {{k.color}}; font-size: 13px; font-weight: 600; cursor: pointer">{{k.label}}</button></sc-for>
+        </div>
+        <span style="font-size: 12px; color: #5F594F">{{linkHint}}</span>
+      </div>
+
+      <button onClick="{{save}}" style="height: 52px; border-radius: 14px; border: 0; background: {{saveBg}}; color: {{saveColor}}; font-size: 16px; font-weight: 600; cursor: pointer">{{saveLabel}}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{saved}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 80px; text-align: center">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#1E9E85" stroke-width="7"/><path d="M22 33l7 7 13-15" fill="none" stroke="#1E9E85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span style="font-size: 20px; font-weight: 600">Bloco criado</span>
+      <span style="font-size: 15px; color: #5F594F; max-width: 300px">{{savedText}}</span>
+      <a href="Agenda.dc.html" style="margin-top: 12px; height: 48px; padding: 0 24px; border-radius: 14px; background: #1B1A17; color: #FAF7F2; font-size: 15px; font-weight: 600; display: flex; align-items: center">Ver na Rotina</a>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { name: 'Leitura', start: 21 * 60, end: 21 * 60 + 30, days: [true, true, true, true, true, false, false], remind: '5 min', link: 'Ler 10 páginas', saved: false, tried: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const hm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const blocks = [['Trabalho', 540, 960], ['Descompressão', 960, 990], ['Treino', 990, 1020], ['Programar', 1050, 1110], ['Faculdade', 1140, 1200], ['Fechar o dia', 1320, 1335]];
+    let issue = '', fixTo = null;
+    for (const [n, a, b] of blocks) {
+      if (s.start < b && s.end > a) { issue = 'Conflita com ' + n + ' (' + hm(a) + '–' + hm(b) + ').'; fixTo = b + (n === 'Treino' ? 30 : 0); break; }
+    }
+    if (!issue && s.start >= 1020 && s.start < 1050) { issue = 'Muito colado no Treino: deixe 30 min de intervalo depois dele.'; fixTo = 1050; }
+    const dur = s.end - s.start;
+    const chip = (on) => ({ bg: on ? '#1B1A17' : '#FFFFFF', color: on ? '#FAF7F2' : '#1B1A17', border: on ? '#1B1A17' : '#E8E1D6' });
+    const shift = (key, d) => () => {
+      let start = s.start, end = s.end;
+      if (key === 'start') { start = Math.max(300, Math.min(1425, start + d)); end = start + dur; }
+      else { end = Math.max(start + 15, Math.min(1439, end + d)); }
+      this.setState({ start, end });
+    };
+    const fullDays = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
+    const nameOk = !!s.name.trim();
+    const canSave = nameOk && !issue && s.days.some(Boolean);
+    return {
+      editing: !s.saved, saved: s.saved,
+      name: s.name,
+      onName: (e) => this.setState({ name: e.target.value }),
+      nameBorder: (s.tried && !nameOk) ? '#B4531A' : '#E8E1D6',
+      times: [
+        { label: 'Começa', value: hm(s.start), dec: shift('start', -15), inc: shift('start', 15), decLabel: 'Começar 15 min antes', incLabel: 'Começar 15 min depois', border: issue ? '#F0C9A6' : '#E8E1D6' },
+        { label: 'Termina', value: hm(s.end), dec: shift('end', -15), inc: shift('end', 15), decLabel: 'Terminar 15 min antes', incLabel: 'Terminar 15 min depois', border: issue ? '#F0C9A6' : '#E8E1D6' }
+      ],
+      hasIssue: !!issue, issue,
+      fixLabel: fixTo !== null ? 'Mover pra ' + hm(fixTo) : 'Ajustar',
+      fix: () => { if (fixTo !== null) this.setState({ start: fixTo, end: fixTo + dur }); },
+      days: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map((short, i) => Object.assign({ short, full: fullDays[i], pressed: s.days[i] ? 'true' : 'false', toggle: () => { const d = s.days.slice(); d[i] = !d[i]; this.setState({ days: d }); } }, chip(s.days[i]))),
+      reminders: ['Sem', 'Na hora', '5 min', '15 min'].map((label) => Object.assign({ label, pressed: s.remind === label ? 'true' : 'false', pick: () => this.setState({ remind: label }) }, chip(s.remind === label))),
+      links: ['Nenhum', 'Ler 10 páginas', 'Meditar 5 min', 'Treino'].map((label) => Object.assign({ label, pressed: s.link === label ? 'true' : 'false', pick: () => this.setState({ link: label }) }, chip(s.link === label))),
+      linkHint: s.link === 'Nenhum' ? 'Sem hábito ligado, o bloco serve só de lembrete.' : 'Quando você marcar "' + s.link + '", este bloco conta como cumprido.',
+      saveLabel: canSave ? 'Criar bloco' : (issue ? 'Ajuste o horário' : (!nameOk ? 'Dê um nome ao bloco' : 'Escolha ao menos um dia')),
+      saveBg: canSave ? '#E0772F' : '#E8E1D6',
+      saveColor: canSave ? '#1B1A17' : '#5F594F',
+      save: () => { if (canSave) this.setState({ saved: true }); else this.setState({ tried: true }); },
+      savedText: s.name.trim() + ' · ' + hm(s.start) + '–' + hm(s.end) + ' · ' + s.days.filter(Boolean).length + ' dias por semana' + (s.remind !== 'Sem' ? ' · lembrete ' + (s.remind === 'Na hora' ? 'na hora' : s.remind + ' antes') : '')
+    };
+  }
+}
+</script>
+</body>
+</html>

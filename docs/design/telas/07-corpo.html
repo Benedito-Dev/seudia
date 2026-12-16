@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seu Dia · Corpo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit}
+a{text-decoration:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 1140px; box-sizing: border-box; padding: 24px 20px 20px; background: {{t.bg}}; color: {{t.ink}}; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 14px; transition: background .25s, color .25s">
+
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="ProtoOpcao2.dc.html" style="height: 44px; display: flex; align-items: center; gap: 6px; color: {{t.muted}}; font-size: 14px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Hoje</a>
+    <button aria-label="Alternar modo claro e escuro" onClick="{{toggleTheme}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{t.border}}; background: {{t.surface}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <sc-if value="{{dark}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="{{t.ink}}" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="{{t.ink}}" stroke-width="1.8" stroke-linecap="round"/></svg></sc-if>
+      <sc-if value="{{light}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="{{t.ink}}" stroke-width="1.8" stroke-linejoin="round"/></svg></sc-if>
+    </button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.2">Corpo</h1>
+    <span style="font-size: 13px; color: {{t.muted}}">Segunda, 14/12 · descanso aos domingos</span>
+  </div>
+
+  <div style="border-radius: 20px; background: {{cardBg}}; border: 1px solid {{cardBorder}}; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; transition: background .3s">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">{{seriesTitle}}</span>
+      <span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: {{countColor}}">{{countLabel}}</span>
+    </div>
+    <div style="height: 6px; border-radius: 3px; background: {{t.track}}"><div style="width: {{pct}}; height: 6px; border-radius: 3px; background: {{t.progress}}; transition: width .3s"></div></div>
+
+    <sc-if value="{{viewing}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <sc-for list="{{series}}" as="x" hint-placeholder-count="5">
+          <button onClick="{{x.toggle}}" aria-pressed="{{x.pressed}}" style="height: 42px; border-radius: 12px; border: 1px solid {{x.border}}; background: {{x.bg}}; color: {{x.color}}; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; font-size: 15px">
+            <span style="display: flex; align-items: center; gap: 10px">
+              <sc-if value="{{x.done}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="{{t.progress}}"/><path d="M5.5 9.2l2.3 2.3 4.7-4.9" fill="none" stroke="{{t.onProgress}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if>
+              <sc-if value="{{x.open}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="{{t.openRing}}" stroke-width="1.5"/></svg></sc-if>
+              {{x.name}}
+            </span>
+            <span style="font-weight: 600; font-variant-numeric: tabular-nums">{{x.goal}}</span>
+          </button>
+        </sc-for>
+        <sc-for list="{{extras}}" as="e" hint-placeholder-count="0">
+          <div style="height: 42px; box-sizing: border-box; border-radius: 12px; border: 1.5px dashed {{t.border}}; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: {{t.muted}}">
+            <span>{{e.name}} <span style="font-size: 12px">· extra de hoje</span></span><span style="font-weight: 600; font-variant-numeric: tabular-nums">{{e.goal}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <button onClick="{{addExtra}}" style="height: 44px; border-radius: 12px; border: 1px solid {{t.border}}; background: {{t.bg}}; font-size: 14px; font-weight: 500; cursor: pointer">+ Extra só hoje</button>
+        <button onClick="{{startEdit}}" style="height: 44px; border-radius: 12px; border: 1px solid {{t.border}}; background: {{t.bg}}; font-size: 14px; font-weight: 500; cursor: pointer">Editar série</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <sc-for list="{{series}}" as="x" hint-placeholder-count="5">
+          <div style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid {{t.border}}; background: {{t.surface}}; padding: 0 4px 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: 15px">
+            <span>{{x.name}}</span>
+            <span style="display: flex; align-items: center; gap: 4px">
+              <button onClick="{{x.dec}}" aria-label="Diminuir meta" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: {{t.bg}}; font-size: 18px; cursor: pointer">−</button>
+              <span style="min-width: 58px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums">{{x.goal}}</span>
+              <button onClick="{{x.inc}}" aria-label="Aumentar meta" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: {{t.bg}}; font-size: 18px; cursor: pointer">+</button>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; color: {{t.muted}}">Dica do livro: comece com pouco (20 flexões, 20 abdominais) e suba aos poucos.</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <button onClick="{{addToSeries}}" style="height: 44px; border-radius: 12px; border: 1px solid {{t.border}}; background: {{t.bg}}; font-size: 14px; font-weight: 500; cursor: pointer">+ Adicionar à série</button>
+        <button onClick="{{endEdit}}" style="height: 44px; border-radius: 12px; border: 0; background: {{t.ink}}; color: {{t.bg}}; font-size: 14px; font-weight: 600; cursor: pointer">Salvar série</button>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{viewing}}" hint-placeholder-val="{{ true }}">
+  <div style="display: flex; flex-direction: column; gap: 14px">
+  <div style="border-radius: 20px; background: {{waterBg}}; border: 1px solid {{waterBorder}}; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; transition: background .3s">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">{{waterTitle}}</span>
+      <button onClick="{{toggleGoal}}" style="height: 32px; padding: 0 10px; margin-right: -6px; border: 0; background: transparent; font-size: 13px; font-weight: 600; color: {{t.sunText}}; cursor: pointer">{{goalBtn}}</button>
+    </div>
+    <sc-if value="{{notEditingGoal}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 28px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums">{{liters}}</span>
+            <span style="font-size: 13px; color: {{t.muted}}">{{waterSub}}</span>
+          </div>
+          <button onClick="{{addWater}}" style="height: 48px; padding: 0 16px; border-radius: 14px; border: 1px solid {{t.border}}; background: {{t.surface}}; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; cursor: pointer"><svg width="16" height="20" viewBox="0 0 24 30" aria-hidden="true"><path d="M4 3h16l-2 24H6Z" fill="none" stroke="{{t.ink}}" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 11v10M7 16h10" stroke="{{t.ink}}" stroke-width="2.2" stroke-linecap="round"/></svg>1 copo</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{glasses}}" as="g" hint-placeholder-count="6">
+            <button onClick="{{g.set}}" aria-label="{{g.label}}" style="width: 36px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
+              <svg width="26" height="32" viewBox="0 0 24 30" aria-hidden="true"><path d="M5.3 10h13.4l-1.4 16.5H6.7Z" fill="{{g.fill}}" style="transition: fill .2s"/><path d="M4 3h16l-2 24H6Z" fill="none" stroke="{{g.stroke}}" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{editingGoal}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; justify-content: space-between; border-radius: 14px; border: 1px solid {{t.border}}; background: {{t.bg}}; padding: 4px">
+          <button onClick="{{goalMinus}}" aria-label="Menos um copo na meta" style="width: 48px; height: 48px; border-radius: 10px; border: 0; background: {{t.surface}}; font-size: 22px; cursor: pointer">−</button>
+          <span style="font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{goal}} copos</span>
+          <button onClick="{{goalPlus}}" aria-label="Mais um copo na meta" style="width: 48px; height: 48px; border-radius: 10px; border: 0; background: {{t.surface}}; font-size: 22px; cursor: pointer">+</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">TAMANHO DO COPO</span>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{sizes}}" as="z" hint-placeholder-count="3"><button onClick="{{z.pick}}" aria-pressed="{{z.pressed}}" style="height: 44px; border-radius: 12px; border: 1px solid {{z.border}}; background: {{z.bg}}; color: {{z.color}}; font-size: 14px; font-weight: 600; cursor: pointer">{{z.label}}</button></sc-for>
+          </div>
+        </div>
+        <span style="font-size: 13px; color: {{t.muted}}">Meta do dia: {{goalLiters}}. O livro sugere 6 copos de água pura; suco e café não contam.</span>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{t.muted}}">REFEIÇÕES DE HOJE · 2 DE 4</span><a href="Registro.dc.html" style="font-size: 13px; font-weight: 600; color: {{t.sunText}}; padding: 8px 0">+ Adicionar</a></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{meals}}" as="m" hint-placeholder-count="4">
+        <a href="{{m.href}}" style="min-height: 104px; box-sizing: border-box; border-radius: 16px; border: {{m.borderStyle}}; background: {{m.bg}}; padding: 12px; display: flex; flex-direction: column; gap: 8px; color: {{t.ink}}">
+          <span style="display: flex; justify-content: space-between; align-items: center">
+            <span style="width: 36px; height: 36px; border-radius: 11px; background: {{m.iconBg}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{m.icon}}" fill="none" stroke="{{m.iconInk}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span style="font-size: 12px; font-weight: 600; color: {{t.muted}}; font-variant-numeric: tabular-nums">{{m.time}}</span>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 15px; font-weight: 600; color: {{m.titleColor}}">{{m.name}}</span>
+            <span style="font-size: 13px; line-height: 18px; color: {{t.muted}}">{{m.desc}}</span>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1140}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      dark: false, water: 4, goal: 6, ml: 250, editingGoal: false, editing: false, extras: [],
+      series: [
+        { name: 'Flexões', target: 120, unit: 'x', step: 10, done: true },
+        { name: 'Abdominais', target: 120, unit: 'x', step: 10, done: true },
+        { name: 'Curl de bíceps', target: 60, unit: 'x', step: 10, done: true },
+        { name: 'Tríceps francês', target: 60, unit: 'x', step: 10, done: false },
+        { name: 'Pular corda', target: 5, unit: 'min', step: 1, done: false }
+      ]
+    };
+  }
+  waterVals(t) {
+    const st = this.state;
+    const L = (n) => (n * st.ml / 1000).toFixed(st.ml % 1000 === 0 ? 0 : 2).replace(/0$/, '').replace('.', ',') + ' L';
+    const done = st.water >= st.goal;
+    const n = Math.max(st.goal, st.water);
+    return {
+      water: st.water, goal: st.goal,
+      editingGoal: st.editingGoal, notEditingGoal: !st.editingGoal,
+      waterTitle: done ? 'ÁGUA · META BATIDA' : 'ÁGUA · ' + st.water + ' DE ' + st.goal + ' COPOS',
+      goalBtn: st.editingGoal ? 'Pronto' : 'Meta: ' + st.goal + ' copos',
+      toggleGoal: () => this.setState({ editingGoal: !st.editingGoal }),
+      liters: L(st.water),
+      waterSub: done ? 'de ' + L(st.goal) + ' · meta batida' : 'de ' + L(st.goal) + ' · faltam ' + (st.goal - st.water) + (st.goal - st.water === 1 ? ' copo' : ' copos'),
+      goalLiters: L(st.goal) + ' (' + st.goal + ' × ' + st.ml + ' ml)',
+      waterBg: done ? t.soft : t.surface,
+      waterBorder: done ? t.softBorder : t.border,
+      glasses: Array.from({ length: n }, (_, i) => ({
+        fill: i < st.water ? t.progress : 'transparent',
+        stroke: i < st.water ? t.progress : t.openRing,
+        label: 'Marcar ' + (i + 1) + (i === 0 ? ' copo' : ' copos'),
+        set: () => this.setState({ water: st.water === i + 1 ? i : i + 1 })
+      })),
+      goalMinus: () => this.setState({ goal: Math.max(2, st.goal - 1) }),
+      goalPlus: () => this.setState({ goal: Math.min(16, st.goal + 1) }),
+      sizes: [200, 250, 300].map((ml) => ({ label: ml + ' ml', pressed: st.ml === ml ? 'true' : 'false', bg: st.ml === ml ? t.ink : t.surface, color: st.ml === ml ? t.bg : t.ink, border: st.ml === ml ? t.ink : t.border, pick: () => this.setState({ ml }) }))
+    };
+  }
+  mealVals(t) {
+    const icons = {
+      'Café': 'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3.5v2.5M12.5 3.5v2.5',
+      'Almoço': 'M5 3v7a2 2 0 0 0 2 2v9M9 3v7a2 2 0 0 1-2 2M7 3v6M18 3c-2 1.5-3 4-3 7h3v11',
+      'Lanche': 'M12 8c-3-2-7 0-7 5 0 4 3 8 5 8 1 0 1.4-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8 0-5-4-7-7-5zM12 8c0-2 1-3.5 3-4.5',
+      'Jantar': 'M3 12h18a9 9 0 0 1-18 0zM9 8c0-1.2 1.5-1.2 1.5-2.5M13.5 8c0-1.2 1.5-1.2 1.5-2.5'
+    };
+    const data = [['Café', '07:40', 'Pão com ovo e café'], ['Almoço', '12:40', 'Arroz, feijão, frango e salada'], ['Lanche', '', 'Toque pra registrar'], ['Jantar', '', 'Toque pra registrar']];
+    return data.map(([name, time, desc]) => {
+      const has = !!time;
+      return {
+        name, time: has ? time : '—', desc, icon: icons[name],
+        href: has ? '#' : 'Registro.dc.html',
+        bg: has ? t.surface : 'transparent',
+        borderStyle: has ? '1px solid ' + t.border : '1.5px dashed ' + t.border,
+        iconBg: has ? t.mealIcon : 'transparent',
+        iconInk: has ? t.mealInk : t.muted,
+        titleColor: has ? t.ink : t.muted
+      };
+    });
+  }
+  renderVals() {
+    const themes = {
+      light: { bg: '#FAF7F2', surface: '#FFFFFF', surfaceDone: '#FFFFFF', border: '#E8E1D6', borderDone: '#E8E1D6', ink: '#1B1A17', muted: '#5F594F', sunText: '#B4531A', progress: '#1E9E85', onProgress: '#FFFFFF', progressText: '#16775F', track: '#E6EEEA', openRing: '#9A9183', soft: '#EAF6F2', softBorder: '#BFE5D9', mealIcon: '#F3EEE6', mealInk: '#1B1A17' },
+      dark: { bg: '#0F1113', surface: '#191C1F', surfaceDone: '#14171A', border: '#262A2E', borderDone: '#1C2023', ink: '#EEF1EF', muted: '#8E9592', sunText: '#F29A52', progress: '#4FD1B5', onProgress: '#0F1113', progressText: '#4FD1B5', track: '#1E2B28', openRing: '#6B7472', soft: '#10221F', softBorder: '#1D3D36', mealIcon: '#22262A', mealInk: '#EEF1EF' }
+    };
+    const dark = this.state.dark;
+    const t = dark ? themes.dark : themes.light;
+    const list = this.state.series;
+    const doneCount = list.filter((x) => x.done).length;
+    const complete = doneCount === list.length;
+    const update = (i, patch) => {
+      const next = this.state.series.map((x, j) => (j === i ? Object.assign({}, x, patch) : x));
+      this.setState({ series: next });
+    };
+    const series = list.map((x, i) => ({
+      name: x.name,
+      goal: x.target + (x.unit === 'min' ? ' min' : 'x'),
+      done: x.done, open: !x.done, pressed: x.done ? 'true' : 'false',
+      bg: x.done ? t.surfaceDone : t.surface,
+      border: x.done ? t.borderDone : t.border,
+      color: x.done ? t.muted : t.ink,
+      toggle: () => update(i, { done: !x.done }),
+      dec: () => update(i, { target: Math.max(x.step, x.target - x.step) }),
+      inc: () => update(i, { target: x.target + x.step })
+    }));
+    const water = this.state.water;
+    return {
+      t, dark, light: !dark,
+      editing: this.state.editing, viewing: !this.state.editing,
+      series,
+      extras: this.state.extras.slice(0, 1).map((e) => ({ name: e.name, goal: e.goal })),
+      seriesTitle: this.state.editing ? 'EDITANDO A SÉRIE · VALE A PARTIR DE AMANHÃ' : (complete ? 'SÉRIE COMPLETA · TREINO MARCADO' : 'TREINO DO DIA · SÉRIE FIXA'),
+      countLabel: doneCount + ' de ' + list.length,
+      countColor: complete ? t.progressText : t.ink,
+      pct: (doneCount / list.length * 100).toFixed(0) + '%',
+      cardBg: complete && !this.state.editing ? t.soft : t.surface,
+      cardBorder: complete && !this.state.editing ? t.softBorder : t.border,
+      addExtra: () => { if (!this.state.extras.length) this.setState({ extras: [{ name: 'Barra fixa', goal: '10x' }] }); },
+      startEdit: () => this.setState({ editing: true }),
+      endEdit: () => this.setState({ editing: false }),
+      addToSeries: () => {
+        if (this.state.series.some((x) => x.name === 'Barra fixa')) return;
+        this.setState({ series: this.state.series.concat([{ name: 'Barra fixa', target: 10, unit: 'x', step: 2, done: false }]) });
+      },
+      addWater: () => this.setState({ water: Math.min(this.state.goal + 4, this.state.water + 1) }),
+      ...this.waterVals(t),
+      meals: this.mealVals(t),
+      toggleTheme: () => this.setState({ dark: !this.state.dark })
+    };
+  }
+}
+</script>
+</body>
+</html>

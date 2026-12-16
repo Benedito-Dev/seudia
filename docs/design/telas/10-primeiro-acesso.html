@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seu Dia · Primeiro acesso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input{font:inherit;color:inherit}
+a{text-decoration:none}
+input::placeholder{color:inherit;opacity:.55}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 20px 28px; background: #FAF7F2; color: #1B1A17; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 20px">
+
+  <div style="height: 44px; display: flex; align-items: center; justify-content: space-between">
+    <sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{back}}" aria-label="Voltar" style="width: 44px; height: 44px; margin-left: -12px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="#1B1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </sc-if>
+    <sc-if value="{{noBack}}" hint-placeholder-val="{{ true }}"><span></span></sc-if>
+    <div aria-label="{{stepLabel}}" style="display: flex; gap: 6px">
+      <sc-for list="{{dots}}" as="d" hint-placeholder-count="6"><span style="width: {{d.w}}; height: 6px; border-radius: 3px; background: {{d.c}}; transition: width .25s"></span></sc-for>
+    </div>
+  </div>
+
+  <sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 28px; padding-top: 40px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <svg width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 31a14 14 0 0 1 28 0Z" fill="#E0772F"/><line x1="4" y1="33" x2="44" y2="33" stroke="#1B1A17" stroke-width="3" stroke-linecap="round"/></svg>
+        <span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px; letter-spacing: -0.01em">seu dia</span>
+      </div>
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.15">Um hábito de cada vez. Um dia de cada vez.</h1>
+      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 22px">
+        <div style="display: flex; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c3 0 3-6 7-6s4-6 7-6" fill="none" stroke="#1E9E85" stroke-width="2" stroke-linecap="round"/><circle cx="5" cy="19" r="2" fill="#1E9E85"/><circle cx="19" cy="7" r="2" fill="#1E9E85"/></svg><span><strong style="font-weight: 600">Trilha de hábitos.</strong> O próximo só destrava quando os atuais viram rotina.</span></div>
+        <div style="display: flex; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="#1E9E85" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="#1E9E85" stroke-width="2" stroke-linecap="round"/></svg><span><strong style="font-weight: 600">Rotina com lembretes.</strong> Cada bloco do dia te avisa na hora.</span></div>
+        <div style="display: flex; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3" fill="none" stroke="#1E9E85" stroke-width="2"/><path d="M15 12.5h2.5" stroke="#1E9E85" stroke-width="2" stroke-linecap="round"/></svg><span><strong style="font-weight: 600">Corpo e bolso.</strong> O que comeu, o que treinou e o que gastou, no mesmo lugar.</span></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 20px; padding-top: 24px">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.25">Como você quer ser chamado?</h1>
+      <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #5F594F">SEU NOME</span>
+        <input value="{{name}}" onChange="{{onName}}" placeholder="Ex.: Benedito" style="height: 56px; box-sizing: border-box; border-radius: 14px; border: 1px solid {{nameBorder}}; background: #FFFFFF; padding: 0 16px; font-size: 18px"></label>
+      <sc-if value="{{nameErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; font-weight: 600; color: #B4531A">Digite seu nome pra continuar.</span></sc-if>
+      <span style="font-size: 14px; color: #5F594F">Ele aparece na saudação e no relatório pro seu parceiro.</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 18px; padding-top: 8px">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.25">Como é o seu dia?</h1>
+      <span style="font-size: 14px; color: #5F594F; margin-top: -8px">Com isso montamos sua primeira Rotina. Dá pra mudar depois.</span>
+      <sc-for list="{{questions}}" as="q" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #5F594F">{{q.label}}</span>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{q.opts}}" as="o" hint-placeholder-count="4"><button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 44px; border-radius: 12px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.color}}; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer">{{o.v}}</button></sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.25">Escolha até 3 hábitos pra começar</h1>
+      <span style="font-size: 14px; color: #5F594F">Comece com poucos. O próximo destrava quando estes virarem rotina.</span>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <sc-for list="{{habits}}" as="h" hint-placeholder-count="7">
+          <button onClick="{{h.pick}}" aria-pressed="{{h.pressed}}" style="min-height: 52px; border-radius: 14px; border: 1px solid {{h.border}}; background: #FFFFFF; padding: 6px 14px; display: flex; align-items: center; gap: 12px; text-align: left; cursor: {{h.cursor}}; opacity: {{h.opacity}}">
+            <sc-if value="{{h.on}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#1E9E85"/><path d="M5.5 9.2l2.3 2.3 4.7-4.9" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if>
+            <sc-if value="{{h.off}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#9A9183" stroke-width="1.5"/></svg></sc-if>
+            <span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px">{{h.name}}</span><span style="font-size: 12px; color: #5F594F">{{h.meta}}</span></span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding-top: 8px">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.25">Instale o Seu Dia e ative os avisos</h1>
+      <span style="font-size: 14px; line-height: 20px; color: #5F594F; margin-top: -4px">No iPhone, os lembretes só chegam se o app estiver na tela de início. Leva 10 segundos.</span>
+      <div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E1D6; padding: 4px 16px; display: flex; flex-direction: column">
+        <div style="min-height: 60px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #E8E1D6"><span style="width: 28px; height: 28px; border-radius: 14px; background: #1B1A17; color: #FAF7F2; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0">1</span><span style="font-size: 15px; flex: 1">Toque em <strong style="font-weight: 600">Compartilhar</strong> no Safari</span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="#1B1A17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div style="min-height: 60px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #E8E1D6"><span style="width: 28px; height: 28px; border-radius: 14px; background: #1B1A17; color: #FAF7F2; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0">2</span><span style="font-size: 15px; flex: 1">Escolha <strong style="font-weight: 600">Adicionar à Tela de Início</strong></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="#1B1A17" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="#1B1A17" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div style="min-height: 60px; display: flex; align-items: center; gap: 12px"><span style="width: 28px; height: 28px; border-radius: 14px; background: #1B1A17; color: #FAF7F2; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0">3</span><span style="font-size: 15px; flex: 1">Abra pelo ícone e ative os avisos</span><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 31a14 14 0 0 1 28 0Z" fill="#E0772F"/><line x1="4" y1="33" x2="44" y2="33" stroke="#1B1A17" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+      </div>
+      <sc-if value="{{notifOn}}" hint-placeholder-val="{{ false }}">
+        <div style="min-height: 52px; box-sizing: border-box; border-radius: 14px; background: #EAF6F2; border: 1px solid #BFE5D9; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#1E9E85"/><path d="M5.5 9.2l2.3 2.3 4.7-4.9" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Avisos ativados</div>
+      </sc-if>
+      <sc-if value="{{notifOff}}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{skipNotif}}" style="align-self: center; height: 44px; padding: 0 12px; border: 0; background: transparent; font-size: 14px; color: #5F594F; cursor: pointer">Agora não (os lembretes não vão chegar)</button>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{s5}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 20px; padding-top: 40px">
+      <svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#1E9E85" stroke-width="7"/><path d="M22 33l7 7 13-15" fill="none" stroke="#1E9E85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.15">Tudo pronto, {{displayName}}.</h1>
+      <div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E1D6; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+        <div style="display: flex; justify-content: space-between"><span style="color: #5F594F">Rotina</span><span style="font-weight: 600">{{summaryRotina}}</span></div>
+        <div style="display: flex; justify-content: space-between"><span style="color: #5F594F">Fechar o dia</span><span style="font-weight: 600">{{summaryClose}}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 16px"><span style="color: #5F594F">Trilha</span><span style="font-weight: 600; text-align: right">{{summaryHabits}}</span></div>
+      </div>
+      <span style="font-size: 14px; color: #5F594F">{{doneNote}}</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showNext}}" hint-placeholder-val="{{ true }}">
+    <button onClick="{{next}}" style="height: 56px; border-radius: 14px; border: 0; background: #E0772F; color: #1B1A17; font-size: 16px; font-weight: 600; cursor: pointer">{{nextLabel}}</button>
+  </sc-if>
+  <sc-if value="{{s5}}" hint-placeholder-val="{{ false }}">
+    <a href="ProtoOpcao2.dc.html" style="height: 56px; border-radius: 14px; background: #E0772F; color: #1B1A17; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Ir pro meu dia</a>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 0, name: '', nameErr: false, leave: '08:30', back: '16:00', close: '22:00', picked: [], pickErr: false, notif: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const step = s.step;
+    const chip = (on) => ({ bg: on ? '#1B1A17' : '#FFFFFF', color: on ? '#FAF7F2' : '#1B1A17', border: on ? '#1B1A17' : '#E8E1D6' });
+    const q = (label, key, values) => ({ label, opts: values.map((v) => Object.assign({ v, pressed: s[key] === v ? 'true' : 'false', pick: () => this.setState({ [key]: v }) }, chip(s[key] === v))) });
+    const list = [
+      ['Arrumar a cama', 'Produtividade · 3 min'],
+      ["Beber 6 copos d'água", 'Corpo · ao longo do dia'],
+      ['Treino curto', 'Corpo · 15 min'],
+      ['Ler 10 páginas', 'Conhecimento · 10 min'],
+      ['Bloco de foco sem celular', 'Produtividade · 20 min'],
+      ['Anotar os gastos do dia', 'Dinheiro · 2 min'],
+      ['Mandar mensagem pra alguém que você ama', 'Pessoas · 1 min']
+    ];
+    const full = s.picked.length >= 3;
+    const habits = list.map(([name, meta]) => {
+      const on = s.picked.indexOf(name) >= 0;
+      return {
+        name, meta, on, off: !on, pressed: on ? 'true' : 'false',
+        border: on ? '#1E9E85' : '#E8E1D6',
+        opacity: (!on && full) ? 0.5 : 1,
+        cursor: (!on && full) ? 'not-allowed' : 'pointer',
+        pick: () => {
+          const cur = this.state.picked;
+          if (on) this.setState({ picked: cur.filter((x) => x !== name) });
+          else if (cur.length < 3) this.setState({ picked: cur.concat([name]), pickErr: false });
+        }
+      };
+    });
+    const next = () => {
+      if (step === 1 && !s.name.trim()) { this.setState({ nameErr: true }); return; }
+      if (step === 3 && s.picked.length === 0) { this.setState({ pickErr: true }); return; }
+      if (step === 4 && !s.notif) { this.setState({ notif: true }); return; }
+      this.setState({ step: step + 1 });
+    };
+    const labels = ['Começar', 'Continuar', 'Continuar', s.picked.length ? 'Começar com ' + s.picked.length + (s.picked.length === 1 ? ' hábito' : ' hábitos') : 'Escolha pelo menos 1', s.notif ? 'Continuar' : 'Ativar avisos'];
+    return {
+      s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5,
+      notifOn: s.notif, notifOff: !s.notif,
+      skipNotif: () => this.setState({ step: 5 }),
+      canBack: step > 0 && step < 5, noBack: !(step > 0 && step < 5),
+      back: () => this.setState({ step: step - 1 }),
+      dots: [0, 1, 2, 3, 4, 5].map((i) => ({ w: i === step ? '22px' : '6px', c: i <= step ? '#1B1A17' : '#E8E1D6' })),
+      stepLabel: 'Passo ' + (step + 1) + ' de 6',
+      name: s.name,
+      onName: (e) => this.setState({ name: e.target.value, nameErr: false }),
+      nameErr: s.nameErr,
+      nameBorder: s.nameErr ? '#B4531A' : '#E8E1D6',
+      questions: [
+        q('SAIO DE CASA ÀS', 'leave', ['07:00', '08:00', '08:30', '09:00']),
+        q('VOLTO PRA CASA ÀS', 'back', ['16:00', '17:00', '18:00', '19:00']),
+        q('QUERO FECHAR O DIA ÀS', 'close', ['21:00', '22:00', '23:00', '00:00'])
+      ],
+      habits,
+      showNext: step < 5,
+      next,
+      nextLabel: labels[step],
+      displayName: s.name.trim() || 'você',
+      summaryRotina: s.leave + ' → ' + s.back,
+      summaryClose: s.close,
+      summaryHabits: s.picked.join(' · ') || '—',
+      doneNote: s.notif ? 'Amanhã de manhã o primeiro lembrete chega. Bom começo.' : 'Os avisos estão desligados. Dá pra ativar depois em Ajustes.'
+    };
+  }
+}
+</script>
+</body>
+</html>
