@@ -15,7 +15,7 @@ Sistema de hábitos, rotina, corpo e bolso. Uso pessoal primeiro, produto depois
 
 ## Stack
 Next.js (App Router) + TypeScript, Vercel, Neon (schema `seudia`, mesmo banco do Meu Bolso),
-mesmo ORM do Meu Bolso, PWA + Web Push. Datas guardadas em UTC; fuso do usuário no perfil.
+Prisma (mesmo ORM do Meu Bolso), PWA + Web Push. Datas guardadas em UTC; fuso do usuário no perfil.
 
 ## Qualidade
 - `npm test`: Vitest para as regras em `src/lib/rules` (dia firme, trilha, validação de blocos).

@@ -83,7 +83,7 @@ A stack repete a do Meu Bolso para que os dois virem um app só sem migração: 
 | App | Next.js (App Router) + TypeScript, Server Components e Server Actions | Mesma base do Meu Bolso |
 | Hospedagem | Vercel | Já é onde o Meu Bolso roda |
 | Banco | Neon Postgres, **mesmo projeto do Meu Bolso**, schema novo `seudia` | Um banco só; o Bolso lê e escreve direto nas tabelas que já existem |
-| ORM | O mesmo que o Meu Bolso usa | Evita duas camadas de acesso ao mesmo banco |
+| ORM | Prisma (o mesmo do Meu Bolso) | Evita duas camadas de acesso ao mesmo banco |
 | Estilo | Tokens do design system como variáveis CSS em `globals.css`, `[data-theme="dark"]` no `<html>` | Claro e escuro saem dos mesmos nomes |
 | Fontes | `next/font/google`: Inter e Fraunces | Sem flash de fonte |
 | PWA | `manifest.webmanifest` (display standalone, ícones com o símbolo) + service worker | Instalar no iPhone é obrigatório para receber avisos |
@@ -95,7 +95,7 @@ A stack repete a do Meu Bolso para que os dois virem um app só sem migração: 
 
 **Pontos a confirmar antes de codar:**
 
-- [ ] Qual ORM o Meu Bolso usa (Drizzle, Prisma, SQL puro).
+- [x] ORM do Meu Bolso: Prisma (confirmado).
 - [ ] Se o plano da Vercel permite cron de minuto em minuto. Se não, usar um agendador externo (por exemplo Upstash QStash) chamando a mesma rota.
 - [ ] Mesmo sendo um usuário só, toda tabela nasce com `user_id`. Assim, vender depois não exige migrar dados.
 
