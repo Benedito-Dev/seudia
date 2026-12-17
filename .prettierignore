@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+build
+coverage
+playwright-report
+test-results
+package-lock.json
+docs
+public/icons
+src/generated
+CLAUDE.md
+README.md

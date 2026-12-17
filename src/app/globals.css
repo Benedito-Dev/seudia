@@ -1,0 +1,184 @@
+/* Gerado a partir de docs/design/tokens.json. Não edite os valores à mão. */
+
+:root {
+  color-scheme: light;
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-done: #ffffff;
+  --border: #e8e1d6;
+  --border-done: #e8e1d6;
+  --ink: #1b1a17;
+  --muted: #5f594f;
+  --sun: #e0772f;
+  --sun-text: #b4531a;
+  --progress: #1e9e85;
+  --on-progress: #ffffff;
+  --progress-track: #e6eeea;
+  --progress-soft: #eaf6f2;
+  --progress-soft-border: #bfe5d9;
+  --open-ring: #9a9183;
+  --now-bg: #1b1a17;
+  --now-ink: #faf7f2;
+  --now-border: #1b1a17;
+  --now-label: #f29a52;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  --touch-min: 44px;
+  --ring-lg: 88px;
+  --ring-stroke: 7px;
+  --icon: 22px;
+}
+
+/* Sem escolha salva, segue o sistema. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1113;
+    --surface: #191c1f;
+    --surface-done: #14171a;
+    --border: #262a2e;
+    --border-done: #1c2023;
+    --ink: #eef1ef;
+    --muted: #8e9592;
+    --sun: #f29a52;
+    --sun-text: #f29a52;
+    --progress: #4fd1b5;
+    --on-progress: #0f1113;
+    --progress-track: #1e2b28;
+    --progress-soft: #10221f;
+    --progress-soft-border: #1d3d36;
+    --open-ring: #6b7472;
+    --now-bg: #261c13;
+    --now-ink: #f6eadc;
+    --now-border: #4a3422;
+    --now-label: #f29a52;
+  }
+}
+
+/* Escolha explícita da pessoa. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1113;
+  --surface: #191c1f;
+  --surface-done: #14171a;
+  --border: #262a2e;
+  --border-done: #1c2023;
+  --ink: #eef1ef;
+  --muted: #8e9592;
+  --sun: #f29a52;
+  --sun-text: #f29a52;
+  --progress: #4fd1b5;
+  --on-progress: #0f1113;
+  --progress-track: #1e2b28;
+  --progress-soft: #10221f;
+  --progress-soft-border: #1d3d36;
+  --open-ring: #6b7472;
+  --now-bg: #261c13;
+  --now-ink: #f6eadc;
+  --now-border: #4a3422;
+  --now-label: #f29a52;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family:
+    var(--font-sans),
+    Inter,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 15px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.font-display {
+  font-family: var(--font-display), Fraunces, Georgia, serif;
+}
+
+.t-logo {
+  font-family: var(--font-display), Fraunces, Georgia, serif;
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.t-greeting {
+  font-family: var(--font-display), Fraunces, Georgia, serif;
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 600;
+}
+.t-number-xl {
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+.t-title {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.t-body-strong {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+}
+.t-body {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+}
+.t-label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.t-overline {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.t-micro {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}

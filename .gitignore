@@ -7,3 +7,11 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# Prisma Client gerado (npm run db:generate)
+/src/generated
+
+# Saídas de teste
+/test-results
+/playwright-report
+/coverage
