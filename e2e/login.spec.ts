@@ -14,15 +14,15 @@ test("senha errada é recusada", async ({ page }) => {
   await expect(page).toHaveURL(/\/entrar$/);
 });
 
-test("senha certa abre a Home e a sessão persiste", async ({ page }) => {
+test("senha certa abre o app e a sessão persiste", async ({ page }) => {
   await page.goto("/entrar");
   await page.getByLabel("Senha").fill("senha-de-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page).toHaveURL("/");
-  await expect(page.getByRole("heading", { name: "Bom dia." })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Principal" })).toBeVisible();
 
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Bom dia." })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Principal" })).toBeVisible();
 });
 
 test("sair volta para /entrar", async ({ page }) => {
@@ -30,7 +30,7 @@ test("sair volta para /entrar", async ({ page }) => {
   await page.getByLabel("Senha").fill("senha-de-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page).toHaveURL("/");
-  await expect(page.getByRole("heading", { name: "Bom dia." })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Principal" })).toBeVisible();
   await page.getByRole("button", { name: "Sair" }).click();
   await expect(page).toHaveURL(/\/entrar$/);
 });

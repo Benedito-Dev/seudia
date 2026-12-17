@@ -1,0 +1,44 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  transition: background 0.3s;
+}
+
+.completo {
+  background: var(--progress-soft);
+  border-color: var(--progress-soft-border);
+}
+
+.anel {
+  position: relative;
+  width: var(--ring-lg);
+  height: var(--ring-lg);
+  flex: none;
+}
+
+.check {
+  position: absolute;
+  inset: 0;
+}
+
+.arco {
+  transition: stroke-dasharray 0.4s ease;
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arco,
+  .card {
+    transition: none;
+  }
+}

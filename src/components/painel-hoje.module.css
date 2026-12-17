@@ -1,0 +1,62 @@
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.erro {
+  margin: 0;
+  color: var(--sun-text);
+}
+
+.atalho,
+.atalhoDestaque {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+}
+
+.atalhoDestaque {
+  border-color: var(--ink);
+}
+
+.atalho:focus-visible,
+.atalhoDestaque:focus-visible,
+.fab:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.fab {
+  position: fixed;
+  right: max(var(--space-5), calc((100vw - 480px) / 2 + var(--space-5)));
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--radius-full);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+  -webkit-tap-highlight-color: transparent;
+}

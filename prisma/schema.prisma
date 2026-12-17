@@ -50,6 +50,13 @@ enum HabitStatus {
   @@schema("seudia")
 }
 
+enum HabitAuto {
+  treino
+  agua
+
+  @@schema("seudia")
+}
+
 enum BlockKind {
   normal
   treino
@@ -109,6 +116,9 @@ model Profile {
   waterGoalCups Int         @default(6) @map("water_goal_cups")
   cupMl         Int         @default(250) @map("cup_ml")
   theme         ThemeChoice @default(sistema)
+  /// Liga/desliga os avisos de bloco e de água (o de fechar o dia não desliga).
+  notifyBlocks  Boolean     @default(true) @map("notify_blocks")
+  notifyWater   Boolean     @default(true) @map("notify_water")
   createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt     DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
 
@@ -131,6 +141,8 @@ model Habit {
   status        HabitStatus    @default(biblioteca)
   queuePosition Int?           @map("queue_position")
   activatedAt   DateTime?      @map("activated_at") @db.Timestamptz(6)
+  /// Hábitos que se marcam sozinhos: treino (série completa) e água (meta batida).
+  autoSource    HabitAuto?     @map("auto_source")
   createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt     DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
 
@@ -248,6 +260,7 @@ model Meal {
   createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
 
+  @@unique([userId, date, slot])
   @@index([userId, date])
   @@map("meals")
   @@schema("seudia")

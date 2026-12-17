@@ -19,6 +19,13 @@ export default defineConfig({
     env: {
       APP_PASSWORD: "senha-de-teste",
       SESSION_SECRET: "segredo-de-teste-com-mais-de-32-caracteres",
+      // Testes que usam o banco só rodam se estas variáveis existirem (use um branch de teste do Neon).
+      ...(process.env.E2E_DATABASE_URL
+        ? {
+            DATABASE_URL: process.env.E2E_DATABASE_URL,
+            APP_USER_ID: process.env.E2E_APP_USER_ID ?? "",
+          }
+        : {}),
     },
   },
 });

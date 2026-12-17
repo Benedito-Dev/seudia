@@ -1,0 +1,106 @@
+.exercicio {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.exercicio:focus-visible,
+.refeicao:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.exercicioFeito {
+  background: var(--surface-done);
+  border-color: var(--border-done);
+  color: var(--muted);
+}
+
+.marca {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--open-ring);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.marcaFeita {
+  background: var(--progress);
+  border-color: var(--progress);
+  color: var(--on-progress);
+}
+
+.itemEdicao {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  flex-wrap: wrap;
+}
+
+.novo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.copos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.copo {
+  width: 22px;
+  height: 28px;
+  border: 1.5px solid var(--open-ring);
+  border-radius: 4px 4px 8px 8px;
+}
+
+.copoCheio {
+  background: var(--progress);
+  border-color: var(--progress);
+}
+
+.refeicoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.refeicao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-height: 80px;
+  padding: var(--space-3);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.refeicaoVazia {
+  background: transparent;
+  border-style: dashed;
+  color: var(--muted);
+}

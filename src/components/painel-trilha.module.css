@@ -1,0 +1,73 @@
+.destrave {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--now-bg);
+  color: var(--now-ink);
+  border: 1px solid var(--now-border);
+  border-radius: var(--radius-lg);
+}
+
+.destraveRotulo {
+  color: var(--now-label);
+}
+
+.destraveNome {
+  flex: 1;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.trocar {
+  color: var(--now-label);
+  font-size: 14px;
+  text-decoration: underline;
+  min-height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+}
+
+.segmentos {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-1);
+}
+
+.segmento {
+  height: 8px;
+  background: var(--progress-track);
+  border-radius: var(--radius-full);
+}
+
+.segmentoCheio {
+  background: var(--progress);
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: 0 14px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+
+.linha:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.tag {
+  padding: 2px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+}

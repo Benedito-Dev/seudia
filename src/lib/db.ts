@@ -10,9 +10,20 @@ function criarClient(): PrismaClient {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL não definida.");
   // As tabelas do Seu Dia estão no schema "seudia" (cada modelo tem @@schema).
-  return new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
+  // DATABASE_POOL_MAX é opcional: limita as conexões abertas (padrão do driver: 10).
+  const max = process.env.DATABASE_POOL_MAX
+    ? Number(process.env.DATABASE_POOL_MAX)
+    : undefined;
+  return new PrismaClient({ adapter: new PrismaPg({ connectionString: url, max }) });
 }
 
-export const db = globalParaPrisma.prisma ?? criarClient();
+function cliente(): PrismaClient {
+  globalParaPrisma.prisma ??= criarClient();
+  return globalParaPrisma.prisma;
+}
 
-if (process.env.NODE_ENV !== "production") globalParaPrisma.prisma = db;
+// A conexão só abre no primeiro uso: o build do Next importa os módulos antes
+// de existir banco, e não deve falhar por isso.
+export const db = new Proxy({} as PrismaClient, {
+  get: (_alvo, propriedade) => Reflect.get(cliente(), propriedade),
+});
