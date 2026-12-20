@@ -2,16 +2,34 @@
 
 import {
   useActionState,
+  useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   type CSSProperties,
 } from "react";
 import Link from "next/link";
 import { Simbolo } from "@/components/simbolo";
+import { MARCA_SAIDA } from "@/components/botao-sair";
 import { entrar, type EstadoEntrar } from "./acoes";
 import styles from "./entrar.module.css";
 
 const inicial: EstadoEntrar = { erro: null };
+
+// A marca de "acabei de sair" é lida uma vez e guardada, para a tela não piscar
+// quando a marca é apagada logo depois.
+let saiuAgora: boolean | null = null;
+function lerSaida(): boolean {
+  if (saiuAgora === null) {
+    try {
+      saiuAgora = sessionStorage.getItem(MARCA_SAIDA) === "1";
+    } catch {
+      saiuAgora = false;
+    }
+  }
+  return saiuAgora;
+}
+const semAssinatura = () => () => {};
 
 const FRASES = [
   "Um hábito de cada vez.",
@@ -79,6 +97,23 @@ function lerMomento(marca: string): Momento {
 export function EntrarInterativo() {
   const [estado, acao, pendente] = useActionState(entrar, inicial);
   const [visivel, setVisivel] = useState(false);
+  // O e-mail fica guardado aqui: o formulário limpa os campos depois de cada envio,
+  // mas só a senha deve ser apagada quando o login falha.
+  const [email, setEmail] = useState("");
+  const senhaRef = useRef<HTMLInputElement>(null);
+  // Veio de "Sair"? Então a tela nasce do escuro, em continuidade com a despedida.
+  const veioDeSair = useSyncExternalStore(semAssinatura, lerSaida, () => false);
+  const [veuTerminou, setVeuTerminou] = useState(false);
+  const veu = veioDeSair && !veuTerminou;
+  useEffect(
+    () => () => {
+      saiuAgora = null;
+    },
+    [],
+  );
+  useEffect(() => {
+    if (estado.erro) senhaRef.current?.focus();
+  }, [estado]);
   const marca = useSyncExternalStore(assinar, agoraDoAparelho, () => "");
   const momento = lerMomento(marca);
 
@@ -93,6 +128,18 @@ export function EntrarInterativo() {
 
   return (
     <main className={styles.tela}>
+      {veu ? (
+        <div
+          className={styles.veu}
+          aria-hidden="true"
+          onAnimationEnd={() => {
+            try {
+              sessionStorage.removeItem(MARCA_SAIDA);
+            } catch {}
+            setVeuTerminou(true);
+          }}
+        />
+      ) : null}
       <section className={styles.esquerda}>
         <div className={styles.marca}>
           <Simbolo tamanho={34} />
@@ -134,6 +181,8 @@ export function EntrarInterativo() {
                   autoComplete="username"
                   required
                   autoFocus
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="voce@email.com"
                   className={styles.input}
                   aria-invalid={estado.erro ? true : undefined}
@@ -160,6 +209,7 @@ export function EntrarInterativo() {
                   <path d="M8 11V8a4 4 0 018 0v3" />
                 </svg>
                 <input
+                  ref={senhaRef}
                   name="senha"
                   type={visivel ? "text" : "password"}
                   autoComplete="current-password"
@@ -197,6 +247,12 @@ export function EntrarInterativo() {
               </span>
             </label>
 
+            <div className={styles.linhaSenha}>
+              <Link href="/esqueci-a-senha" className={`t-label ${styles.esqueci}`}>
+                Esqueci a senha
+              </Link>
+            </div>
+
             {estado.erro ? (
               <p
                 key={estado.erro}
@@ -223,29 +279,12 @@ export function EntrarInterativo() {
               )}
             </button>
           </form>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              gap: 12,
-            }}
-          >
-            <Link
-              href="/esqueci-a-senha"
-              className="t-label"
-              style={{ color: "var(--muted)", textDecoration: "underline" }}
-            >
-              Esqueci a senha
-            </Link>
-            <Link
-              href="/criar-conta"
-              className="t-label"
-              style={{ color: "var(--muted)", textDecoration: "underline" }}
-            >
-              Criar conta
-            </Link>
+          <div className={styles.ou} aria-hidden="true">
+            <span>ou</span>
           </div>
+          <Link href="/criar-conta" className={styles.criarConta}>
+            Criar conta
+          </Link>
         </div>
 
         <p className={`t-label ${styles.rodape}`}>Seus dados ficam só com você.</p>

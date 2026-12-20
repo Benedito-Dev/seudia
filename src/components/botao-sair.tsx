@@ -8,6 +8,8 @@ import ui from "./ui.module.css";
 import styles from "./botao-sair.module.css";
 
 const DURACAO_MS = 1500;
+// A tela de entrada lê esta marca e nasce do escuro, em vez de aparecer seca.
+export const MARCA_SAIDA = "seudia_saiu";
 
 /**
  * Botão Sair com despedida: a tela escurece, o sol desce e some.
@@ -34,6 +36,9 @@ export function BotaoSair({
       return;
     }
     setSaindo(true);
+    try {
+      sessionStorage.setItem(MARCA_SAIDA, "1");
+    } catch {}
     window.setTimeout(() => iniciar(() => sair()), DURACAO_MS);
   }
 

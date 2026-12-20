@@ -485,3 +485,98 @@
     transition: none;
   }
 }
+
+/* ---------- Esqueci a senha, Criar conta e a chegada depois do Sair ---------- */
+.linhaSenha {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: calc(var(--space-2) * -1);
+}
+
+.esqueci {
+  min-height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-1);
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s;
+}
+
+.esqueci:hover {
+  color: var(--sun-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.esqueci:focus-visible,
+.criarConta:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 3px;
+}
+
+.ou {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ou::before,
+.ou::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.criarConta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.15s,
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.criarConta:hover {
+  border-color: var(--sun);
+  background: var(--sun-soft);
+}
+
+.criarConta:active {
+  transform: scale(0.98);
+}
+
+/* Depois do Sair: a tela nasce do escuro da despedida e clareia devagar. */
+.veu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: var(--now-bg);
+  animation: veu-some 1.2s 0.1s ease-out both;
+}
+
+@keyframes veu-some {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veu {
+    display: none;
+  }
+}
