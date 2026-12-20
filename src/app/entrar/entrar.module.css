@@ -516,47 +516,22 @@
   outline-offset: 3px;
 }
 
-.ou {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
+.semConta {
+  margin: 0;
+  text-align: center;
   color: var(--muted);
-  font-size: 13px;
-}
-
-.ou::before,
-.ou::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--border);
 }
 
 .criarConta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 16px;
+  color: var(--sun-text);
   font-weight: 600;
   text-decoration: none;
-  transition:
-    transform 0.15s,
-    border-color 0.2s,
-    background 0.2s;
+  border-radius: var(--radius-sm);
 }
 
 .criarConta:hover {
-  border-color: var(--sun);
-  background: var(--sun-soft);
-}
-
-.criarConta:active {
-  transform: scale(0.98);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Depois do Sair: a tela nasce do escuro da despedida e clareia devagar. */

@@ -279,12 +279,12 @@ export function EntrarInterativo() {
               )}
             </button>
           </form>
-          <div className={styles.ou} aria-hidden="true">
-            <span>ou</span>
-          </div>
-          <Link href="/criar-conta" className={styles.criarConta}>
-            Criar conta
-          </Link>
+          <p className={`t-label ${styles.semConta}`}>
+            Ainda não tem conta?{" "}
+            <Link href="/criar-conta" className={styles.criarConta}>
+              Criar conta
+            </Link>
+          </p>
         </div>
 
         <p className={`t-label ${styles.rodape}`}>Seus dados ficam só com você.</p>
