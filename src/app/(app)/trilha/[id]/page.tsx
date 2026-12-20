@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Tela } from "@/components/tela";
 import { connection } from "next/server";
 import { UUID } from "@/app/acoes/comum";
 import { DetalheDoHabito } from "@/components/detalhe-do-habito";
@@ -21,8 +21,8 @@ async function Conteudo({ params }: { params: Promise<{ id: string }> }) {
 
 export default function Habito(props: PageProps<"/trilha/[id]">) {
   return (
-    <Suspense fallback={<p className="t-label">Carregando…</p>}>
+    <Tela>
       <Conteudo params={props.params} />
-    </Suspense>
+    </Tela>
   );
 }

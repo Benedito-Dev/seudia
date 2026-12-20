@@ -45,7 +45,7 @@ body {
 }
 
 body {
-  background: var(--bg);
+  background: linear-gradient(180deg, var(--glow) 0, var(--bg) 340px) fixed var(--bg);
   color: var(--ink);
   font-family: var(--font-sans), ${t.type.families.sans};
   font-size: 15px;
@@ -62,26 +62,34 @@ input {
 }
 
 .font-display {
-  font-family: var(--font-display), ${t.type.families.display};
+  font-family: var(--font-sans), ${t.type.families.display};
 }
 
 .t-logo {
-  font-family: var(--font-display), ${t.type.families.display};
-  font-size: 36px;
+  font-family: var(--font-sans), ${t.type.families.display};
+  font-size: 26px;
   line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 .t-greeting {
-  font-family: var(--font-display), ${t.type.families.display};
+  font-family: var(--font-sans), ${t.type.families.display};
   font-size: 32px;
-  line-height: 1.15;
-  font-weight: 600;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 .t-number-xl {
   font-size: 30px;
   line-height: 1.1;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.t-screen-title {
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 .t-title {
   font-size: 18px;
@@ -105,10 +113,10 @@ input {
   color: var(--muted);
 }
 .t-overline {
-  font-size: 12px;
+  font-size: 11px;
   line-height: 16px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }

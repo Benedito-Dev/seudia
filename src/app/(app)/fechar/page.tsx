@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Tela } from "@/components/tela";
 import { connection } from "next/server";
 import { PainelFechar } from "@/components/painel-fechar";
 import { verFechar } from "@/server/fechar";
@@ -11,8 +11,8 @@ async function Conteudo() {
 
 export default function Fechar() {
   return (
-    <Suspense fallback={<p className="t-label">Carregando…</p>}>
+    <Tela>
       <Conteudo />
-    </Suspense>
+    </Tela>
   );
 }

@@ -6,6 +6,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
   transition: background 0.3s;
 }
 

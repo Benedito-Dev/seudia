@@ -1,19 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import "./movimento.css";
 import { RegistrarServiceWorker } from "./registrar-sw";
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -36,8 +30,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF7F2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0F1113" },
+    { media: "(prefers-color-scheme: light)", color: "#FAF6EF" },
+    { media: "(prefers-color-scheme: dark)", color: "#121315" },
   ],
 };
 
@@ -46,11 +40,7 @@ const temaInicial = `try{var t=localStorage.getItem("seudia-tema");if(t==="light
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${inter.variable} ${fraunces.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="pt-BR" className={jakarta.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: temaInicial }} />
       </head>

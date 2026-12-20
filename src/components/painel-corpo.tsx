@@ -22,6 +22,43 @@ const REFEICOES = [
   { slot: "jantar", nome: "Jantar" },
 ] as const;
 
+const tracos = {
+  width: 20,
+  height: 20,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+const ICONES: Record<string, React.ReactNode> = {
+  cafe: (
+    <svg {...tracos}>
+      <path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M12 3v3" />
+    </svg>
+  ),
+  almoco: (
+    <svg {...tracos}>
+      <circle cx="12" cy="13" r="7" />
+      <circle cx="12" cy="13" r="3" />
+      <path d="M12 3v2" />
+    </svg>
+  ),
+  lanche: (
+    <svg {...tracos}>
+      <path d="M12 8c-1.5-2-5-2-6 1-1 3 1 9 4 10 1 .4 1.5.2 2 0 .5.2 1 .4 2 0 3-1 5-7 4-10-1-3-4.500-3-6-1zM12 8c0-2 1-3 3-4" />
+    </svg>
+  ),
+  jantar: (
+    <svg {...tracos}>
+      <path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10" />
+    </svg>
+  ),
+};
+
 type ItemEditavel = {
   chave: string;
   nome: string;
@@ -131,10 +168,10 @@ export function PainelCorpo({ corpo }: { corpo: Corpo }) {
   }
 
   return (
-    <div className={ui.pagina}>
+    <div className={`${ui.pagina} ${styles.grade}`}>
       <header className={ui.topo}>
         <Voltar para="/" rotulo="Voltar para Hoje" />
-        <h1 className="t-title" style={{ margin: 0 }}>
+        <h1 className="t-screen-title" style={{ margin: 0 }}>
           Corpo
         </h1>
       </header>
@@ -151,30 +188,46 @@ export function PainelCorpo({ corpo }: { corpo: Corpo }) {
       ) : null}
 
       <section
-        className={juntar(ui.cartao, completa && ui.cartaoVerde)}
+        className={juntar(ui.cartao, styles.serie, completa && ui.cartaoVerde)}
         aria-labelledby="t-serie"
       >
-        <div className={ui.topo}>
-          <h2 id="t-serie" className="t-overline" style={{ margin: 0 }}>
-            {completa ? "SÉRIE COMPLETA · TREINO MARCADO" : "SÉRIE DE HOJE"}
-          </h2>
-          <span className={ui.espaco} />
-          <span className="t-label">
-            {feitos} de {serie.length}
-          </span>
-        </div>
-        <div
-          className={ui.barraProgresso}
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={serie.length}
-          aria-valuenow={feitos}
-          aria-label="Progresso da série"
-        >
+        <div className={styles.serieTopo}>
           <div
-            className={ui.barraProgressoCheia}
-            style={{ width: serie.length ? `${(feitos / serie.length) * 100}%` : "0%" }}
-          />
+            className={styles.anel}
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={serie.length}
+            aria-valuenow={feitos}
+            aria-label="Progresso da série"
+          >
+            <svg viewBox="0 0 44 44" aria-hidden="true">
+              <circle className={styles.anelTrilho} cx="22" cy="22" r="18" />
+              <circle
+                className={styles.anelCheio}
+                cx="22"
+                cy="22"
+                r="18"
+                pathLength={100}
+                strokeDasharray={`${serie.length ? (feitos / serie.length) * 100 : 0} 100`}
+              />
+            </svg>
+            <span className={styles.anelNumero}>
+              {feitos}
+              <small>/{serie.length}</small>
+            </span>
+          </div>
+          <div className={styles.serieTextos}>
+            <h2 id="t-serie" className="t-overline" style={{ margin: 0 }}>
+              {completa ? "SÉRIE COMPLETA" : "SÉRIE DE HOJE"}
+            </h2>
+            <p className={styles.serieFrase}>
+              {completa
+                ? "Treino marcado. Bom trabalho."
+                : feitos === 0
+                  ? "Bora começar o treino."
+                  : `Faltam ${serie.length - feitos}. Já está andando.`}
+            </p>
+          </div>
         </div>
 
         {editando ? (
@@ -301,52 +354,69 @@ export function PainelCorpo({ corpo }: { corpo: Corpo }) {
       </section>
 
       <section
-        className={juntar(ui.cartao, metaBatida && ui.cartaoVerde)}
+        className={juntar(ui.cartao, styles.agua, metaBatida && ui.cartaoVerde)}
         aria-labelledby="t-agua"
       >
         <div className={ui.topo}>
           <h2 id="t-agua" className="t-overline" style={{ margin: 0 }}>
-            ÁGUA
+            {metaBatida ? "ÁGUA · META BATIDA" : "ÁGUA"}
           </h2>
-          <span className={ui.espaco} />
-          <span className="t-label">
-            {copos} de {corpo.agua.meta} copos · {litros(copos, corpo.agua.copoMl)}
-          </span>
         </div>
-        <div className={styles.copos} aria-hidden="true">
-          {Array.from({ length: Math.max(corpo.agua.meta, copos) }, (_, i) => (
-            <span
-              key={i}
-              className={juntar(styles.copo, i < copos && styles.copoCheio)}
-            />
-          ))}
-        </div>
-        <div className={ui.chips}>
-          <button
-            type="button"
-            className={ui.botao}
-            onClick={() => mudarCopos(copos + 1)}
-            disabled={corpo.fechado || copos >= corpo.agua.meta + 4}
+        <div className={styles.aguaCorpo}>
+          <div
+            className={styles.copoGrande}
+            role="img"
+            aria-label={`${copos} de ${corpo.agua.meta} copos`}
           >
-            + 1 copo
-          </button>
-          <button
-            type="button"
-            className={juntar(ui.botao, ui.botaoSecundario)}
-            onClick={() => mudarCopos(copos - 1)}
-            disabled={corpo.fechado || copos <= 0}
-            aria-label="Tirar 1 copo"
-          >
-            − 1
-          </button>
-          <button
-            type="button"
-            className={juntar(ui.botao, ui.botaoSecundario)}
-            onClick={() => setEditandoAgua((v) => !v)}
-            aria-expanded={editandoAgua}
-          >
-            Meta
-          </button>
+            <div
+              className={styles.nivel}
+              style={{
+                height: `${Math.min(1, copos / Math.max(1, corpo.agua.meta)) * 84}%`,
+              }}
+            >
+              <span key={copos} className={styles.ondas} />
+              <span className={styles.bolha} />
+              <span className={styles.bolha} />
+              <span className={styles.bolha} />
+            </div>
+          </div>
+          <div className={styles.aguaTextos}>
+            <span className={styles.aguaNumero}>
+              {copos}
+              <small>/{corpo.agua.meta} copos</small>
+            </span>
+            <span className="t-label">
+              {litros(copos, corpo.agua.copoMl)} de{" "}
+              {litros(corpo.agua.meta, corpo.agua.copoMl)}
+            </span>
+            <div className={styles.aguaBotoes}>
+              <button
+                type="button"
+                className={styles.menos}
+                onClick={() => mudarCopos(copos - 1)}
+                disabled={corpo.fechado || copos <= 0}
+                aria-label="Tirar 1 copo"
+              >
+                −
+              </button>
+              <button
+                type="button"
+                className={styles.mais}
+                onClick={() => mudarCopos(copos + 1)}
+                disabled={corpo.fechado || copos >= corpo.agua.meta + 4}
+              >
+                + 1 copo
+              </button>
+              <button
+                type="button"
+                className={styles.metaBotao}
+                onClick={() => setEditandoAgua((v) => !v)}
+                aria-expanded={editandoAgua}
+              >
+                Meta
+              </button>
+            </div>
+          </div>
         </div>
         {editandoAgua ? (
           <div className={ui.rotulo}>
@@ -386,7 +456,7 @@ export function PainelCorpo({ corpo }: { corpo: Corpo }) {
         ) : null}
       </section>
 
-      <section aria-labelledby="t-comida" className={ui.rotulo}>
+      <section aria-labelledby="t-comida" className={juntar(ui.rotulo, styles.comida)}>
         <h2 id="t-comida" className="t-overline" style={{ margin: 0 }}>
           REFEIÇÕES
         </h2>
@@ -401,8 +471,11 @@ export function PainelCorpo({ corpo }: { corpo: Corpo }) {
                 onClick={() => abrirRefeicao(r.slot)}
                 disabled={corpo.fechado}
               >
-                <span className="t-micro">{r.nome}</span>
-                <span className="t-body">
+                <span className={styles.refeicaoTopo}>
+                  <span className={styles.refeicaoIcone}>{ICONES[r.slot]}</span>
+                  <span className="t-micro">{r.nome}</span>
+                </span>
+                <span className={styles.refeicaoTexto}>
                   {registro ? registro.descricao : "Toque pra registrar"}
                 </span>
               </button>

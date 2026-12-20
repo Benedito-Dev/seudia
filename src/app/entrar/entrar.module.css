@@ -1,18 +1,45 @@
+/* Entrada: formulário de um lado, um amanhecer que reage ao que você digita do outro. */
 .tela {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: var(--space-6);
-  padding: var(--space-6) var(--space-5);
-  max-width: 420px;
-  margin: 0 auto;
+  background: var(--bg);
+}
+
+/* ---------- Lado do formulário ---------- */
+.esquerda {
+  order: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-5) var(--space-6);
 }
 
 .marca {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 12px;
+}
+
+.centro {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.titulos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.rodape {
+  margin: var(--space-6) 0 0;
+  text-align: center;
+  color: var(--muted);
 }
 
 .form {
@@ -27,22 +54,72 @@
   gap: var(--space-2);
 }
 
+.caixa {
+  position: relative;
+}
+
+.cadeado {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  margin-top: -9px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
 .input {
-  min-height: var(--touch-min);
-  padding: 0 var(--space-4);
+  width: 100%;
+  min-height: 52px;
+  padding: 0 52px 0 46px;
   background: var(--surface);
+  color: var(--ink);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  font: inherit;
   font-size: 16px; /* 16px evita o zoom automático do iOS */
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.input::placeholder {
+  color: var(--muted);
 }
 
 .input:focus-visible {
-  outline: 2px solid var(--sun);
-  outline-offset: 2px;
+  outline: none;
+  border-color: var(--sun);
+  box-shadow: 0 0 0 4px var(--sun-soft);
 }
 
 .input[aria-invalid="true"] {
   border-color: var(--sun-text);
+}
+
+.olho {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.olho:hover {
+  color: var(--ink);
+}
+
+.olho:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: -2px;
 }
 
 .erro {
@@ -51,17 +128,360 @@
 }
 
 .botao {
-  min-height: 48px;
-  border: 0;
-  border-radius: var(--radius-md);
+  min-height: 52px;
   background: var(--ink);
   color: var(--bg);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-up);
+  font: inherit;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    transform 0.15s,
+    opacity 0.2s;
+}
+
+.botao:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .botao:disabled {
-  opacity: 0.6;
+  opacity: 0.75;
   cursor: default;
+}
+
+.botao:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 3px;
+}
+
+.bolinhas {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.bolinhas span {
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: var(--radius-full);
+  animation: pular 1s ease-in-out infinite;
+}
+
+.bolinhas span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.bolinhas span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* ---------- Lado do dia: paisagem que acompanha a hora ---------- */
+.direita {
+  --ceu-topo: var(--glow);
+  --ceu-base: color-mix(in srgb, var(--sun) 22%, var(--glow));
+  --tinta: var(--ink);
+  --tinta-suave: var(--muted);
+  --realce: var(--sun-text);
+  order: 1;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 340px;
+  padding: calc(var(--space-6) + env(safe-area-inset-top)) var(--space-5) 0;
+  background: linear-gradient(180deg, var(--ceu-topo), var(--ceu-base));
+  color: var(--tinta);
+  overflow: hidden;
+}
+
+.direita[data-periodo="tarde"] {
+  --ceu-topo: var(--sun-soft);
+  --ceu-base: color-mix(in srgb, var(--sun) 42%, var(--glow));
+}
+
+.direita[data-periodo="noite"] {
+  --ceu-topo: var(--now-bg);
+  --ceu-base: color-mix(in srgb, var(--sun) 22%, var(--now-bg));
+  --tinta: var(--now-ink);
+  --tinta-suave: color-mix(in srgb, var(--now-ink) 70%, transparent);
+  --realce: var(--now-label);
+}
+
+.cena {
+  position: absolute;
+  inset: 0;
+}
+
+/* O sol anda pelo céu conforme a hora (--x e --y vêm do relógio do aparelho). */
+/* A órbita é uma caixa 10:3 que guarda a meia elipse do trajeto e o sol; fica atrás dos morros. */
+.orbita {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 22%;
+  aspect-ratio: 10 / 3;
+}
+
+.trajeto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--sun) 60%, transparent);
+  stroke-width: 1.6;
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+}
+
+.trajeto path {
+  vector-effect: non-scaling-stroke;
+}
+
+.sol {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 0 -56px;
+  transition:
+    left 1s cubic-bezier(0.22, 1, 0.36, 1),
+    top 1s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s;
+}
+
+/* Halo em anéis, como um sol de verdade difundindo luz. */
+.raios {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.luz {
+  stop-color: var(--now-label);
+}
+
+.brasa {
+  stop-color: var(--sun);
+}
+
+.sol svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sol::before {
+  content: "";
+  position: absolute;
+  inset: -90%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--sun) 38%, transparent),
+    color-mix(in srgb, var(--sun) 14%, transparent) 32%,
+    transparent 62%
+  );
+  border-radius: var(--radius-full);
+}
+
+.abaixo {
+  opacity: 0;
+}
+
+.estrelas {
+  position: absolute;
+  top: 10%;
+  left: 12%;
+  width: 3px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--now-ink);
+  box-shadow:
+    90px 30px 0 var(--now-ink),
+    210px -4px 0 var(--now-ink),
+    330px 46px 0 var(--now-ink),
+    430px 12px 0 var(--now-ink),
+    540px 60px 0 var(--now-ink),
+    150px 90px 0 var(--now-ink),
+    390px 120px 0 var(--now-ink);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+[data-periodo="noite"] .estrelas {
+  opacity: 0.8;
+}
+
+.morro {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+}
+
+.morroFundo {
+  height: 34%;
+  fill: color-mix(in srgb, var(--sun) 24%, var(--ceu-base));
+}
+
+.morroMeio {
+  height: 26%;
+  fill: color-mix(in srgb, var(--sun) 40%, var(--ceu-base));
+}
+
+.morroFrente {
+  height: 17%;
+  fill: color-mix(in srgb, var(--sun) 58%, var(--ceu-base));
+}
+
+[data-periodo="noite"] .morroFundo {
+  fill: color-mix(in srgb, var(--sun) 14%, var(--now-bg));
+}
+
+[data-periodo="noite"] .morroMeio {
+  fill: color-mix(in srgb, var(--sun) 7%, var(--now-bg));
+}
+
+[data-periodo="noite"] .morroFrente {
+  fill: color-mix(in srgb, var(--sun) 3%, var(--now-bg));
+}
+
+.texto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.saudacao {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.data {
+  margin: 0;
+  color: var(--realce);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.frase {
+  display: none;
+  margin: var(--space-4) 0 0;
+  color: var(--tinta-suave);
+  font-size: 18px;
+}
+
+/* ---------- Computador: formulário à esquerda, o dia à direita ---------- */
+@media (min-width: 900px) {
+  .tela {
+    flex-direction: row;
+  }
+
+  .esquerda {
+    order: 1;
+    flex: 1;
+    padding: var(--space-7) var(--space-7) var(--space-6);
+  }
+
+  .marca {
+    display: flex;
+  }
+
+  .centro {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .rodape {
+    text-align: left;
+  }
+
+  .direita {
+    order: 2;
+    flex: 1.1;
+    align-items: flex-start;
+    min-height: 100dvh;
+    padding: 12dvh var(--space-7) 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .morroFundo {
+    height: 34%;
+  }
+
+  .morroMeio {
+    height: 26%;
+  }
+
+  .morroFrente {
+    height: 17%;
+  }
+
+  .orbita {
+    bottom: 24%;
+  }
+
+  .sol {
+    width: 220px;
+    height: 220px;
+    margin: -110px 0 0 -110px;
+  }
+
+  .saudacao {
+    font-size: 48px;
+  }
+
+  .data {
+    font-size: 18px;
+  }
+
+  .frase {
+    display: block;
+  }
+}
+
+@keyframes tremer {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes pular {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol,
+  .bolinhas span {
+    animation: none;
+    transition: none;
+  }
 }

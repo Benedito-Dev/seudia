@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Tela } from "@/components/tela";
 import { connection } from "next/server";
 import { FormularioDeBloco } from "@/components/formulario-de-bloco";
 import { UUID } from "@/app/acoes/comum";
@@ -29,8 +29,8 @@ async function Conteudo({ params }: { params: Promise<{ id: string }> }) {
 
 export default function EditarBloco(props: PageProps<"/rotina/[id]">) {
   return (
-    <Suspense fallback={<p className="t-label">Carregando…</p>}>
+    <Tela>
       <Conteudo params={props.params} />
-    </Suspense>
+    </Tela>
   );
 }

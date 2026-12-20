@@ -28,7 +28,7 @@ function Marca({ feito }: { feito: boolean }) {
         cx="9"
         cy="9"
         r="7.5"
-        fill="none"
+        fill="var(--surface)"
         stroke="var(--open-ring)"
         strokeWidth="1.5"
       />

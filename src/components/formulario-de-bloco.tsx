@@ -117,9 +117,9 @@ export function FormularioDeBloco({ existentes, habitos, bloco }: Props) {
 
   if (criado) {
     return (
-      <div className={ui.pagina}>
+      <div className={`${ui.pagina} ${ui.estreita}`}>
         <div className={juntar(ui.cartao, ui.cartaoVerde)}>
-          <h1 className="t-title" style={{ margin: 0 }}>
+          <h1 className="t-screen-title" style={{ margin: 0 }}>
             Bloco criado
           </h1>
           <p className="t-body-strong" style={{ margin: 0 }}>
@@ -137,10 +137,10 @@ export function FormularioDeBloco({ existentes, habitos, bloco }: Props) {
   }
 
   return (
-    <div className={ui.pagina}>
+    <div className={`${ui.pagina} ${ui.estreita}`}>
       <header className={ui.topo}>
         <Voltar para="/rotina" rotulo="Voltar para a Rotina" />
-        <h1 className="t-title" style={{ margin: 0 }}>
+        <h1 className="t-screen-title" style={{ margin: 0 }}>
           {bloco ? "Editar bloco" : "Novo bloco"}
         </h1>
       </header>

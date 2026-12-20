@@ -60,7 +60,7 @@ export function DetalheDoHabito({ habito: h }: { habito: Habito }) {
   const podeMeta = h.medida === "minutos" && !h.auto && h.status !== "pausado";
 
   return (
-    <div className={ui.pagina}>
+    <div className={`${ui.pagina} ${ui.estreita}`}>
       <header className={ui.topo}>
         <Voltar para="/trilha" rotulo="Voltar para a Trilha" />
         <span className="t-label">
@@ -69,7 +69,7 @@ export function DetalheDoHabito({ habito: h }: { habito: Habito }) {
       </header>
 
       <div className={ui.rotulo}>
-        <h1 className="t-title" style={{ margin: 0 }}>
+        <h1 className="t-screen-title" style={{ margin: 0 }}>
           {h.nome}
         </h1>
         {h.descricao ? (

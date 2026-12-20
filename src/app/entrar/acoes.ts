@@ -43,7 +43,7 @@ export async function entrar(
   _anterior: EstadoEntrar,
   dados: FormData,
 ): Promise<EstadoEntrar> {
-  const { senha, segredo } = lerConfigAuth();
+  const { email, senha, segredo } = lerConfigAuth();
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   const agora = Date.now();
@@ -52,11 +52,17 @@ export async function entrar(
     return { erro: "Muitas tentativas. Tente de novo em alguns minutos." };
   }
 
+  const emailDigitado = String(dados.get("email") ?? "")
+    .trim()
+    .toLowerCase();
   const digitada = String(dados.get("senha") ?? "");
-  if (!iguaisEmTempoConstante(digitada, senha)) {
+  // Confere os dois sempre, para não revelar qual dos dois estava errado.
+  const emailCerto = iguaisEmTempoConstante(emailDigitado, email);
+  const senhaCerta = iguaisEmTempoConstante(digitada, senha);
+  if (!emailCerto || !senhaCerta) {
     registrarFalha(ip, agora);
     await new Promise((r) => setTimeout(r, 600));
-    return { erro: "Senha incorreta." };
+    return { erro: "E-mail ou senha incorretos." };
   }
 
   tentativas.delete(ip);

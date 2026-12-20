@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Tela } from "@/components/tela";
 import { connection } from "next/server";
 import { PainelTrilha } from "@/components/painel-trilha";
 import { verTrilha } from "@/server/trilha";
@@ -10,8 +10,8 @@ async function Conteudo() {
 
 export default function Trilha() {
   return (
-    <Suspense fallback={<p className="t-label">Carregando…</p>}>
+    <Tela>
       <Conteudo />
-    </Suspense>
+    </Tela>
   );
 }

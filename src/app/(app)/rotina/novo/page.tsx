@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Tela } from "@/components/tela";
 import { connection } from "next/server";
 import { FormularioDeBloco } from "@/components/formulario-de-bloco";
 import { paraBloco } from "@/server/manutencao";
@@ -23,8 +23,8 @@ async function Conteudo() {
 
 export default function NovoBloco() {
   return (
-    <Suspense fallback={<p className="t-label">Carregando…</p>}>
+    <Tela>
       <Conteudo />
-    </Suspense>
+    </Tela>
   );
 }

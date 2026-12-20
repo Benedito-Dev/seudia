@@ -1,0 +1,26 @@
+/* Ajustes não é formulário estreito: no computador as seções se distribuem em duas colunas. */
+.colunas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (min-width: 1100px) {
+  .colunas {
+    display: block;
+    columns: 2;
+    column-gap: var(--space-6);
+  }
+
+  .colunas > section {
+    break-inside: avoid;
+    margin-bottom: var(--space-4);
+  }
+}
+
+/* O Sair do menu lateral só existe a partir do tablet; no celular ele mora aqui. */
+@media (min-width: 768px) {
+  .conta {
+    display: none;
+  }
+}

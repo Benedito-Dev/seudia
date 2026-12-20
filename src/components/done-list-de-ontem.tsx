@@ -23,10 +23,10 @@ export function DoneListDeOntem({ dia, inicial }: { dia: string; inicial: string
   }
 
   return (
-    <div className={ui.pagina}>
+    <div className={`${ui.pagina} ${ui.estreita}`}>
       <header className={ui.topo}>
         <Voltar para="/" rotulo="Voltar para Hoje" />
-        <h1 className="t-title" style={{ margin: 0 }}>
+        <h1 className="t-screen-title" style={{ margin: 0 }}>
           Done-list de {diaCurto(dia)}
         </h1>
       </header>

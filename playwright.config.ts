@@ -17,6 +17,7 @@ export default defineConfig({
     url: `http://localhost:${port}`,
     reuseExistingServer: !process.env.CI,
     env: {
+      APP_EMAIL: "teste@seudia.app",
       APP_PASSWORD: "senha-de-teste",
       SESSION_SECRET: "segredo-de-teste-com-mais-de-32-caracteres",
       // Testes que usam o banco só rodam se estas variáveis existirem (use um branch de teste do Neon).

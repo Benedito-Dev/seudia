@@ -1,8 +1,7 @@
-import { Suspense } from "react";
+import { Tela } from "@/components/tela";
 import { connection } from "next/server";
 import { PainelHoje } from "@/components/painel-hoje";
 import { verHoje } from "@/server/hoje";
-import styles from "./hoje.module.css";
 
 async function ConteudoHoje() {
   await connection(); // o "agora" muda a cada requisição
@@ -10,23 +9,10 @@ async function ConteudoHoje() {
   return <PainelHoje hoje={hoje} />;
 }
 
-function Esqueleto() {
-  return (
-    <div className={styles.esqueleto} aria-hidden="true">
-      <div className={styles.linha} style={{ height: 44 }} />
-      <div className={styles.linha} style={{ height: 38, width: "60%" }} />
-      <div className={styles.linha} style={{ height: 120 }} />
-      <div className={styles.linha} style={{ height: 48 }} />
-      <div className={styles.linha} style={{ height: 48 }} />
-      <div className={styles.linha} style={{ height: 48 }} />
-    </div>
-  );
-}
-
 export default function Hoje() {
   return (
-    <Suspense fallback={<Esqueleto />}>
+    <Tela>
       <ConteudoHoje />
-    </Suspense>
+    </Tela>
   );
 }

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, type ReactNode } from "react";
+import { Suspense, type ReactNode, ViewTransition } from "react";
+import { Simbolo } from "./simbolo";
 import styles from "./barra-de-navegacao.module.css";
 
 const tracado = {
@@ -12,7 +13,7 @@ const tracado = {
   strokeLinecap: "round" as const,
 };
 
-const ABAS: { href: string; nome: string; icone: ReactNode }[] = [
+const ABAS: { href: string; nome: string; icone: ReactNode; soComputador?: boolean }[] = [
   {
     href: "/",
     nome: "Hoje",
@@ -45,6 +46,16 @@ const ABAS: { href: string; nome: string; icone: ReactNode }[] = [
     ),
   },
   {
+    href: "/corpo",
+    nome: "Corpo",
+    soComputador: true,
+    icone: (
+      <>
+        <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" {...tracado} />
+      </>
+    ),
+  },
+  {
     href: "/bolso",
     nome: "Bolso",
     icone: (
@@ -54,11 +65,31 @@ const ABAS: { href: string; nome: string; icone: ReactNode }[] = [
       </>
     ),
   },
+  {
+    href: "/ajustes",
+    nome: "Ajustes",
+    soComputador: true,
+    icone: (
+      <>
+        <path
+          d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+          {...tracado}
+        />
+        <circle cx="12" cy="12" r="3" {...tracado} />
+      </>
+    ),
+  },
 ];
 
-function Barra({ caminho }: { caminho: string }) {
+function Barra({ caminho, rodape }: { caminho: string; rodape?: ReactNode }) {
   return (
     <nav aria-label="Principal" className={styles.barra}>
+      <div className={styles.marca}>
+        <Simbolo tamanho={30} />
+        <span className={`t-logo ${styles.marcaNome}`} style={{ fontSize: 18 }}>
+          Seu Dia
+        </span>
+      </div>
       {ABAS.map((aba) => {
         const ativa = aba.href === "/" ? caminho === "/" : caminho.startsWith(aba.href);
         return (
@@ -66,29 +97,35 @@ function Barra({ caminho }: { caminho: string }) {
             key={aba.href}
             href={aba.href}
             aria-current={ativa ? "page" : undefined}
-            className={`${styles.aba} ${ativa ? styles.ativa : ""}`}
+            className={`${styles.aba} ${ativa ? styles.ativa : ""} ${aba.soComputador ? styles.soComputador : ""}`}
           >
+            {ativa ? (
+              <ViewTransition name="aba-ativa" share="desliza" default="none">
+                <span className={styles.fundo} aria-hidden="true" />
+              </ViewTransition>
+            ) : null}
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
               {aba.icone}
             </svg>
-            {aba.nome}
+            <span className={styles.nome}>{aba.nome}</span>
           </Link>
         );
       })}
+      {rodape ? <div className={styles.rodape}>{rodape}</div> : null}
     </nav>
   );
 }
 
-function BarraComCaminho() {
-  return <Barra caminho={usePathname()} />;
+function BarraComCaminho({ rodape }: { rodape?: ReactNode }) {
+  return <Barra caminho={usePathname()} rodape={rodape} />;
 }
 
 // Rotas com parâmetro (/rotina/abc) só conhecem o caminho na hora do pedido;
 // até lá a barra aparece sem aba marcada, sem mudar de tamanho.
-export function BarraDeNavegacao() {
+export function BarraDeNavegacao({ rodape }: { rodape?: ReactNode }) {
   return (
-    <Suspense fallback={<Barra caminho="" />}>
-      <BarraComCaminho />
+    <Suspense fallback={<Barra caminho="" rodape={rodape} />}>
+      <BarraComCaminho rodape={rodape} />
     </Suspense>
   );
 }

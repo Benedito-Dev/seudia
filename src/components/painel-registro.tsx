@@ -69,9 +69,9 @@ export function PainelRegistro({ inicial }: { inicial: Tipo | null }) {
 
   if (feito) {
     return (
-      <div className={ui.pagina}>
+      <div className={`${ui.pagina} ${ui.estreita}`}>
         <div className={juntar(ui.cartao, ui.cartaoVerde)}>
-          <h1 className="t-title" style={{ margin: 0 }}>
+          <h1 className="t-screen-title" style={{ margin: 0 }}>
             Registrado
           </h1>
           <p className="t-body" style={{ margin: 0 }}>
@@ -100,10 +100,10 @@ export function PainelRegistro({ inicial }: { inicial: Tipo | null }) {
         : nota.trim().length > 0;
 
   return (
-    <div className={ui.pagina}>
+    <div className={`${ui.pagina} ${ui.estreita}`}>
       <header className={ui.topo}>
         <Voltar para="/" rotulo="Voltar para Hoje" />
-        <h1 className="t-title" style={{ margin: 0 }}>
+        <h1 className="t-screen-title" style={{ margin: 0 }}>
           Registrar
         </h1>
       </header>

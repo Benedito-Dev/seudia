@@ -1,0 +1,47 @@
+/* Transição entre telas: a antiga some e a nova sobe, ao mesmo tempo. Menu e moldura ficam parados. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(.tela-sai) {
+  animation: 90ms ease-out both desaparecer;
+}
+
+::view-transition-new(.tela-entra) {
+  animation:
+    160ms ease-out both aparecer,
+    240ms cubic-bezier(0.22, 1, 0.36, 1) both subir;
+}
+
+/* A marca da aba atual desliza até a nova aba. */
+::view-transition-group(.desliza) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes desaparecer {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

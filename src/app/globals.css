@@ -2,13 +2,13 @@
 
 :root {
   color-scheme: light;
-  --bg: #faf7f2;
+  --bg: #faf6ef;
   --surface: #ffffff;
   --surface-done: #ffffff;
-  --border: #e8e1d6;
-  --border-done: #e8e1d6;
-  --ink: #1b1a17;
-  --muted: #5f594f;
+  --border: #eee6d8;
+  --border-done: #eee6d8;
+  --ink: #26221c;
+  --muted: #6a6256;
   --sun: #e0772f;
   --sun-text: #b4531a;
   --progress: #1e9e85;
@@ -17,9 +17,17 @@
   --progress-soft: #eaf6f2;
   --progress-soft-border: #bfe5d9;
   --open-ring: #9a9183;
-  --now-bg: #1b1a17;
+  --now-bg: #26221c;
   --now-ink: #faf7f2;
-  --now-border: #1b1a17;
+  --now-border: #26221c;
+  --glow: #fdf0e1;
+  --sun-soft: #fdf0e1;
+  --soft: #f6f1e8;
+  --shadow-card: 0 1px 2px rgb(60 40 20 / 0.04);
+  --shadow-up: 0 1px 2px rgb(60 40 20 / 0.06), 0 6px 18px rgb(60 40 20 / 0.07);
+  --water: #3b9bdb;
+  --water-soft: #eaf5fc;
+  --water-text: #1f6ea8;
   --now-label: #f29a52;
 
   --space-1: 4px;
@@ -28,11 +36,12 @@
   --space-4: 16px;
   --space-5: 20px;
   --space-6: 24px;
+  --space-7: 32px;
 
   --radius-sm: 12px;
   --radius-md: 14px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-lg: 20px;
+  --radius-xl: 22px;
   --radius-full: 999px;
 
   --touch-min: 44px;
@@ -45,13 +54,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0f1113;
-    --surface: #191c1f;
+    --bg: #121315;
+    --surface: #1b1d20;
     --surface-done: #14171a;
-    --border: #262a2e;
-    --border-done: #1c2023;
-    --ink: #eef1ef;
-    --muted: #8e9592;
+    --border: #2a2d31;
+    --border-done: #222528;
+    --ink: #eef0ee;
+    --muted: #9aa19d;
     --sun: #f29a52;
     --sun-text: #f29a52;
     --progress: #4fd1b5;
@@ -60,9 +69,17 @@
     --progress-soft: #10221f;
     --progress-soft-border: #1d3d36;
     --open-ring: #6b7472;
-    --now-bg: #261c13;
+    --now-bg: #2a1f15;
     --now-ink: #f6eadc;
     --now-border: #4a3422;
+    --glow: #1c1612;
+    --sun-soft: #2a1f15;
+    --soft: #222528;
+    --shadow-card: none;
+    --shadow-up: 0 6px 18px rgb(0 0 0 / 0.35);
+    --water: #5db6f0;
+    --water-soft: #12222d;
+    --water-text: #7cc6f4;
     --now-label: #f29a52;
   }
 }
@@ -70,13 +87,13 @@
 /* Escolha explícita da pessoa. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1113;
-  --surface: #191c1f;
+  --bg: #121315;
+  --surface: #1b1d20;
   --surface-done: #14171a;
-  --border: #262a2e;
-  --border-done: #1c2023;
-  --ink: #eef1ef;
-  --muted: #8e9592;
+  --border: #2a2d31;
+  --border-done: #222528;
+  --ink: #eef0ee;
+  --muted: #9aa19d;
   --sun: #f29a52;
   --sun-text: #f29a52;
   --progress: #4fd1b5;
@@ -85,9 +102,17 @@
   --progress-soft: #10221f;
   --progress-soft-border: #1d3d36;
   --open-ring: #6b7472;
-  --now-bg: #261c13;
+  --now-bg: #2a1f15;
   --now-ink: #f6eadc;
   --now-border: #4a3422;
+  --glow: #1c1612;
+  --sun-soft: #2a1f15;
+  --soft: #222528;
+  --shadow-card: none;
+  --shadow-up: 0 6px 18px rgb(0 0 0 / 0.35);
+  --water: #5db6f0;
+  --water-soft: #12222d;
+  --water-text: #7cc6f4;
   --now-label: #f29a52;
 }
 
@@ -104,11 +129,11 @@ body {
 }
 
 body {
-  background: var(--bg);
+  background: linear-gradient(180deg, var(--glow) 0, var(--bg) 340px) fixed var(--bg);
   color: var(--ink);
   font-family:
     var(--font-sans),
-    Inter,
+    Plus Jakarta Sans,
     system-ui,
     -apple-system,
     sans-serif;
@@ -126,26 +151,49 @@ input {
 }
 
 .font-display {
-  font-family: var(--font-display), Fraunces, Georgia, serif;
+  font-family:
+    var(--font-sans),
+    Plus Jakarta Sans,
+    system-ui,
+    -apple-system,
+    sans-serif;
 }
 
 .t-logo {
-  font-family: var(--font-display), Fraunces, Georgia, serif;
-  font-size: 36px;
+  font-family:
+    var(--font-sans),
+    Plus Jakarta Sans,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 26px;
   line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 .t-greeting {
-  font-family: var(--font-display), Fraunces, Georgia, serif;
+  font-family:
+    var(--font-sans),
+    Plus Jakarta Sans,
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 32px;
-  line-height: 1.15;
-  font-weight: 600;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 .t-number-xl {
   font-size: 30px;
   line-height: 1.1;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.t-screen-title {
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 .t-title {
   font-size: 18px;
@@ -169,10 +217,10 @@ input {
   color: var(--muted);
 }
 .t-overline {
-  font-size: 12px;
+  font-size: 11px;
   line-height: 16px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }

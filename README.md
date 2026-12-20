@@ -46,7 +46,7 @@ Rode o projeto:
 npm run dev
 ```
 
-Abra `http://localhost:3000`, entre com a senha definida em `APP_PASSWORD` e a tela **Hoje** aparece com seus hábitos do dia.
+Abra `http://localhost:3000`, entre com o e-mail de `APP_EMAIL` e a senha de `APP_PASSWORD` e a tela **Hoje** aparece com seus hábitos do dia.
 
 ## ⚙️ Executando os testes
 

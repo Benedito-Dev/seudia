@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Tela } from "@/components/tela";
 import { PainelRegistro } from "@/components/painel-registro";
 
 async function Conteudo({ busca }: { busca: PageProps<"/registro">["searchParams"] }) {
@@ -9,8 +9,8 @@ async function Conteudo({ busca }: { busca: PageProps<"/registro">["searchParams
 
 export default function Registro(props: PageProps<"/registro">) {
   return (
-    <Suspense fallback={<p className="t-label">Carregando…</p>}>
+    <Tela>
       <Conteudo busca={props.searchParams} />
-    </Suspense>
+    </Tela>
   );
 }

@@ -1,5 +1,10 @@
 import { EmBreve } from "@/components/em-breve";
+import { Tela } from "@/components/tela";
 
 export default function Pagina() {
-  return <EmBreve titulo="Bolso" />;
+  return (
+    <Tela>
+      <EmBreve titulo="Bolso" />
+    </Tela>
+  );
 }

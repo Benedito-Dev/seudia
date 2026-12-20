@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Tela } from "@/components/tela";
 import { connection } from "next/server";
 import { PainelAjustes } from "@/components/painel-ajustes";
 import { verAjustes } from "@/server/ajustes";
@@ -10,8 +10,8 @@ async function Conteudo() {
 
 export default function Ajustes() {
   return (
-    <Suspense fallback={<p className="t-label">Carregando…</p>}>
+    <Tela>
       <Conteudo />
-    </Suspense>
+    </Tela>
   );
 }

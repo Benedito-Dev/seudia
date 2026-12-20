@@ -1,4 +1,5 @@
-.pagina {
+:where(.pagina) {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -21,14 +22,15 @@
   border-radius: var(--radius-full);
 }
 
-.cartao {
+:where(.cartao) {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-4);
+  padding: var(--space-5);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .cartaoFeito {
@@ -210,15 +212,6 @@ textarea.campo {
   gap: var(--space-2);
 }
 
-.erro {
-  margin: 0;
-  color: var(--ink);
-  padding: var(--space-3) var(--space-4);
-  background: var(--surface);
-  border: 1px solid var(--sun);
-  border-radius: var(--radius-md);
-}
-
 .pontilhado {
   display: flex;
   align-items: center;
@@ -240,16 +233,12 @@ textarea.campo {
   width: var(--touch-min);
   height: var(--touch-min);
   background: transparent;
-  color: var(--ink);
+  color: var(--muted);
   border: 0;
   border-radius: var(--radius-full);
   cursor: pointer;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-}
-
-.mudo {
-  color: var(--muted);
 }
 
 .espaco {
@@ -280,4 +269,53 @@ textarea.campo {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+/* Telas de formulário: no computador ficam estreitas e centralizadas, que é como se lê melhor. */
+@media (min-width: 768px) {
+  .estreita {
+    width: 100%;
+    max-width: 640px;
+    margin: 0;
+  }
+}
+
+/* Mouse: realce ao passar o cursor (no toque isso não existe). */
+@media (hover: hover) {
+  .chip:hover,
+  .passoBotao:not(:disabled):hover {
+    border-color: var(--ink);
+  }
+
+  .botao:not(:disabled):hover {
+    opacity: 0.9;
+  }
+
+  .botaoSecundario:not(:disabled):hover {
+    opacity: 1;
+    border-color: var(--ink);
+  }
+
+  .icone:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .pontilhado:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+}
+
+.erro {
+  margin: 0;
+  color: var(--ink);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--sun);
+  border-radius: var(--radius-md);
+}
+
+.mudo {
+  color: var(--muted);
 }

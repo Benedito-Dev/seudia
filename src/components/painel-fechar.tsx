@@ -9,6 +9,7 @@ import type { DadosDoFechamento } from "@/server/fechar";
 import { AnelDoDia } from "./anel-do-dia";
 import { Voltar, juntar } from "./comum";
 import ui from "./ui.module.css";
+import styles from "./painel-fechar.module.css";
 
 const reais = (c: number) => `R$ ${(c / 100).toFixed(2).replace(".", ",")}`;
 
@@ -48,10 +49,10 @@ export function PainelFechar({ dados }: { dados: DadosDoFechamento }) {
   }
 
   return (
-    <div className={ui.pagina}>
+    <div className={`${ui.pagina} ${styles.grade}`}>
       <header className={ui.topo}>
         <Voltar para="/" rotulo="Voltar para Hoje" />
-        <h1 className="t-title" style={{ margin: 0 }}>
+        <h1 className="t-screen-title" style={{ margin: 0 }}>
           {d.fechado ? "Dia fechado" : d.saudacao}
         </h1>
       </header>
@@ -99,7 +100,7 @@ export function PainelFechar({ dados }: { dados: DadosDoFechamento }) {
         </section>
       ) : null}
 
-      <label className={ui.rotulo}>
+      <label className={`${ui.rotulo} ${styles.direita}`}>
         <span className="t-overline">DONE-LIST · O QUE VOCÊ FEZ HOJE</span>
         <textarea
           className={ui.campo}

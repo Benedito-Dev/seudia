@@ -3,32 +3,177 @@
   bottom: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: 10px 0 calc(8px + env(safe-area-inset-bottom));
-  background: var(--bg);
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-2)
+    calc(var(--space-3) + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(10px);
   border-top: 1px solid var(--border);
 }
 
+.marca {
+  display: none;
+}
+
 .aba {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 2px;
   min-height: var(--touch-min);
-  font-size: 12px;
+  padding: 6px 0;
+  border-radius: var(--radius-md);
+  font-size: 11px;
   line-height: 16px;
+  font-weight: 500;
   color: var(--muted);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.15s,
+    background 0.15s;
 }
 
 .ativa {
   color: var(--ink);
+  background: var(--sun-soft);
   font-weight: 600;
+}
+
+.ativa svg {
+  color: var(--sun);
+}
+
+/* Marca da aba atual: só no tablet/computador, onde ela desliza de uma aba para outra. */
+.fundo {
+  display: none;
 }
 
 .aba:focus-visible {
   outline: 2px solid var(--sun);
   outline-offset: -2px;
-  border-radius: var(--radius-sm);
+}
+
+/* Itens que só existem no computador (no celular o Corpo abre por um atalho). */
+.soComputador {
+  display: none;
+}
+
+.rodape {
+  display: none;
+}
+
+@media (hover: hover) {
+  .aba:hover {
+    color: var(--ink);
+  }
+}
+
+/* Tablet e computador: barra vertical na lateral, sempre visível ao rolar. */
+@media (min-width: 768px) {
+  .barra {
+    order: 1; /* a barra vem antes do conteúdo no desktop (no código ela vem depois) */
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+    padding: var(--space-6) var(--space-3);
+    background: transparent;
+    backdrop-filter: none;
+    border-top: 0;
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 var(--space-6);
+    color: var(--ink);
+  }
+
+  .aba {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-3);
+    min-height: 46px;
+    padding: 0 var(--space-3);
+    font-size: 14px;
+    isolation: isolate;
+  }
+
+  .ativa {
+    background: transparent;
+  }
+
+  .soComputador {
+    display: flex;
+  }
+
+  .fundo {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-up);
+  }
+
+  /* No tablet o nome fica só para leitor de tela. */
+  .nome {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rodape {
+    display: block;
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (min-width: 1100px) {
+  .barra {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .marca {
+    justify-content: flex-start;
+    margin-left: var(--space-3);
+  }
+
+  .aba {
+    justify-content: flex-start;
+    padding: 0 var(--space-4);
+  }
+
+  .nome {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+/* O nome da marca só aparece quando há espaço para ele. */
+.marcaNome {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .marcaNome {
+    display: inline;
+  }
 }
