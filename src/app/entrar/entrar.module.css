@@ -183,7 +183,7 @@
 /* ---------- Lado do dia: paisagem que acompanha a hora ---------- */
 .direita {
   --ceu-topo: var(--glow);
-  --ceu-base: color-mix(in srgb, var(--sun) 22%, var(--glow));
+  --ceu-base: color-mix(in srgb, var(--sun) 12%, var(--glow));
   --tinta: var(--ink);
   --tinta-suave: var(--muted);
   --realce: var(--sun-text);
@@ -201,7 +201,7 @@
 
 .direita[data-periodo="tarde"] {
   --ceu-topo: var(--sun-soft);
-  --ceu-base: color-mix(in srgb, var(--sun) 42%, var(--glow));
+  --ceu-base: color-mix(in srgb, var(--sun) 20%, var(--glow));
 }
 
 .direita[data-periodo="noite"] {
@@ -286,8 +286,8 @@
   inset: -90%;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--sun) 38%, transparent),
-    color-mix(in srgb, var(--sun) 14%, transparent) 32%,
+    color-mix(in srgb, var(--sun) 24%, transparent),
+    color-mix(in srgb, var(--sun) 8%, transparent) 32%,
     transparent 62%
   );
   border-radius: var(--radius-full);
@@ -330,17 +330,17 @@
 
 .morroFundo {
   height: 34%;
-  fill: color-mix(in srgb, var(--sun) 24%, var(--ceu-base));
+  fill: color-mix(in srgb, var(--sun) 9%, var(--ceu-base));
 }
 
 .morroMeio {
   height: 26%;
-  fill: color-mix(in srgb, var(--sun) 40%, var(--ceu-base));
+  fill: color-mix(in srgb, var(--sun) 16%, var(--ceu-base));
 }
 
 .morroFrente {
   height: 17%;
-  fill: color-mix(in srgb, var(--sun) 58%, var(--ceu-base));
+  fill: color-mix(in srgb, var(--sun) 25%, var(--ceu-base));
 }
 
 [data-periodo="noite"] .morroFundo {

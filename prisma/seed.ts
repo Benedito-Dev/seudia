@@ -46,10 +46,19 @@ async function main() {
 
   // Conta do dono: e-mail e senha (hash) vêm do ambiente, só enquanto a conta ainda não tem.
   const emailDono = process.env.APP_EMAIL?.trim().toLowerCase();
-  const hashDono = process.env.APP_PASSWORD_HASH?.trim();
-  if (emailDono && hashDono) {
+  // No .env.local cada "$" do hash vem escrito "\$" (o Next entende; o dotenv não).
+  const hashDono = process.env.APP_PASSWORD_HASH?.trim().replaceAll("\\$", "$");
+  if (emailDono && hashDono?.startsWith("$argon2")) {
     await db.user.updateMany({
-      where: { id: userId, email: null },
+      // Também conserta uma gravação antiga cujo hash ficou com barras (não começa com $argon2).
+      where: {
+        id: userId,
+        OR: [
+          { email: null },
+          { passwordHash: null },
+          { NOT: { passwordHash: { startsWith: "$argon2" } } },
+        ],
+      },
       data: { email: emailDono, passwordHash: hashDono },
     });
   }
