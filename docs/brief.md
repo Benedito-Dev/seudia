@@ -13,7 +13,7 @@ Seu Dia é um app pessoal (PWA instalável no iPhone) que organiza o dia inteiro
 - **Cada cor tem um trabalho.** Laranja (`sun`) = marca e agora; verde-água (`progress`) = feito. Nunca trocar os papéis.
 - **O feito recua, o pendente se destaca.**
 - **Agentes são clientes de primeira classe.** Tudo que a interface faz, o servidor MCP também faz.
-- **Meu Bolso vira módulo.** O Seu Dia usa o mesmo banco e a mesma lógica do Meu Bolso; nada de reescrever as regras financeiras.
+- **Meu Bolso é um app à parte.** O Seu Dia mostra um resumo dele por uma chave só de leitura; as regras financeiras continuam lá, sem reescrever.
 
 ## Escopo do MVP
 
@@ -82,7 +82,7 @@ A stack repete a do Meu Bolso para que os dois virem um app só sem migração: 
 | --- | --- | --- |
 | App | Next.js (App Router) + TypeScript, Server Components e Server Actions | Mesma base do Meu Bolso |
 | Hospedagem | Vercel | Já é onde o Meu Bolso roda |
-| Banco | Neon Postgres, **mesmo projeto do Meu Bolso**, schema novo `seudia` | Um banco só; o Bolso lê e escreve direto nas tabelas que já existem |
+| Banco | Neon Postgres exclusivo do Seu Dia, schema `seudia` | O Meu Bolso tem banco próprio; a aba Bolso conversa com ele por uma chave de leitura |
 | ORM | Prisma (o mesmo do Meu Bolso) | Evita duas camadas de acesso ao mesmo banco |
 | Estilo | Tokens do design system como variáveis CSS em `globals.css`, `[data-theme="dark"]` no `<html>` | Claro e escuro saem dos mesmos nomes |
 | Fontes | `next/font/google`: Inter e Fraunces | Sem flash de fonte |
@@ -124,20 +124,13 @@ A sequência da trilha é derivada de `day_closes` (dias firmes seguidos até ho
 
 ## Integração com o Meu Bolso
 
-O Seu Dia lê e escreve nas tabelas do Meu Bolso, no mesmo banco Neon, reaproveitando as funções de regra que o Meu Bolso já tem. Nada de cópia de dados ou sincronização.
+O Meu Bolso tem banco próprio e roda em outro projeto. O Seu Dia **não** lê o banco dele: pede um resumo curto pela rota `GET /api/leitura/resumo` do Meu Bolso, com uma **chave só de leitura** (`sdl_...`) criada em Ajustes do Meu Bolso (cartão "Conectar o Seu Dia").
 
-**O que a aba Bolso faz no MVP:**
+**O que a aba Bolso mostra (só leitura):** quanto pode gastar hoje, gasto de hoje, disponível e gasto no mês, e as 5 próximas contas. Cache de 1 minuto. Se o Meu Bolso não responder, aparece "Não consegui buscar o Meu Bolso agora".
 
-| Ação | Equivalente no Meu Bolso hoje |
-| --- | --- |
-| Mostrar "pode gastar hoje", disponível no mês, gastos do dia | `ver_resumo` |
-| Lançar gasto (valor, categoria, descrição) | `lancar_gasto` |
-| Botões de gasto rápido | `listar_botoes` e `usar_botao` |
-| Gastos por categoria com limite, contas fixas do mês | `relatorio_do_mes` |
-| Marcar conta como paga | `pagar_conta` e `pagar_conta_fixa` |
-| Dívida, plano, cofre, baú, dias sem cartão | `ver_resumo` |
+**Quem vê:** só o dono. A chave é dele, então só o usuário com o id em `BOLSO_USER_ID` vê os números; os outros veem "em breve". Variáveis: `BOLSO_URL`, `BOLSO_CHAVE` (segredo), `BOLSO_USER_ID`.
 
-Os nomes da coluna da direita são as ferramentas do servidor MCP do Meu Bolso. No código, chame as **mesmas funções internas** que essas ferramentas usam (extraídas para um pacote ou módulo compartilhado), não a API por HTTP.
+**O que a chave não faz:** lançar, pagar, apagar, nem ver dívida, renda ou saldos. Lançar gasto e pagar conta pelo Seu Dia ficam para depois do MVP.
 
 **Fica no Meu Bolso por enquanto:** criar contas fixas, plano da dívida, categorias e limites, investimentos, backup. Migram para dentro do Seu Dia depois do MVP.
 
