@@ -11,6 +11,7 @@ test.describe.configure({ mode: "serial" });
 
 async function entrar(page: Page) {
   await page.goto("/entrar");
+  await page.getByLabel("E-mail").fill("teste@seudia.app");
   await page.getByLabel("Senha").fill("senha-de-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

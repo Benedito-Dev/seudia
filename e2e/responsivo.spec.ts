@@ -8,6 +8,7 @@ test.describe("computador", () => {
 
   test("menu fica na lateral, com nomes e com Corpo e Ajustes", async ({ page }) => {
     await page.goto("/entrar");
+    await page.getByLabel("E-mail").fill("teste@seudia.app");
     await page.getByLabel("Senha").fill("senha-de-teste");
     await page.getByRole("button", { name: "Entrar" }).click();
     const menu = page.getByRole("navigation", { name: "Principal" });
@@ -24,6 +25,7 @@ test.describe("computador", () => {
 
   test("atalho de teclado leva à Rotina", async ({ page }) => {
     await page.goto("/entrar");
+    await page.getByLabel("E-mail").fill("teste@seudia.app");
     await page.getByLabel("Senha").fill("senha-de-teste");
     await page.getByRole("button", { name: "Entrar" }).click();
     await expect(page.getByRole("navigation", { name: "Principal" })).toBeVisible();
@@ -37,6 +39,7 @@ test.describe("celular", () => {
 
   test("barra fica embaixo, só com 4 abas", async ({ page }) => {
     await page.goto("/entrar");
+    await page.getByLabel("E-mail").fill("teste@seudia.app");
     await page.getByLabel("Senha").fill("senha-de-teste");
     await page.getByRole("button", { name: "Entrar" }).click();
     const menu = page.getByRole("navigation", { name: "Principal" });

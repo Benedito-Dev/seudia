@@ -69,7 +69,7 @@ export async function salvarAjustes(m: MudancaDeAjustes): Promise<Resultado> {
     data.theme = m.tema;
   }
 
-  await db.profile.update({ where: { userId: ctx.userId }, data });
+  await db.user.update({ where: { id: ctx.userId }, data });
 
   // O bloco "Fechar o dia" da Rotina acompanha o horário escolhido (30 min de duração).
   if (m.fecharAs !== undefined) {

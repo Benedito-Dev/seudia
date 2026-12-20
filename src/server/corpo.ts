@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import {
   carregarContexto,
   diaEstaFechado,
+  ehViolacaoDeUnicidade,
   MOTIVO_DIA_FECHADO,
   paraColunaDate,
   type Ctx,
@@ -26,32 +27,93 @@ export async function serieDoDia(userId: string, dia: string) {
   });
 }
 
-/** Treino e água marcam o hábito ligado sozinhos, e desmarcam se voltar atrás. */
+/** O hábito de água do usuário, em qualquer status (ativo, pausado ou na biblioteca). */
+export async function habitoDeAgua(userId: string) {
+  return db.habit.findFirst({
+    where: { userId, autoSource: "agua" },
+    orderBy: { createdAt: "asc" },
+  });
+}
+
+/** Copos do dia. Ler nunca escreve: sem hábito de água, são 0. */
+export async function lerCopos(userId: string, dia: string): Promise<number> {
+  const c = await db.habitCheckin.findFirst({
+    where: { userId, date: paraColunaDate(dia), habit: { autoSource: "agua" } },
+    select: { value: true },
+  });
+  return c?.value ?? 0;
+}
+
+/**
+ * Grava os copos do dia no check-in do hábito de água, qualquer que seja o status dele.
+ * Se o hábito não existir, nasce na biblioteca (não conta no dia firme nem aparece em Hoje).
+ * Se `copos` for null, só recalcula o `done` com a meta atual e mantém o valor.
+ */
+export async function gravarCopos(
+  ctx: Pick<Ctx, "userId" | "perfil" | "dia">,
+  copos: number | null,
+) {
+  const date = paraColunaDate(ctx.dia);
+  const meta = ctx.perfil.waterGoalCups;
+  let habito = await habitoDeAgua(ctx.userId);
+  if (!habito) {
+    if (copos === null) return;
+    try {
+      habito = await db.habit.create({
+        data: {
+          userId: ctx.userId,
+          name: "Beber água",
+          area: "Corpo",
+          measure: "quantidade",
+          target: meta,
+          unit: "copos",
+          status: "biblioteca",
+          autoSource: "agua",
+        },
+      });
+    } catch (e) {
+      // Dois pedidos ao mesmo tempo: o índice único deixa só um; usa o que ficou.
+      if (!ehViolacaoDeUnicidade(e)) throw e;
+      habito = await habitoDeAgua(ctx.userId);
+      if (!habito) throw e;
+    }
+  }
+  const existente = await db.habitCheckin.findUnique({
+    where: { habitId_date: { habitId: habito.id, date } },
+  });
+  const valor = copos ?? existente?.value ?? 0;
+  if (copos === null && !existente) return;
+  const done = valor >= meta;
+  await db.habitCheckin.upsert({
+    where: { habitId_date: { habitId: habito.id, date } },
+    create: { userId: ctx.userId, habitId: habito.id, date, value: valor, done },
+    update: { value: valor, done },
+  });
+}
+
+/** O treino marca o hábito ligado sozinho, e desmarca se voltar atrás. A água é gravada por gravarCopos. */
 export async function sincronizarHabitosAuto(
   ctx: Pick<Ctx, "userId" | "perfil" | "dia">,
 ) {
   const date = paraColunaDate(ctx.dia);
-  const [serie, feitos, agua, habitos] = await Promise.all([
+  const [serie, feitos, habitos] = await Promise.all([
     serieDoDia(ctx.userId, ctx.dia),
     db.workoutLog.findMany({
       where: { userId: ctx.userId, date, isExtra: false, done: true },
       select: { exerciseId: true },
     }),
-    db.waterLog.findUnique({ where: { userId_date: { userId: ctx.userId, date } } }),
     db.habit.findMany({
-      where: { userId: ctx.userId, status: "ativo", autoSource: { not: null } },
+      where: { userId: ctx.userId, status: "ativo", autoSource: "treino" },
     }),
   ]);
   const idsFeitos = new Set(feitos.map((f) => f.exerciseId));
   const treinoCompleto = serie.length > 0 && serie.every((e) => idsFeitos.has(e.id));
-  const metaBatida = (agua?.cups ?? 0) >= ctx.perfil.waterGoalCups;
 
   for (const h of habitos) {
-    const done = h.autoSource === "treino" ? treinoCompleto : metaBatida;
     await db.habitCheckin.upsert({
       where: { habitId_date: { habitId: h.id, date } },
-      create: { userId: ctx.userId, habitId: h.id, date, done },
-      update: { done },
+      create: { userId: ctx.userId, habitId: h.id, date, done: treinoCompleto },
+      update: { done: treinoCompleto },
     });
   }
 }
@@ -59,13 +121,13 @@ export async function sincronizarHabitosAuto(
 export async function verCorpo(instante: Date = new Date()) {
   const ctx = await carregarContexto(instante);
   const date = paraColunaDate(ctx.dia);
-  const [serie, logs, agua, refeicoes, fechado] = await Promise.all([
+  const [serie, logs, copos, refeicoes, fechado] = await Promise.all([
     serieDoDia(ctx.userId, ctx.dia),
     db.workoutLog.findMany({
       where: { userId: ctx.userId, date },
       orderBy: { createdAt: "asc" },
     }),
-    db.waterLog.findUnique({ where: { userId_date: { userId: ctx.userId, date } } }),
+    lerCopos(ctx.userId, ctx.dia),
     db.meal.findMany({ where: { userId: ctx.userId, date } }),
     diaEstaFechado(ctx.userId, ctx.dia),
   ]);
@@ -90,7 +152,7 @@ export async function verCorpo(instante: Date = new Date()) {
       .filter((l) => l.isExtra)
       .map((l) => ({ id: l.id, nome: l.name, minutos: l.value ?? 0 })),
     agua: {
-      copos: agua?.cups ?? 0,
+      copos,
       meta: ctx.perfil.waterGoalCups,
       copoMl: ctx.perfil.cupMl,
     },
@@ -172,13 +234,7 @@ export async function definirCopos(copos: number): Promise<Resultado> {
   if (!Number.isFinite(n) || n < 0 || n > ctx.perfil.waterGoalCups + 4) {
     return { ok: false, motivo: "Quantidade de copos inválida." };
   }
-  const date = paraColunaDate(ctx.dia);
-  await db.waterLog.upsert({
-    where: { userId_date: { userId: ctx.userId, date } },
-    create: { userId: ctx.userId, date, cups: n },
-    update: { cups: n },
-  });
-  await sincronizarHabitosAuto(ctx);
+  await gravarCopos(ctx, n);
   return { ok: true };
 }
 
@@ -194,11 +250,16 @@ export async function ajustarMetaDeAgua(
   }
   if (![200, 250, 300].includes(copoMl))
     return { ok: false, motivo: "Tamanho de copo inválido." };
-  const perfil = await db.profile.update({
-    where: { userId: ctx.userId },
+  const perfil = await db.user.update({
+    where: { id: ctx.userId },
     data: { waterGoalCups: metaCopos, cupMl: copoMl },
   });
-  await sincronizarHabitosAuto({ ...ctx, perfil });
+  // Um número só: o hábito de água acompanha a meta definida em Corpo.
+  await db.habit.updateMany({
+    where: { userId: ctx.userId, autoSource: "agua" },
+    data: { target: metaCopos, name: "Beber água" },
+  });
+  await gravarCopos({ ...ctx, perfil }, null);
   return { ok: true };
 }
 

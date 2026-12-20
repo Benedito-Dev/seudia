@@ -148,24 +148,14 @@ export async function fecharODia(textoDaDoneList: string): Promise<Resultado> {
   const itens = itensDaDoneList(textoDaDoneList);
   if (itens.length > 30) return { ok: false, motivo: "Use até 30 itens na lista." };
 
-  // A done-list digitada aqui substitui as notas soltas do dia: nada se repete.
+  // A done-list digitada aqui vira a done_list do dia; as notas soltas são apagadas junto.
   const date = paraColunaDate(ctx.dia);
   const existente = await db.dayClose.findUnique({
     where: { userId_date: { userId: ctx.userId, date } },
   });
   if (existente) return { ok: true };
 
-  await db.$transaction([
-    db.note.deleteMany({ where: { userId: ctx.userId, date } }),
-    ...(itens.length
-      ? [
-          db.note.createMany({
-            data: itens.map((text) => ({ userId: ctx.userId, date, text })),
-          }),
-        ]
-      : []),
-  ]);
-  await criarFechamento(ctx, ctx.dia, "usuario", [], ctx.minutos, ctx.instante);
+  await criarFechamento(ctx, ctx.dia, "usuario", itens, ctx.minutos, ctx.instante);
   return { ok: true };
 }
 

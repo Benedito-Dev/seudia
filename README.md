@@ -40,6 +40,8 @@ Crie o arquivo de ambiente e preencha as variáveis (banco, senha do app, chaves
 cp .env.example .env.local
 ```
 
+Aplique as migrações e crie o usuário e os hábitos (`npm run db:deploy` e `npm run db:seed`). Nunca use `prisma migrate dev` no banco compartilhado.
+
 Rode o projeto:
 
 ```bash

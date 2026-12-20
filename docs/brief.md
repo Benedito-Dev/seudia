@@ -49,7 +49,7 @@ Estas regras são a lógica do app. Ficam no servidor (não só na interface), p
 
 **Dia**
 
-1. O dia vai de 00:00 a 23:59 no fuso do usuário (America/Fortaleza ou America/Sao\_Paulo; guardar o fuso no perfil).
+1. O dia vai de 00:00 a 23:59 no fuso do usuário (America/Fortaleza ou America/Sao\_Paulo; guardar o fuso no usuário).
 2. **Fechar o dia** cria um registro imutável: hábitos feitos, done-list, blocos cumpridos, gasto do dia. Em seguida aplica a regra da trilha e monta o dia seguinte.
 3. Se o usuário não fechar, o dia fecha sozinho à meia-noite com o que estiver marcado. A done-list de ontem pode ser escrita na manhã seguinte; hábitos de ontem não podem mais ser marcados.
 
@@ -67,7 +67,7 @@ Estas regras são a lógica do app. Ficam no servidor (não só na interface), p
 2. **Extra** é exceção: registrado no dia, não altera a série nem o hábito.
 3. **Editar série** muda a lista e as metas a partir do dia seguinte.
 4. Um dia de descanso por semana (padrão domingo): nele, Treino não conta para o dia firme.
-5. Água: meta em copos (padrão 6) × tamanho do copo (200, 250 ou 300 ml).
+5. Água: meta em copos (padrão 6) × tamanho do copo (200, 250 ou 300 ml). Os copos do dia ficam no check-in do hábito de água.
 6. Refeições: café, almoço, lanche, jantar; texto livre, sem calorias no MVP.
 
 **Relatório**
@@ -90,7 +90,7 @@ A stack repete a do Meu Bolso para que os dois virem um app só sem migração: 
 | Avisos | Web Push com chaves VAPID (biblioteca `web-push`); assinaturas salvas no banco | No iPhone, só funciona com o app na tela de início (iOS 16.4 ou mais novo) |
 | Agendador | Rota `/api/cron/lembretes` chamada a cada minuto | Dispara lembretes de bloco, água e fechamento |
 | Acesso | MVP de um usuário: login com senha única e cookie httpOnly assinado | Os dados (inclusive financeiros) não podem ficar abertos |
-| Datas | Tudo salvo em UTC; cálculos de dia no fuso do perfil (`date-fns-tz`) | O "dia" depende do fuso |
+| Datas | Tudo salvo em UTC; cálculos de dia no fuso do usuário (`date-fns-tz`) | O "dia" depende do fuso |
 | Agentes | Rota `/api/mcp` com o SDK oficial de MCP (HTTP), protegida por token | O Duet e o Claude usam o app como a interface usa |
 
 **Pontos a confirmar antes de codar:**
@@ -101,20 +101,19 @@ A stack repete a do Meu Bolso para que os dois virem um app só sem migração: 
 
 ## Modelo de dados (schema `seudia`)
 
-Todas as tabelas têm `id`, `user_id`, `created_at` e `updated_at`. Datas de dia (`date`) são o dia local do usuário; horários de rotina são minutos desde 00:00. Dinheiro não tem tabela aqui: vem das tabelas do Meu Bolso.
+Todas as tabelas têm `id`, `created_at` e `updated_at`; todas, menos `users`, têm `user_id`. Em `users`, o `id` é o id do usuário. Datas de dia (`date`) são o dia local do usuário; horários de rotina são minutos desde 00:00. Dinheiro não tem tabela aqui: vem das tabelas do Meu Bolso.
 
 | Tabela | Campos principais | Observações |
 | --- | --- | --- |
-| `profiles` | `name`, `timezone`, `close_time`, `rest_weekday`, `partner_name`, `partner_phone`, `send_report`, `water_goal_cups`, `cup_ml`, `theme` | Uma linha por usuário; é o que a tela Ajustes edita |
-| `habits` | `name`, `area`, `description`, `frequency`, `per_week`, `measure` (feito, quantidade, minutos), `target`, `unit`, `status` (biblioteca, fila, próximo, ativo, pausado), `queue_position`, `activated_at` | Só um hábito com status próximo por usuário |
-| `habit_checkins` | `habit_id`, `date`, `value`, `done` | Único por (`habit_id`, `date`) |
+| `users` | `name`, `timezone`, `close_min`, `rest_weekday`, `partner_name`, `partner_phone`, `send_report`, `water_goal_cups`, `cup_ml`, `theme`, `notify_blocks`, `notify_water` | Uma linha por usuário; o `id` é o id do usuário; é o que a tela Ajustes edita |
+| `habits` | `name`, `area`, `description`, `frequency`, `per_week`, `measure` (feito, quantidade, minutos), `target`, `unit`, `status` (biblioteca, fila, próximo, ativo, pausado), `queue_position`, `activated_at` | Só um hábito com status próximo por usuário. Só um hábito `auto_source = agua` por usuário |
+| `habit_checkins` | `habit_id`, `date`, `value`, `done` | Único por (`habit_id`, `date`). No hábito de água, `value` guarda os copos do dia |
 | `routine_blocks` | `name`, `start_min`, `end_min`, `weekdays` (array 0–6), `reminder_offset` (nulo, 0, 5, 15), `habit_id`, `kind` (normal, treino, fechar) | Validação de sobreposição e dos 30 min depois do treino no servidor |
 | `workout_exercises` | `name`, `target`, `unit` (repetições, minutos), `step`, `position`, `valid_from`, `valid_until` | A série é versionada: editar fecha a versão atual e abre outra a partir de amanhã |
 | `workout_logs` | `date`, `exercise_id`, `name`, `value`, `is_extra`, `done` | Extras têm `exercise_id` nulo e `is_extra` verdadeiro |
-| `water_logs` | `date`, `cups` | Uma linha por dia |
 | `meals` | `date`, `slot` (café, almoço, lanche, jantar), `description`, `eaten_at` |  |
-| `notes` | `date`, `text` | Aparecem na done-list do dia |
-| `day_closes` | `date`, `habits_done`, `habits_total`, `firm`, `blocks_done`, `blocks_total`, `done_list`, `spent_cents`, `streak_after`, `closed_by` (usuário, automático), `closed_at` | Imutável; só `done_list` aceita edição até o fim do dia seguinte |
+| `notes` | `date`, `text` | Rascunho do dia aberto. Ao fechar o dia, vira `done_list` e é apagada |
+| `day_closes` | `date`, `habits_done`, `habits_total`, `firm`, `blocks_done`, `blocks_total`, `done_list`, `spent_cents`, `streak_after`, `closed_by` (usuário, automático), `closed_at` | Imutável; só `done_list` aceita edição até o fim do dia seguinte. Única fonte da done-list depois de fechar |
 | `push_subscriptions` | `endpoint`, `keys`, `user_agent` | Uma por aparelho |
 | `notification_log` | `kind`, `ref_id`, `scheduled_for`, `sent_at` | Evita aviso duplicado quando o cron roda de novo |
 
@@ -175,7 +174,7 @@ O app expõe um servidor MCP em `/api/mcp` para que o Claude Duet (ou qualquer c
 | `lancar_gasto` | Repassa para a lógica do Meu Bolso | Escrita |
 | `fechar_dia` | Fecha o dia com a done-list informada | Escrita |
 
-**Segurança:** token secreto no cabeçalho, guardado em variável de ambiente. Nenhuma ferramenta apaga dados.
+**Segurança:** token secreto no cabeçalho, guardado em variável de ambiente. Nenhuma ferramenta apaga dados do usuário. O fechamento consome o rascunho de notas.
 
 **Em aberto:** como o Duet agenda as verificações ainda precisa ser confirmado na documentação dele. Com `ver_agora` pronto, qualquer rotina de verificação de hora em hora funciona.
 

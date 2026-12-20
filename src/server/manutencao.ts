@@ -62,24 +62,23 @@ export async function habitosQueContavam(
 /**
  * Cria o registro imutável de um dia. Se já existir, devolve o que existe.
  * `minutoDoFechamento` só importa para blocos sem hábito ligado.
+ * `itens`: a done-list exata (fechamento manual) ou `null` para usar as notas do dia
+ * (fechamento automático). Em qualquer caso, as notas do dia são apagadas na mesma
+ * transação: depois de fechar, a única fonte é `day_closes.done_list`.
  */
 export async function criarFechamento(
   ctx: Pick<Ctx, "userId" | "perfil" | "fuso">,
   dia: string,
   origem: Origem,
-  doneListExtra: string[],
+  itens: string[] | null,
   minutoDoFechamento: number,
   agora: Date,
 ) {
   const date = paraColunaDate(dia);
-  const [habitos, checkins, blocos, notas, anteriores] = await Promise.all([
+  const [habitos, checkins, blocos, anteriores] = await Promise.all([
     habitosQueContavam(ctx, dia),
     db.habitCheckin.findMany({ where: { userId: ctx.userId, date, done: true } }),
     db.routineBlock.findMany({ where: { userId: ctx.userId } }),
-    db.note.findMany({
-      where: { userId: ctx.userId, date },
-      orderBy: { createdAt: "asc" },
-    }),
     db.dayClose.findMany({
       where: { userId: ctx.userId, date: { lt: date } },
       select: { date: true, firm: true },
@@ -101,21 +100,37 @@ export async function criarFechamento(
     : 0;
 
   try {
-    return await db.dayClose.create({
-      data: {
-        userId: ctx.userId,
-        date,
-        habitsDone: habitosFeitos,
-        habitsTotal: habitos.length,
-        firm,
-        blocksDone: blocosConta.feitos,
-        blocksTotal: blocosConta.total,
-        doneList: [...notas.map((n) => n.text), ...doneListExtra],
-        spentCents: 0, // vem do Meu Bolso na Fase 6
-        streakAfter: sequencia,
-        closedBy: origem,
-        closedAt: agora,
-      },
+    return await db.$transaction(async (tx) => {
+      const notas =
+        itens === null
+          ? await tx.note.findMany({
+              where: { userId: ctx.userId, date },
+              orderBy: { createdAt: "asc" },
+            })
+          : [];
+      const criado = await tx.dayClose.create({
+        data: {
+          userId: ctx.userId,
+          date,
+          habitsDone: habitosFeitos,
+          habitsTotal: habitos.length,
+          firm,
+          blocksDone: blocosConta.feitos,
+          blocksTotal: blocosConta.total,
+          doneList: itens ?? notas.map((n) => n.text),
+          spentCents: 0, // vem do Meu Bolso na Fase 6
+          streakAfter: sequencia,
+          closedBy: origem,
+          closedAt: agora,
+        },
+      });
+      await tx.note.deleteMany({
+        where:
+          itens === null
+            ? { id: { in: notas.map((n) => n.id) } }
+            : { userId: ctx.userId, date },
+      });
+      return criado;
     });
   } catch (e) {
     if (!ehViolacaoDeUnicidade(e)) throw e;
@@ -136,7 +151,7 @@ export async function fecharDiasPendentes(ctx: Ctx): Promise<number> {
     : diaLocal(ctx.perfil.createdAt, ctx.fuso);
   let criados = 0;
   while (dia < ctx.dia && criados < 62) {
-    await criarFechamento(ctx, dia, "automatico", [], 1440, ctx.instante);
+    await criarFechamento(ctx, dia, "automatico", null, 1440, ctx.instante);
     dia = somarDias(dia, 1);
     criados += 1;
   }

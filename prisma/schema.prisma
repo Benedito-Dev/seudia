@@ -1,7 +1,8 @@
 // Seu Dia: tabelas no schema "seudia" do mesmo banco Neon do Meu Bolso.
 // Este arquivo só conhece o schema "seudia": as tabelas do Meu Bolso não entram aqui.
 //
-// Convenções (brief): todas as tabelas têm id, user_id, created_at e updated_at.
+// Convenções (brief): todas as tabelas têm id, created_at e updated_at; todas, menos users,
+// têm user_id. Em users, o id é o id do usuário.
 // Datas de dia (@db.Date) são o dia local do usuário. Horários de rotina são
 // minutos desde 00:00. Instantes (@db.Timestamptz) são guardados em UTC.
 
@@ -100,10 +101,9 @@ enum NotificationKind {
 
 // ───────────── Tabelas ─────────────
 
-/// Uma linha por usuário; é o que a tela Ajustes edita.
-model Profile {
+/// Uma linha por usuário; o id é o APP_USER_ID. É o que a tela Ajustes edita.
+model User {
   id            String      @id @default(uuid()) @db.Uuid
-  userId        String      @unique @map("user_id") @db.Uuid
   name          String
   timezone      String      @default("America/Sao_Paulo")
   /// Horário de fechar o dia, em minutos desde 00:00 (padrão 22:00).
@@ -122,7 +122,7 @@ model Profile {
   createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt     DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  @@map("profiles")
+  @@map("users")
   @@schema("seudia")
 }
 
@@ -234,19 +234,6 @@ model WorkoutLog {
 
   @@index([userId, date])
   @@map("workout_logs")
-  @@schema("seudia")
-}
-
-model WaterLog {
-  id        String   @id @default(uuid()) @db.Uuid
-  userId    String   @map("user_id") @db.Uuid
-  date      DateTime @db.Date
-  cups      Int      @default(0)
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
-
-  @@unique([userId, date])
-  @@map("water_logs")
   @@schema("seudia")
 }
 

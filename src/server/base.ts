@@ -1,12 +1,12 @@
 import "server-only";
-import type { Profile } from "@/generated/prisma/client";
+import type { User } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { diaDaSemana, diaLocal, minutosDoDia } from "@/lib/rules/dia";
 import { usuarioId } from "./usuario";
 
 export type Ctx = {
   userId: string;
-  perfil: Profile;
+  perfil: User;
   fuso: string;
   /** Hoje, AAAA-MM-DD, no fuso do perfil. */
   dia: string;
@@ -23,8 +23,8 @@ export const deColunaDate = (d: Date) => d.toISOString().slice(0, 10);
 
 export async function carregarContexto(instante: Date = new Date()): Promise<Ctx> {
   const userId = usuarioId();
-  const perfil = await db.profile.findUnique({ where: { userId } });
-  if (!perfil) throw new Error("Perfil não encontrado. Rode `npm run db:seed`.");
+  const perfil = await db.user.findUnique({ where: { id: userId } });
+  if (!perfil) throw new Error("Usuário não encontrado. Rode `npm run db:seed`.");
   const fuso = perfil.timezone;
   return {
     userId,

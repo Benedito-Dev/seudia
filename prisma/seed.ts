@@ -29,11 +29,11 @@ const SEG_A_SEX = [1, 2, 3, 4, 5];
 const TODOS = [0, 1, 2, 3, 4, 5, 6];
 
 async function main() {
-  // Perfil
-  await db.profile.upsert({
-    where: { userId },
+  // Usuário (o id é o APP_USER_ID). Tem que ser o primeiro comando.
+  await db.user.upsert({
+    where: { id: userId },
     create: {
-      userId,
+      id: userId,
       name: "Benedito",
       timezone: "America/Fortaleza",
       closeMin: hm(22),
@@ -64,7 +64,7 @@ async function main() {
     await db.habit.create({
       data: {
         userId,
-        name: "Beber 6 copos d'água",
+        name: "Beber água",
         area: "Corpo",
         measure: "quantidade",
         target: 6,

@@ -2,9 +2,9 @@ import "server-only";
 import { db } from "@/lib/db";
 import { avisosNoMinuto } from "@/lib/rules/avisos";
 import { instanteLocal } from "@/lib/rules/dia";
-import { diaEstaFechado, ehViolacaoDeUnicidade, paraColunaDate } from "./base";
+import { diaEstaFechado, ehViolacaoDeUnicidade } from "./base";
 import { paraBloco, executarManutencao } from "./manutencao";
-import { serieDoDia } from "./corpo";
+import { lerCopos, serieDoDia } from "./corpo";
 import { enviarParaTodos, type Enviador } from "./push";
 
 const TITULO = "Seu Dia";
@@ -20,11 +20,10 @@ export async function enviarLembretes(
   janelaMin = 5,
 ) {
   const { ctx } = await executarManutencao(instante);
-  const date = paraColunaDate(ctx.dia);
-  const [blocos, serie, agua, fechado, pendentes] = await Promise.all([
+  const [blocos, serie, copos, fechado, pendentes] = await Promise.all([
     db.routineBlock.findMany({ where: { userId: ctx.userId } }),
     serieDoDia(ctx.userId, ctx.dia),
-    db.waterLog.findUnique({ where: { userId_date: { userId: ctx.userId, date } } }),
+    lerCopos(ctx.userId, ctx.dia),
     diaEstaFechado(ctx.userId, ctx.dia),
     db.notificationLog.findMany({
       where: { userId: ctx.userId, kind: "destrave", sentAt: null },
@@ -52,7 +51,7 @@ export async function enviarLembretes(
       notifyWater: ctx.perfil.notifyWater,
       closeMin: ctx.perfil.closeMin,
       restWeekday: ctx.perfil.restWeekday,
-      copos: agua?.cups ?? 0,
+      copos,
       metaCopos: ctx.perfil.waterGoalCups,
       exerciciosDeHoje: serie.length,
       diaFechado: fechado,
