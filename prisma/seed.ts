@@ -44,6 +44,16 @@ async function main() {
     update: {},
   });
 
+  // Conta do dono: e-mail e senha (hash) vêm do ambiente, só enquanto a conta ainda não tem.
+  const emailDono = process.env.APP_EMAIL?.trim().toLowerCase();
+  const hashDono = process.env.APP_PASSWORD_HASH?.trim();
+  if (emailDono && hashDono) {
+    await db.user.updateMany({
+      where: { id: userId, email: null },
+      data: { email: emailDono, passwordHash: hashDono },
+    });
+  }
+
   // Hábitos
   if ((await db.habit.count({ where: { userId } })) === 0) {
     const base = Date.now();

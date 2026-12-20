@@ -1,7 +1,10 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { criarBancoDeTeste, USUARIO_TESTE, type BancoDeTeste } from "@/test/banco";
 
-process.env.APP_USER_ID = USUARIO_TESTE;
+// Sem navegador não há cookie: o id do usuário do teste vem fixo.
+vi.mock("./usuario", () => ({
+  usuarioId: async () => "11111111-2222-4333-8444-555555555555",
+}));
 
 const { definirCopos, verCorpo, lerCopos, ajustarMetaDeAgua, salvarNota } =
   await import("./corpo");

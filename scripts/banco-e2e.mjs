@@ -37,6 +37,9 @@ await new Promise((ok, falha) =>
         DATABASE_URL: URL,
         DIRECT_URL: URL,
         APP_USER_ID: USER_ID,
+        APP_EMAIL: "teste@seudia.app",
+        APP_PASSWORD_HASH:
+          "$argon2id$v=19$m=19456,t=2,p=1$L94VqqroVLYaPZLU9SVF3g$Z2c8gZ6FRyVY/eHTOJ1abRh/XZ/UOjlNcUaFhoXsEXs",
         DATABASE_POOL_MAX: "1",
       },
     },

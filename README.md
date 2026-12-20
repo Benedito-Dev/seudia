@@ -48,6 +48,8 @@ Rode o projeto:
 npm run dev
 ```
 
+Contas novas nascem em `/criar-conta`: a pessoa digita e-mail e senha, recebe um código de 6 números por e-mail (Resend) e, ao confirmar, a conta é criada. Sem `RESEND_API_KEY`, em desenvolvimento o código aparece no terminal.
+
 Abra `http://localhost:3000`, entre com o e-mail de `APP_EMAIL` e a senha (gere o hash dela com `npm run senha` e coloque em `APP_PASSWORD_HASH`; em desenvolvimento, `APP_PASSWORD` em texto puro também serve) e a tela **Hoje** aparece com seus hábitos do dia.
 
 ## ⚙️ Executando os testes

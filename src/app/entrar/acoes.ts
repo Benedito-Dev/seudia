@@ -1,45 +1,27 @@
 "use server";
 
-import { verify } from "@node-rs/argon2";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { lerConfigAuth } from "@/lib/auth/config";
-import {
-  COOKIE_SESSAO,
-  DURACAO_COOKIE_S,
-  iguaisEmTempoConstante,
-} from "@/lib/auth/sessao";
-import { criarSessao, revogarSessao } from "@/lib/auth/sessoes";
+import { db } from "@/lib/db";
+import { COOKIE_SESSAO } from "@/lib/auth/sessao";
+import { revogarSessao } from "@/lib/auth/sessoes";
+import { gastarTempoDeSenha, senhaConfere } from "@/lib/auth/senha";
 import { registrarErro, segundosBloqueado, zerarErros } from "@/lib/auth/tentativas";
-import { usuarioId } from "@/server/usuario";
+import { normalizarEmail } from "@/lib/auth/validacao";
+import { abrirSessaoNoNavegador } from "@/lib/auth/cookie";
 
 export type EstadoEntrar = { erro: string | null };
-
-async function senhaConfere(digitada: string): Promise<boolean> {
-  const { hash, senha } = lerConfigAuth();
-  if (hash) {
-    try {
-      return await verify(hash, digitada);
-    } catch {
-      return false;
-    }
-  }
-  return iguaisEmTempoConstante(digitada, senha ?? "");
-}
 
 export async function entrar(
   _anterior: EstadoEntrar,
   dados: FormData,
 ): Promise<EstadoEntrar> {
-  const { email } = lerConfigAuth();
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  const emailDigitado = String(dados.get("email") ?? "")
-    .trim()
-    .toLowerCase();
+  const email = normalizarEmail(dados.get("email"));
   const digitada = String(dados.get("senha") ?? "").slice(0, 200);
 
-  const espera = await segundosBloqueado(ip, emailDigitado);
+  const espera = await segundosBloqueado(ip, email);
   if (espera > 0) {
     const minutos = Math.ceil(espera / 60);
     return {
@@ -50,26 +32,20 @@ export async function entrar(
     };
   }
 
-  // Confere os dois sempre, para não revelar qual dos dois estava errado.
-  const emailCerto = iguaisEmTempoConstante(emailDigitado, email);
-  const senhaCerta = await senhaConfere(digitada);
-  if (!emailCerto || !senhaCerta) {
-    await registrarErro(ip, emailDigitado);
+  // Sempre gasta o tempo de conferir uma senha, exista a conta ou não.
+  const usuario = email ? await db.user.findUnique({ where: { email } }) : null;
+  let certo = false;
+  if (usuario?.passwordHash) certo = await senhaConfere(usuario.passwordHash, digitada);
+  else await gastarTempoDeSenha(digitada);
+
+  if (!usuario || !certo) {
+    await registrarErro(ip, email);
     await new Promise((r) => setTimeout(r, 600));
     return { erro: "E-mail ou senha incorretos." };
   }
 
-  await zerarErros(ip, emailDigitado);
-  const token = await criarSessao(usuarioId(), h.get("user-agent"));
-  (await cookies()).set(COOKIE_SESSAO, token, {
-    httpOnly: true,
-    // Na Vercel a requisição chega com x-forwarded-proto=https. O WebKit
-    // recusa cookie Secure em http://localhost, então não forçamos ali.
-    secure: h.get("x-forwarded-proto") === "https",
-    sameSite: "lax",
-    path: "/",
-    maxAge: DURACAO_COOKIE_S,
-  });
+  await zerarErros(ip, email);
+  await abrirSessaoNoNavegador(usuario.id);
   redirect("/");
 }
 

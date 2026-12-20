@@ -104,6 +104,9 @@ enum NotificationKind {
 /// Uma linha por usuário; o id é o APP_USER_ID. É o que a tela Ajustes edita.
 model User {
   id            String      @id @default(uuid()) @db.Uuid
+  /// Nulo só na conta antiga, até o seed preencher com APP_EMAIL.
+  email         String?     @unique
+  passwordHash  String?     @map("password_hash")
   name          String
   timezone      String      @default("America/Sao_Paulo")
   /// Horário de fechar o dia, em minutos desde 00:00 (padrão 22:00).
@@ -349,5 +352,27 @@ model LoginAttempt {
   @@index([ip, createdAt])
   @@index([email, createdAt])
   @@map("login_attempts")
+  @@schema("seudia")
+}
+
+/// Código de 6 dígitos enviado por e-mail (confirmar o cadastro ou trocar a senha). Só o hash fica no banco.
+/// No cadastro, a senha escolhida espera aqui (já em hash) até o código ser confirmado.
+model EmailCode {
+  id           String    @id @default(uuid()) @db.Uuid
+  email        String
+  /// "cadastro" ou "senha".
+  purpose      String
+  codeHash     String    @map("code_hash")
+  /// Hash argon2 da senha escolhida no cadastro (nulo na troca de senha).
+  passwordHash String?   @map("password_hash")
+  attempts     Int       @default(0)
+  ip           String
+  expiresAt    DateTime  @map("expires_at") @db.Timestamptz(6)
+  usedAt       DateTime? @map("used_at") @db.Timestamptz(6)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([email, createdAt])
+  @@index([ip, createdAt])
+  @@map("email_codes")
   @@schema("seudia")
 }

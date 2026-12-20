@@ -258,8 +258,8 @@ export async function aplicarDestrave(ctx: Ctx) {
 }
 
 /** Tudo que precisa estar em dia antes de mostrar ou calcular qualquer coisa. */
-export async function executarManutencao(instante: Date = new Date()) {
-  const ctx = await carregarContexto(instante);
+export async function executarManutencao(instante: Date = new Date(), userId?: string) {
+  const ctx = await carregarContexto(instante, userId);
   const fechados = await fecharDiasPendentes(ctx);
   const destravado = await aplicarDestrave(ctx);
   return { ctx, fechados, destravado };

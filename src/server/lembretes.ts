@@ -19,7 +19,29 @@ export async function enviarLembretes(
   enviar: Enviador = enviarParaTodos,
   janelaMin = 5,
 ) {
-  const { ctx } = await executarManutencao(instante);
+  const usuarios = await db.user.findMany({ select: { id: true } });
+  const enviados: string[] = [];
+  let minuto = 0;
+  for (const u of usuarios) {
+    try {
+      const r = await enviarLembretesDoUsuario(u.id, instante, enviar, janelaMin);
+      minuto = r.minuto;
+      enviados.push(...r.enviados);
+    } catch (e) {
+      // Um usuário com problema não pode travar os avisos dos outros.
+      console.error(e);
+    }
+  }
+  return { minuto, enviados };
+}
+
+export async function enviarLembretesDoUsuario(
+  userId: string,
+  instante: Date,
+  enviar: Enviador,
+  janelaMin: number,
+) {
+  const { ctx } = await executarManutencao(instante, userId);
   const [blocos, serie, copos, fechado, pendentes] = await Promise.all([
     db.routineBlock.findMany({ where: { userId: ctx.userId } }),
     serieDoDia(ctx.userId, ctx.dia),

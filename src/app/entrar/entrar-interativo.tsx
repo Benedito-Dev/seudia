@@ -6,6 +6,7 @@ import {
   useSyncExternalStore,
   type CSSProperties,
 } from "react";
+import Link from "next/link";
 import { Simbolo } from "@/components/simbolo";
 import { entrar, type EstadoEntrar } from "./acoes";
 import styles from "./entrar.module.css";
@@ -222,11 +223,32 @@ export function EntrarInterativo() {
               )}
             </button>
           </form>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: 12,
+            }}
+          >
+            <Link
+              href="/esqueci-a-senha"
+              className="t-label"
+              style={{ color: "var(--muted)", textDecoration: "underline" }}
+            >
+              Esqueci a senha
+            </Link>
+            <Link
+              href="/criar-conta"
+              className="t-label"
+              style={{ color: "var(--muted)", textDecoration: "underline" }}
+            >
+              Criar conta
+            </Link>
+          </div>
         </div>
 
-        <p className={`t-label ${styles.rodape}`}>
-          Uso pessoal. Seus dados ficam só com você.
-        </p>
+        <p className={`t-label ${styles.rodape}`}>Seus dados ficam só com você.</p>
       </section>
 
       <section

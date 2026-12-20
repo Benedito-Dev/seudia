@@ -23,6 +23,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!entrar|api/cron/|_next/static|_next/image|icons/|manifest.webmanifest|sw.js|offline.html|favicon.ico|icon.svg).*)",
+    "/((?!entrar|criar-conta|esqueci-a-senha|api/cron/|_next/static|_next/image|icons/|manifest.webmanifest|sw.js|offline.html|favicon.ico|icon.svg).*)",
   ],
 };

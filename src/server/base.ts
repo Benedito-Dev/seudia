@@ -21,8 +21,12 @@ export type Resultado<T = object> = ({ ok: true } & T) | { ok: false; motivo: st
 export const paraColunaDate = (dia: string) => new Date(`${dia}T00:00:00.000Z`);
 export const deColunaDate = (d: Date) => d.toISOString().slice(0, 10);
 
-export async function carregarContexto(instante: Date = new Date()): Promise<Ctx> {
-  const userId = usuarioId();
+/** `userId` só é passado por quem roda sem sessão (o agendador de avisos); no resto vem da sessão. */
+export async function carregarContexto(
+  instante: Date = new Date(),
+  userId?: string,
+): Promise<Ctx> {
+  userId ??= await usuarioId();
   const perfil = await db.user.findUnique({ where: { id: userId } });
   if (!perfil) throw new Error("Usuário não encontrado. Rode `npm run db:seed`.");
   const fuso = perfil.timezone;

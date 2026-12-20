@@ -19,7 +19,7 @@ function valida(a: Assinatura): boolean {
 
 export async function guardarAssinaturaAcao(a: Assinatura, userAgent: string) {
   if (!valida(a)) return PEDIDO_INVALIDO;
-  const userId = usuarioId();
+  const userId = await usuarioId();
   const dados = {
     userId,
     keys: { p256dh: a.keys.p256dh, auth: a.keys.auth },
@@ -35,12 +35,14 @@ export async function guardarAssinaturaAcao(a: Assinatura, userAgent: string) {
 
 export async function removerAssinaturaAcao(endpoint: string) {
   if (typeof endpoint !== "string") return PEDIDO_INVALIDO;
-  await db.pushSubscription.deleteMany({ where: { endpoint, userId: usuarioId() } });
+  await db.pushSubscription.deleteMany({
+    where: { endpoint, userId: await usuarioId() },
+  });
   return { ok: true } as const;
 }
 
 export async function enviarTesteAcao() {
-  const r = await enviarParaTodos(usuarioId(), {
+  const r = await enviarParaTodos(await usuarioId(), {
     titulo: "Seu Dia",
     corpo: "Aviso de teste. Está tudo certo.",
     url: "/",

@@ -105,7 +105,7 @@ Todas as tabelas têm `id`, `created_at` e `updated_at`; todas, menos `users`, t
 
 | Tabela | Campos principais | Observações |
 | --- | --- | --- |
-| `users` | `name`, `timezone`, `close_min`, `rest_weekday`, `partner_name`, `partner_phone`, `send_report`, `water_goal_cups`, `cup_ml`, `theme`, `notify_blocks`, `notify_water` | Uma linha por usuário; o `id` é o id do usuário; é o que a tela Ajustes edita |
+| `users` | `email` (único), `password_hash` (argon2), `name`, `timezone`, `close_min`, `rest_weekday`, `partner_name`, `partner_phone`, `send_report`, `water_goal_cups`, `cup_ml`, `theme`, `notify_blocks`, `notify_water` | Uma linha por usuário; o `id` é o id do usuário; é o que a tela Ajustes edita |
 | `habits` | `name`, `area`, `description`, `frequency`, `per_week`, `measure` (feito, quantidade, minutos), `target`, `unit`, `status` (biblioteca, fila, próximo, ativo, pausado), `queue_position`, `activated_at` | Só um hábito com status próximo por usuário. Só um hábito `auto_source = agua` por usuário |
 | `habit_checkins` | `habit_id`, `date`, `value`, `done` | Único por (`habit_id`, `date`). No hábito de água, `value` guarda os copos do dia |
 | `routine_blocks` | `name`, `start_min`, `end_min`, `weekdays` (array 0–6), `reminder_offset` (nulo, 0, 5, 15), `habit_id`, `kind` (normal, treino, fechar) | Validação de sobreposição e dos 30 min depois do treino no servidor |
@@ -115,6 +115,7 @@ Todas as tabelas têm `id`, `created_at` e `updated_at`; todas, menos `users`, t
 | `notes` | `date`, `text` | Rascunho do dia aberto. Ao fechar o dia, vira `done_list` e é apagada |
 | `day_closes` | `date`, `habits_done`, `habits_total`, `firm`, `blocks_done`, `blocks_total`, `done_list`, `spent_cents`, `streak_after`, `closed_by` (usuário, automático), `closed_at` | Imutável; só `done_list` aceita edição até o fim do dia seguinte. Única fonte da done-list depois de fechar |
 | `sessions` | `user_id`, `token_hash`, `user_agent`, `last_seen_at`, `expires_at` | Uma por aparelho. O cookie leva um token aleatório; só o hash fica aqui. Vale 7 dias e renova ao usar. Apagar a linha derruba o aparelho |
+| `email_codes` | `email`, `purpose` (cadastro, senha), `code_hash`, `password_hash`, `attempts`, `ip`, `expires_at`, `used_at` | Código de 6 dígitos enviado por e-mail, vale 10 minutos, 5 tentativas. Só o hash fica no banco. No cadastro, a senha escolhida espera aqui (em hash) até o código ser confirmado. Limite de 3 pedidos por e-mail e 10 por IP por hora |
 | `login_attempts` | `ip`, `email`, `created_at` | Erros de login (sem `user_id`). Bloqueio progressivo por IP e por e-mail; apaga com mais de 24 h |
 | `push_subscriptions` | `endpoint`, `keys`, `user_agent` | Uma por aparelho |
 | `notification_log` | `kind`, `ref_id`, `scheduled_for`, `sent_at` | Evita aviso duplicado quando o cron roda de novo |
