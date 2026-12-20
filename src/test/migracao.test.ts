@@ -25,8 +25,9 @@ async function habito(pg: Awaited<ReturnType<typeof antes>>, nome: string, extra
 }
 
 describe("migração users + água no check-in", () => {
-  it("é a última e roda depois das outras", () => {
-    expect(migracoes().at(-1)).toBe(NOVA);
+  it("roda depois das fases 3 a 5", () => {
+    const todas = migracoes();
+    expect(todas.indexOf(NOVA)).toBe(todas.indexOf("20261217000000_fases_3_a_5") + 1);
   });
 
   it("M1/M2/M3 cenário Neon hoje: id vira user_id, copos copiados, auto_source preenchido", async () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { salvarAjustesAcao } from "@/app/acoes/ajustes";
+import { sairDeTodosOsOutrosAcao, salvarAjustesAcao } from "@/app/acoes/ajustes";
 import type { Ajustes, MudancaDeAjustes } from "@/server/ajustes";
 import { AtivarAvisos } from "./ativar-avisos";
 import { BotaoSair } from "./botao-sair";
@@ -42,6 +42,7 @@ export function PainelAjustes({ inicial }: { inicial: Ajustes }) {
   const [a, setA] = useState(inicial);
   const [erro, setErro] = useState<string | null>(null);
   const [, iniciar] = useTransition();
+  const [saindo, iniciarSaida] = useTransition();
 
   function mudar(m: MudancaDeAjustes) {
     const anterior = a;
@@ -184,6 +185,29 @@ export function PainelAjustes({ inicial }: { inicial: Ajustes }) {
                 {t.rotulo}
               </Chip>
             ))}
+          </div>
+        </section>
+
+        <section className={ui.cartao} aria-labelledby="s-aparelhos">
+          <h2 id="s-aparelhos" className="t-overline" style={{ margin: 0 }}>
+            APARELHOS
+          </h2>
+          <div className={ui.linhaCampo}>
+            <span className="t-body">
+              {inicial.outrosAparelhos === 0
+                ? "Só este aparelho está conectado"
+                : inicial.outrosAparelhos === 1
+                  ? "1 outro aparelho conectado"
+                  : `${inicial.outrosAparelhos} outros aparelhos conectados`}
+            </span>
+            <button
+              type="button"
+              className="t-label"
+              disabled={inicial.outrosAparelhos === 0 || saindo}
+              onClick={() => iniciarSaida(() => void sairDeTodosOsOutrosAcao())}
+            >
+              Sair dos outros
+            </button>
           </div>
         </section>
 

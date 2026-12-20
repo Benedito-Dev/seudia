@@ -1,18 +1,24 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { lerConfigAuth } from "@/lib/auth/config";
-import { COOKIE_SESSAO, tokenValido } from "@/lib/auth/sessao";
+import { COOKIE_SESSAO } from "@/lib/auth/sessao";
+import { validarSessao } from "@/lib/auth/sessoes";
 
 // Tudo exige sessão, menos a página de login e o que o navegador precisa
 // para instalar o app (manifesto, ícones, service worker, página offline).
+// A sessão é conferida no banco a cada pedido: apagar a linha derruba o aparelho na hora.
 export async function proxy(request: NextRequest) {
-  const { segredo } = lerConfigAuth();
   const token = request.cookies.get(COOKIE_SESSAO)?.value;
-  const logado = await tokenValido(token, segredo, Math.floor(Date.now() / 1000));
+  let sessao = null;
+  try {
+    sessao = await validarSessao(token);
+  } catch (e) {
+    // Banco fora do ar: melhor não deixar entrar do que entrar sem conferir.
+    console.error(e);
+  }
+  if (sessao) return NextResponse.next();
 
-  if (logado) return NextResponse.next();
-
-  const destino = new URL("/entrar", request.url);
-  return NextResponse.redirect(destino);
+  const resposta = NextResponse.redirect(new URL("/entrar", request.url));
+  if (token) resposta.cookies.delete(COOKIE_SESSAO);
+  return resposta;
 }
 
 export const config = {

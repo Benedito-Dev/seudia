@@ -1,5 +1,8 @@
 import "server-only";
+import { cookies } from "next/headers";
 import { db } from "@/lib/db";
+import { COOKIE_SESSAO } from "@/lib/auth/sessao";
+import { idDaSessao, revogarTodas } from "@/lib/auth/sessoes";
 import { carregarContexto, type Resultado } from "./base";
 
 export type Ajustes = {
@@ -12,10 +15,13 @@ export type Ajustes = {
   descanso: number;
   tema: "sistema" | "claro" | "escuro";
   assinaturas: number;
+  /** Outros aparelhos com sessão aberta (sem contar este). */
+  outrosAparelhos: number;
 };
 
 export async function verAjustes(): Promise<Ajustes> {
   const ctx = await carregarContexto();
+  const atual = await idDaSessao((await cookies()).get(COOKIE_SESSAO)?.value);
   const p = ctx.perfil;
   return {
     parceiro: p.partnerName ?? "",
@@ -27,6 +33,13 @@ export async function verAjustes(): Promise<Ajustes> {
     descanso: p.restWeekday,
     tema: p.theme,
     assinaturas: await db.pushSubscription.count({ where: { userId: ctx.userId } }),
+    outrosAparelhos: await db.session.count({
+      where: {
+        userId: ctx.userId,
+        expiresAt: { gt: new Date() },
+        ...(atual ? { id: { not: atual } } : {}),
+      },
+    }),
   };
 }
 
@@ -79,5 +92,13 @@ export async function salvarAjustes(m: MudancaDeAjustes): Promise<Resultado> {
       data: { startMin: inicio, endMin: inicio + 30 },
     });
   }
+  return { ok: true };
+}
+
+/** Fecha a sessão de todos os outros aparelhos; este continua aberto. */
+export async function sairDeTodosOsOutros(): Promise<Resultado> {
+  const ctx = await carregarContexto();
+  const atual = await idDaSessao((await cookies()).get(COOKIE_SESSAO)?.value);
+  await revogarTodas(ctx.userId, atual ?? undefined);
   return { ok: true };
 }

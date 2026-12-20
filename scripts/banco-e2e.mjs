@@ -42,7 +42,8 @@ await new Promise((ok, falha) =>
     },
     (e, out, err) => {
       console.log(out, err);
-      e ? falha(e) : ok();
+      if (e) falha(e);
+      else ok();
     },
   ),
 );

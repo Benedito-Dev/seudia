@@ -114,6 +114,8 @@ Todas as tabelas têm `id`, `created_at` e `updated_at`; todas, menos `users`, t
 | `meals` | `date`, `slot` (café, almoço, lanche, jantar), `description`, `eaten_at` |  |
 | `notes` | `date`, `text` | Rascunho do dia aberto. Ao fechar o dia, vira `done_list` e é apagada |
 | `day_closes` | `date`, `habits_done`, `habits_total`, `firm`, `blocks_done`, `blocks_total`, `done_list`, `spent_cents`, `streak_after`, `closed_by` (usuário, automático), `closed_at` | Imutável; só `done_list` aceita edição até o fim do dia seguinte. Única fonte da done-list depois de fechar |
+| `sessions` | `user_id`, `token_hash`, `user_agent`, `last_seen_at`, `expires_at` | Uma por aparelho. O cookie leva um token aleatório; só o hash fica aqui. Vale 7 dias e renova ao usar. Apagar a linha derruba o aparelho |
+| `login_attempts` | `ip`, `email`, `created_at` | Erros de login (sem `user_id`). Bloqueio progressivo por IP e por e-mail; apaga com mais de 24 h |
 | `push_subscriptions` | `endpoint`, `keys`, `user_agent` | Uma por aparelho |
 | `notification_log` | `kind`, `ref_id`, `scheduled_for`, `sent_at` | Evita aviso duplicado quando o cron roda de novo |
 

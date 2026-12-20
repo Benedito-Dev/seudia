@@ -1,72 +1,66 @@
 "use server";
 
+import { verify } from "@node-rs/argon2";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { lerConfigAuth } from "@/lib/auth/config";
 import {
   COOKIE_SESSAO,
-  DURACAO_SESSAO_S,
-  criarToken,
+  DURACAO_COOKIE_S,
   iguaisEmTempoConstante,
 } from "@/lib/auth/sessao";
+import { criarSessao, revogarSessao } from "@/lib/auth/sessoes";
+import { registrarErro, segundosBloqueado, zerarErros } from "@/lib/auth/tentativas";
+import { usuarioId } from "@/server/usuario";
 
 export type EstadoEntrar = { erro: string | null };
 
-// Limite simples de tentativas por IP, em memória. Numa função serverless
-// cada instância tem a sua contagem, então isso só freia o chute casual;
-// a senha longa é a defesa de verdade.
-const MAX_TENTATIVAS = 5;
-const JANELA_MS = 15 * 60 * 1000;
-const tentativas = new Map<string, { n: number; desde: number }>();
-
-function registrarFalha(ip: string, agora: number): number {
-  const atual = tentativas.get(ip);
-  if (!atual || agora - atual.desde > JANELA_MS) {
-    tentativas.set(ip, { n: 1, desde: agora });
-    return 1;
+async function senhaConfere(digitada: string): Promise<boolean> {
+  const { hash, senha } = lerConfigAuth();
+  if (hash) {
+    try {
+      return await verify(hash, digitada);
+    } catch {
+      return false;
+    }
   }
-  atual.n += 1;
-  return atual.n;
-}
-
-function bloqueado(ip: string, agora: number): boolean {
-  const atual = tentativas.get(ip);
-  if (!atual) return false;
-  if (agora - atual.desde > JANELA_MS) {
-    tentativas.delete(ip);
-    return false;
-  }
-  return atual.n >= MAX_TENTATIVAS;
+  return iguaisEmTempoConstante(digitada, senha ?? "");
 }
 
 export async function entrar(
   _anterior: EstadoEntrar,
   dados: FormData,
 ): Promise<EstadoEntrar> {
-  const { email, senha, segredo } = lerConfigAuth();
+  const { email } = lerConfigAuth();
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  const agora = Date.now();
-
-  if (bloqueado(ip, agora)) {
-    return { erro: "Muitas tentativas. Tente de novo em alguns minutos." };
-  }
-
   const emailDigitado = String(dados.get("email") ?? "")
     .trim()
     .toLowerCase();
-  const digitada = String(dados.get("senha") ?? "");
+  const digitada = String(dados.get("senha") ?? "").slice(0, 200);
+
+  const espera = await segundosBloqueado(ip, emailDigitado);
+  if (espera > 0) {
+    const minutos = Math.ceil(espera / 60);
+    return {
+      erro:
+        minutos <= 1
+          ? "Muitas tentativas. Tente de novo em 1 minuto."
+          : `Muitas tentativas. Tente de novo em ${minutos} minutos.`,
+    };
+  }
+
   // Confere os dois sempre, para não revelar qual dos dois estava errado.
   const emailCerto = iguaisEmTempoConstante(emailDigitado, email);
-  const senhaCerta = iguaisEmTempoConstante(digitada, senha);
+  const senhaCerta = await senhaConfere(digitada);
   if (!emailCerto || !senhaCerta) {
-    registrarFalha(ip, agora);
+    await registrarErro(ip, emailDigitado);
     await new Promise((r) => setTimeout(r, 600));
     return { erro: "E-mail ou senha incorretos." };
   }
 
-  tentativas.delete(ip);
-  const token = await criarToken(segredo, Math.floor(agora / 1000));
+  await zerarErros(ip, emailDigitado);
+  const token = await criarSessao(usuarioId(), h.get("user-agent"));
   (await cookies()).set(COOKIE_SESSAO, token, {
     httpOnly: true,
     // Na Vercel a requisição chega com x-forwarded-proto=https. O WebKit
@@ -74,12 +68,14 @@ export async function entrar(
     secure: h.get("x-forwarded-proto") === "https",
     sameSite: "lax",
     path: "/",
-    maxAge: DURACAO_SESSAO_S,
+    maxAge: DURACAO_COOKIE_S,
   });
   redirect("/");
 }
 
 export async function sair() {
-  (await cookies()).delete(COOKIE_SESSAO);
+  const jar = await cookies();
+  await revogarSessao(jar.get(COOKIE_SESSAO)?.value);
+  jar.delete(COOKIE_SESSAO);
   redirect("/entrar");
 }

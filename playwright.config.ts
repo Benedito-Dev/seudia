@@ -18,8 +18,9 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     env: {
       APP_EMAIL: "teste@seudia.app",
-      APP_PASSWORD: "senha-de-teste",
-      SESSION_SECRET: "segredo-de-teste-com-mais-de-32-caracteres",
+      // Hash argon2 da senha de teste "senha-de-teste" (produção só aceita hash).
+      APP_PASSWORD_HASH:
+        "$argon2id$v=19$m=19456,t=2,p=1$L94VqqroVLYaPZLU9SVF3g$Z2c8gZ6FRyVY/eHTOJ1abRh/XZ/UOjlNcUaFhoXsEXs",
       // Testes que usam o banco só rodam se estas variáveis existirem (use um branch de teste do Neon).
       ...(process.env.E2E_DATABASE_URL
         ? {

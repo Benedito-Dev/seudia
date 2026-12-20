@@ -322,3 +322,32 @@ model NotificationLog {
   @@map("notification_log")
   @@schema("seudia")
 }
+
+/// Uma linha por aparelho conectado. O cookie leva um token aleatório; aqui fica só o hash dele.
+model Session {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  tokenHash  String   @unique @map("token_hash")
+  userAgent  String?  @map("user_agent")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  lastSeenAt DateTime @default(now()) @map("last_seen_at") @db.Timestamptz(6)
+  expiresAt  DateTime @map("expires_at") @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([userId])
+  @@map("sessions")
+  @@schema("seudia")
+}
+
+/// Erros de login (ainda sem usuário identificado, por isso sem user_id). Só acrescenta; some depois de 24 h.
+model LoginAttempt {
+  id        String   @id @default(uuid()) @db.Uuid
+  ip        String
+  email     String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([ip, createdAt])
+  @@index([email, createdAt])
+  @@map("login_attempts")
+  @@schema("seudia")
+}
