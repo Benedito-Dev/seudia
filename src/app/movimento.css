@@ -45,3 +45,34 @@
     animation: none !important;
   }
 }
+
+/* Cores da barra lateral (computador): uma versão para cada tema. */
+:root {
+  --nav-bg: var(--surface);
+  --nav-ink: var(--muted);
+  --nav-ink-strong: var(--ink);
+  --nav-line: var(--border);
+  --nav-hover: var(--soft);
+  --nav-active-bg: var(--sun);
+  --nav-active-ink: var(--surface);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --nav-bg: var(--now-bg);
+    --nav-ink: color-mix(in srgb, var(--now-ink) 68%, transparent);
+    --nav-ink-strong: var(--now-ink);
+    --nav-line: color-mix(in srgb, var(--now-ink) 12%, transparent);
+    --nav-hover: color-mix(in srgb, var(--now-ink) 8%, transparent);
+    --nav-active-ink: var(--now-bg);
+  }
+}
+
+:root[data-theme="dark"] {
+  --nav-bg: var(--now-bg);
+  --nav-ink: color-mix(in srgb, var(--now-ink) 68%, transparent);
+  --nav-ink-strong: var(--now-ink);
+  --nav-line: color-mix(in srgb, var(--now-ink) 12%, transparent);
+  --nav-hover: color-mix(in srgb, var(--now-ink) 8%, transparent);
+  --nav-active-ink: var(--now-bg);
+}

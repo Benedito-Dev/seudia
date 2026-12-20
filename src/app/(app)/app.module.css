@@ -26,7 +26,7 @@
   min-height: 46px;
   padding: 0 var(--space-3);
   background: transparent;
-  color: var(--muted);
+  color: var(--nav-ink);
   border: 0;
   border-radius: var(--radius-md);
   font: inherit;
@@ -39,8 +39,8 @@
 }
 
 .sairLateral button:hover {
-  color: var(--ink);
-  background: var(--soft);
+  color: var(--nav-ink-strong);
+  background: var(--nav-hover);
 }
 
 .sairLateral button:focus-visible {

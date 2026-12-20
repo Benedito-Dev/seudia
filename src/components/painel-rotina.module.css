@@ -1,7 +1,9 @@
+/* Abas de Seg a Dom. Largas no computador, compactas no celular. */
 .semana {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: var(--space-1);
+  gap: var(--space-2);
+  max-width: 760px;
 }
 
 .diaBotao {
@@ -10,7 +12,7 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  min-height: 60px;
+  min-height: 64px;
   padding: var(--space-2) 0;
   background: var(--surface);
   color: var(--ink);
@@ -18,12 +20,16 @@
   border-radius: var(--radius-lg);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
 }
 
 .diaAtivo {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: var(--sun);
+  color: var(--surface);
+  border-color: var(--sun);
 }
 
 .diaBotao:focus-visible {
@@ -33,11 +39,22 @@
 
 .pontoHoje {
   position: absolute;
-  bottom: 4px;
+  bottom: 5px;
   width: 4px;
   height: 4px;
   border-radius: var(--radius-full);
   background: currentColor;
+}
+
+@media (hover: hover) {
+  .diaBotao:not(.diaAtivo):hover {
+    border-color: var(--sun);
+  }
+}
+
+/* Linha do tempo do dia escolhido. */
+.corpo {
+  max-width: 760px;
 }
 
 .linhas {
@@ -46,7 +63,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 
 .linha {
@@ -57,9 +74,42 @@
 
 .hora {
   flex: none;
-  width: 44px;
-  padding-top: 14px;
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-top: 12px;
   font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.hora strong {
+  font-weight: 700;
+}
+
+.hora span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.barra {
+  flex: none;
+  width: 4px;
+  border-radius: var(--radius-full);
+  background: var(--sun);
+}
+
+.barraTreino {
+  background: var(--progress);
+}
+
+.barraFechar {
+  background: var(--ink);
+}
+
+.barraPassou {
+  opacity: 0.35;
 }
 
 .bloco {
@@ -68,9 +118,11 @@
   align-items: center;
   min-width: 0;
   padding: 0 var(--space-2) 0 var(--space-4);
-  background: var(--soft);
-  border: 0;
-  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s;
 }
 
 .atual {
@@ -82,10 +134,25 @@
 .passou {
   background: transparent;
   color: var(--muted);
-  box-shadow: inset 0 0 0 1px var(--border);
+  box-shadow: none;
 }
 
-/* Sino: apagado quando sem lembrete, laranja quando ligado. */
+.textos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 0;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.rotuloAgora {
+  color: var(--now-label);
+}
+
+/* Sino discreto: apagado quando sem lembrete, laranja quando ligado. */
 .sino {
   color: var(--open-ring);
 }
@@ -100,96 +167,180 @@
   color: var(--now-label);
 }
 
-.textos {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 0;
-  min-width: 0;
-  color: inherit;
-  text-decoration: none;
-}
-
-.rotuloAgora {
-  color: var(--now-label);
-}
-
-/* Celular e tablet: só o dia escolhido aparece. */
-.dias {
-  display: flex;
-  flex-direction: column;
-}
-
-.coluna {
-  display: none;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.colunaAtiva {
-  display: flex;
-}
-
-@media (min-width: 1360px) {
-  /* Computador: a semana inteira de uma vez, um dia por coluna. */
-  .semana {
-    display: none;
-  }
-
-  .dias {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: var(--space-3);
-    align-items: start;
-  }
-
-  .coluna {
-    display: flex;
-    padding: var(--space-4);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
-  }
-
-  .colunaHoje {
+@media (hover: hover) {
+  .bloco:hover {
     border-color: var(--sun);
-    box-shadow: 0 0 0 3px var(--sun-soft);
+  }
+}
+
+@media (min-width: 768px) {
+  .diaBotao {
+    min-height: 72px;
   }
 
-  /* A hora já aparece no subtítulo do bloco; na coluna estreita ela só atrapalha. */
-  .hora {
-    display: none;
-  }
-
-  .bloco {
-    position: relative;
-    align-items: stretch;
-    padding: 0 var(--space-3);
+  .linhas {
+    gap: var(--space-4);
   }
 
   .textos {
-    padding: var(--space-3) var(--space-5) var(--space-3) 0;
-    overflow-wrap: anywhere;
-  }
-
-  .textos :first-child {
-    font-size: 14px;
-  }
-
-  /* O sino sobe para o canto: o bloco fica mais baixo. */
-  .sino {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    width: 32px;
-    height: 32px;
+    padding: 18px 0;
   }
 }
 
-@media (hover: hover) {
-  .bloco:hover {
-    border-color: var(--ink);
+/* Computador largo: a lista do dia à esquerda e a semana inteira à direita. */
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.principal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.visaoSemana {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) minmax(340px, 1fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .visaoSemana {
+    position: sticky;
+    top: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+  }
+
+  .faixa {
+    display: flex;
+    gap: var(--space-2);
+    padding-left: 34px;
+    position: relative;
+  }
+
+  .horas {
+    position: absolute;
+    left: 0;
+    top: 52px;
+    width: 30px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .horas span {
+    position: absolute;
+    right: 0;
+    transform: translateY(-6px);
+  }
+
+  .miniDia {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .miniCabeca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+  }
+
+  .miniCabeca strong {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    color: var(--ink);
+    font-size: 16px;
+    border-radius: var(--radius-full);
+  }
+
+  .miniAtivo .miniCabeca strong {
+    background: var(--sun);
+    color: var(--surface);
+  }
+
+  .miniHoje .miniCabeca .t-micro {
+    color: var(--sun-text);
+    font-weight: 700;
+  }
+
+  /* A coluna do dia: fundo com uma linha por hora, como numa agenda. */
+  .trilhaDoDia {
+    position: relative;
+    width: 100%;
+    background:
+      linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 100% 34px,
+      var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: background-color 0.15s;
+  }
+
+  .miniAtivo .trilhaDoDia {
+    background-color: var(--sun-soft);
+    border-color: var(--sun);
+  }
+
+  .miniDia:not(.miniAtivo):hover .trilhaDoDia {
+    background-color: var(--soft);
+  }
+
+  .miniBloco {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    overflow: hidden;
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--sun) 20%, var(--surface));
+    border-left: 3px solid var(--sun);
+    border-radius: 7px;
+  }
+
+  .miniBloco span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .miniTreino {
+    background: color-mix(in srgb, var(--progress) 20%, var(--surface));
+    border-left-color: var(--progress);
+  }
+
+  .miniFechar {
+    background: color-mix(in srgb, var(--ink) 14%, var(--surface));
+    border-left-color: var(--ink);
   }
 }

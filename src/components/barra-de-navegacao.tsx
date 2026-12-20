@@ -19,8 +19,13 @@ const ABAS: { href: string; nome: string; icone: ReactNode; soComputador?: boole
     nome: "Hoje",
     icone: (
       <>
-        <circle cx="12" cy="12" r="8" {...tracado} strokeWidth={2} />
-        <circle cx="12" cy="12" r="3" fill="currentColor" />
+        <path d="M12 3v5" {...tracado} />
+        <path d="m5.2 8.2 1.4 1.4" {...tracado} />
+        <path d="m18.8 8.2-1.4 1.4" {...tracado} />
+        <path d="M2.5 18h2.5" {...tracado} />
+        <path d="M19 18h2.5" {...tracado} />
+        <path d="M7.5 18a4.5 4.5 0 0 1 9 0" {...tracado} />
+        <path d="M3 21.5h18" {...tracado} />
       </>
     ),
   },
@@ -29,9 +34,8 @@ const ABAS: { href: string; nome: string; icone: ReactNode; soComputador?: boole
     nome: "Trilha",
     icone: (
       <>
-        <path d="M5 19c3 0 3-6 7-6s4-6 7-6" {...tracado} />
-        <circle cx="5" cy="19" r="2" fill="currentColor" />
-        <circle cx="19" cy="7" r="2" fill="currentColor" />
+        <path d="m3 20 6.5-11 4 6.5L16 12l5 8z" {...tracado} />
+        <path d="M9.5 9V3.5l4 1.8-4 1.7" {...tracado} />
       </>
     ),
   },
@@ -40,8 +44,10 @@ const ABAS: { href: string; nome: string; icone: ReactNode; soComputador?: boole
     nome: "Rotina",
     icone: (
       <>
-        <rect x="4" y="5" width="16" height="15" rx="3" {...tracado} />
-        <path d="M4 10h16M9 3v4M15 3v4" {...tracado} />
+        <path d="M8 2.5v4M16 2.5v4" {...tracado} />
+        <rect x="3.5" y="4.5" width="17" height="16" rx="3" {...tracado} />
+        <path d="M3.5 10h17" {...tracado} />
+        <path d="m9 15.5 2 2 4-4" {...tracado} />
       </>
     ),
   },
@@ -51,7 +57,11 @@ const ABAS: { href: string; nome: string; icone: ReactNode; soComputador?: boole
     soComputador: true,
     icone: (
       <>
-        <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" {...tracado} />
+        <path
+          d="M19.5 13.8c1.4-1.4 2.5-3 2.5-5.3A5.4 5.4 0 0 0 16.6 3c-1.8 0-3 .6-4.6 2.2C10.4 3.6 9.200 3 7.400 3A5.400 5.400 0 0 0 2 8.500c0 2.300 1.100 3.900 2.500 5.300L12 21.500z"
+          {...tracado}
+        />
+        <path d="M3 12h5.500l1-2 2.500 5 2-7 1.500 4H21" {...tracado} />
       </>
     ),
   },
@@ -60,8 +70,18 @@ const ABAS: { href: string; nome: string; icone: ReactNode; soComputador?: boole
     nome: "Bolso",
     icone: (
       <>
-        <rect x="3.5" y="6" width="17" height="13" rx="3" {...tracado} />
-        <path d="M15 12.5h2.5" {...tracado} />
+        <path
+          d="M19 7V4.500a1 1 0 0 0-1-1H5.500a2 2 0 0 0 0 4H19a1 1 0 0 1 1 1V11"
+          {...tracado}
+        />
+        <path
+          d="M3.500 5.500V18a2.500 2.500 0 0 0 2.500 2.500h12.500a1.500 1.500 0 0 0 1.500-1.500v-3"
+          {...tracado}
+        />
+        <path
+          d="M20 11h-2.500a2 2 0 0 0 0 4H20a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1z"
+          {...tracado}
+        />
       </>
     ),
   },

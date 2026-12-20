@@ -69,6 +69,13 @@
   .aba:hover {
     color: var(--ink);
   }
+
+  @media (min-width: 768px) {
+    .aba:not(.ativa):hover {
+      color: var(--nav-ink-strong);
+      background: var(--nav-hover);
+    }
+  }
 }
 
 /* Tablet e computador: barra vertical na lateral, sempre visível ao rolar. */
@@ -83,9 +90,11 @@
     align-items: stretch;
     gap: var(--space-1);
     padding: var(--space-6) var(--space-3);
-    background: transparent;
+    background: var(--nav-bg);
+    color: var(--nav-ink-strong);
     backdrop-filter: none;
     border-top: 0;
+    border-right: 1px solid var(--nav-line);
   }
 
   .marca {
@@ -94,7 +103,7 @@
     justify-content: center;
     gap: 10px;
     margin: 0 0 var(--space-6);
-    color: var(--ink);
+    color: var(--nav-ink-strong);
   }
 
   .aba {
@@ -107,8 +116,19 @@
     isolation: isolate;
   }
 
+  .aba {
+    color: var(--nav-ink);
+    font-weight: 500;
+  }
+
   .ativa {
     background: transparent;
+    color: var(--nav-active-ink);
+    font-weight: 700;
+  }
+
+  .ativa svg {
+    color: currentColor;
   }
 
   .soComputador {
@@ -121,8 +141,7 @@
     inset: 0;
     z-index: -1;
     border-radius: var(--radius-md);
-    background: var(--surface);
-    box-shadow: var(--shadow-up);
+    background: var(--nav-active-bg);
   }
 
   /* No tablet o nome fica só para leitor de tela. */
@@ -139,7 +158,7 @@
     display: block;
     margin-top: auto;
     padding-top: var(--space-3);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--nav-line);
   }
 }
 

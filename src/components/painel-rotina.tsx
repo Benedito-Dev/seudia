@@ -10,20 +10,10 @@ import ui from "./ui.module.css";
 import styles from "./painel-rotina.module.css";
 
 const SIGLAS = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
-const MESES = [
-  "JAN",
-  "FEV",
-  "MAR",
-  "ABR",
-  "MAI",
-  "JUN",
-  "JUL",
-  "AGO",
-  "SET",
-  "OUT",
-  "NOV",
-  "DEZ",
-];
+// Painel da semana (só no computador): faixa de horas mostrada e escala.
+const SEMANA_INI = 6 * 60;
+const SEMANA_FIM = 23 * 60;
+const PX_POR_MIN = 34 / 60;
 
 type Props = {
   hoje: string;
@@ -34,11 +24,18 @@ type Props = {
   blocos: BlocoDaRotina[];
 };
 
+function duracao(min: number) {
+  if (min < 60) return `${min} min`;
+  const h = Math.floor(min / 60);
+  const r = min % 60;
+  return r ? `${h} h ${r} min` : `${h} h`;
+}
+
 function subtitulo(b: BlocoDaRotina) {
-  const faixa = `${horaCurta(b.inicio)} – ${horaCurta(b.fim)}`;
-  if (b.tipo === "treino") return `${faixa} · série diária`;
-  if (b.tipo === "fechar") return `${faixa} · done-list + relatório pro parceiro`;
-  return faixa;
+  const base = duracao(b.fim - b.inicio);
+  if (b.tipo === "treino") return `${base} · série diária`;
+  if (b.tipo === "fechar") return `${base} · done-list e relatório pro parceiro`;
+  return base;
 }
 
 export function PainelRotina({ hoje, minutos, semana, semanaDoAno, mes, blocos }: Props) {
@@ -71,67 +68,62 @@ export function PainelRotina({ hoje, minutos, semana, semanaDoAno, mes, blocos }
         </h1>
       </header>
 
-      <div className={styles.semana} role="group" aria-label="Dia da semana">
-        {semana.map((d) => {
-          const ds = diaDaSemanaDe(d);
-          const ativo = d === dia;
-          return (
-            <button
-              key={d}
-              type="button"
-              aria-pressed={ativo}
-              aria-label={`${SIGLAS[ds]} ${d.slice(8)}${d === hoje ? ", hoje" : ""}`}
-              onClick={() => setDia(d)}
-              className={juntar(styles.diaBotao, ativo && styles.diaAtivo)}
-            >
-              <span className="t-micro">{SIGLAS[ds]}</span>
-              <span className="t-body-strong">{Number(d.slice(8))}</span>
-              {d === hoje ? (
-                <span className={styles.pontoHoje} aria-hidden="true" />
-              ) : null}
-            </button>
-          );
-        })}
-      </div>
+      <div className={styles.layout}>
+        <div className={styles.principal}>
+          <div className={styles.semana} role="group" aria-label="Dia da semana">
+            {semana.map((d) => {
+              const ds = diaDaSemanaDe(d);
+              const ativo = d === dia;
+              return (
+                <button
+                  key={d}
+                  type="button"
+                  aria-pressed={ativo}
+                  aria-label={`${SIGLAS[ds]} ${d.slice(8)}${d === hoje ? ", hoje" : ""}`}
+                  onClick={() => setDia(d)}
+                  className={juntar(styles.diaBotao, ativo && styles.diaAtivo)}
+                >
+                  <span className="t-micro">{SIGLAS[ds]}</span>
+                  <span className="t-body-strong">{Number(d.slice(8))}</span>
+                  {d === hoje ? (
+                    <span className={styles.pontoHoje} aria-hidden="true" />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
 
-      <div className={styles.dias}>
-        {semana.map((d) => {
-          const ds = diaDaSemanaDe(d);
-          const eHoje = d === hoje;
-          const [, mDia, nDia] = d.split("-");
-          const doDia = lista
-            .filter((b) => b.dias.includes(ds))
-            .sort((x, y) => x.inicio - y.inicio);
-          return (
-            <section
-              key={d}
-              aria-label={`${SIGLAS[ds]} ${Number(nDia)}`}
-              className={juntar(
-                styles.coluna,
-                d === dia && styles.colunaAtiva,
-                eHoje && styles.colunaHoje,
-              )}
-            >
-              <h2 className={juntar("t-overline", styles.tituloDia)}>
-                {eHoje
-                  ? `HOJE · ${horaCurta(minutos)}`
-                  : `${SIGLAS[ds]} · ${Number(nDia)} ${MESES[Number(mDia) - 1]}`}
-              </h2>
-
-              {doDia.length === 0 ? (
-                <p className="t-label" style={{ margin: 0 }}>
+          <div className={styles.corpo}>
+            {(() => {
+              const ds = diaDaSemanaDe(dia);
+              const eHoje = dia === hoje;
+              const doDia = lista
+                .filter((b) => b.dias.includes(ds))
+                .sort((x, y) => x.inicio - y.inicio);
+              return doDia.length === 0 ? (
+                <p className="t-body" style={{ margin: 0, color: "var(--muted)" }}>
                   Nada marcado nesse dia.
                 </p>
               ) : (
-                <ul className={styles.linhas}>
+                <ul className={styles.linhas} aria-label={`Blocos de ${SIGLAS[ds]}`}>
                   {doDia.map((b) => {
                     const atual = eHoje && minutos >= b.inicio && minutos < b.fim;
                     const passou = eHoje && minutos >= b.fim;
                     return (
                       <li key={b.id} className={styles.linha}>
-                        <span className={juntar("t-label", styles.hora)}>
-                          {horaCurta(b.inicio)}
-                        </span>
+                        <time className={styles.hora}>
+                          <strong>{horaCurta(b.inicio)}</strong>
+                          <span>{horaCurta(b.fim)}</span>
+                        </time>
+                        <span
+                          className={juntar(
+                            styles.barra,
+                            b.tipo === "treino" && styles.barraTreino,
+                            b.tipo === "fechar" && styles.barraFechar,
+                            passou && styles.barraPassou,
+                          )}
+                          aria-hidden="true"
+                        />
                         <div
                           className={juntar(
                             styles.bloco,
@@ -180,21 +172,91 @@ export function PainelRotina({ hoje, minutos, semana, semanaDoAno, mes, blocos }
                     );
                   })}
                 </ul>
-              )}
-            </section>
-          );
-        })}
+              );
+            })()}
+
+            <Link
+              href="/rotina/novo"
+              className={ui.pontilhado}
+              style={{ marginTop: "var(--space-4)" }}
+            >
+              + Novo bloco
+            </Link>
+          </div>
+
+          {erro ? (
+            <p role="alert" className={juntar("t-label", ui.erro)}>
+              {erro}
+            </p>
+          ) : null}
+        </div>
+
+        <aside className={styles.visaoSemana} aria-label="Visão da semana">
+          <h2 className="t-overline" style={{ margin: 0 }}>
+            SEMANA INTEIRA
+          </h2>
+          <div className={styles.faixa}>
+            <div className={styles.horas} aria-hidden="true">
+              {Array.from({ length: (SEMANA_FIM - SEMANA_INI) / 120 + 1 }, (_, i) => (
+                <span key={i} style={{ top: i * 120 * PX_POR_MIN }}>
+                  {String((SEMANA_INI + i * 120) / 60).padStart(2, "0")}h
+                </span>
+              ))}
+            </div>
+            {semana.map((d) => {
+              const ds = diaDaSemanaDe(d);
+              return (
+                <button
+                  key={d}
+                  type="button"
+                  className={juntar(
+                    styles.miniDia,
+                    d === dia && styles.miniAtivo,
+                    d === hoje && styles.miniHoje,
+                  )}
+                  aria-label={`Ver ${SIGLAS[ds]} ${Number(d.slice(8))}`}
+                  onClick={() => setDia(d)}
+                >
+                  <span className={styles.miniCabeca}>
+                    <span className="t-micro">{SIGLAS[ds]}</span>
+                    <strong>{Number(d.slice(8))}</strong>
+                  </span>
+                  <span
+                    className={styles.trilhaDoDia}
+                    style={{ height: (SEMANA_FIM - SEMANA_INI) * PX_POR_MIN }}
+                  >
+                    {lista
+                      .filter((b) => b.dias.includes(ds))
+                      .map((b) => (
+                        <i
+                          key={b.id}
+                          title={`${b.nome} · ${horaCurta(b.inicio)} – ${horaCurta(b.fim)}`}
+                          className={juntar(
+                            styles.miniBloco,
+                            b.tipo === "treino" && styles.miniTreino,
+                            b.tipo === "fechar" && styles.miniFechar,
+                          )}
+                          style={{
+                            top:
+                              (Math.max(b.inicio, SEMANA_INI) - SEMANA_INI) * PX_POR_MIN,
+                            height: Math.max(
+                              4,
+                              (Math.min(b.fim, SEMANA_FIM) -
+                                Math.max(b.inicio, SEMANA_INI)) *
+                                PX_POR_MIN,
+                            ),
+                          }}
+                        >
+                          <span>{b.nome}</span>
+                        </i>
+                      ))}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </aside>
       </div>
-
-      {erro ? (
-        <p role="alert" className={juntar("t-label", ui.erro)}>
-          {erro}
-        </p>
-      ) : null}
-
-      <Link href="/rotina/novo" className={ui.pontilhado}>
-        + Novo bloco
-      </Link>
     </div>
   );
 }
